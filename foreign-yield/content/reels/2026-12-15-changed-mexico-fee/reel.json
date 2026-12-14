@@ -1,0 +1,187 @@
+{
+  "title": "This just changed: Mexico's beach permit",
+  "station": "THIS JUST CHANGED",
+  "status": "written 2026-12-14, not voiced. Facts: research/mexico.md",
+  "_points": "Cancún 21.1700 N 86.8300 W, Cabo San Lucas 22.8928 N 109.9045 W, Puerto Vallarta 20.6771 N 105.2450 W: Natural Earth 1:10m populated places (public domain), as in 2026-12-18-mexico-beach-title. The strip is drawn from the Natural Earth 1:50m coastline and land boundary lines; the law does not say where the 50 km is measured from, so the map says 'indicative'.",
+  "lines": [
+    { "text": "For foreigners, buying near a Mexican beach costs more from January." },
+    { "text": "It's the foreign ministry permit for your bank trust." },
+    { "text": "This year, about twenty-one thousand six hundred pesos." },
+    { "text": "Guess the new one." },
+    { "text": "Twenty-seven thousand." },
+    { "text": "That's over five thousand more, nearly a quarter." },
+    { "text": "This trust applies within fifty kilometres of beaches, a hundred of borders." },
+    { "text": "Think inland escapes? Outside those strips, your agreement fee jumps by over half, to eight thousand." },
+    { "text": "So, beach or inland, foreigners pay more from January." }
+  ],
+  "tail": 1800,
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    ["twenty-one thousand six hundred", "21,600"],
+    ["twenty-seven thousand", "27,000"],
+    ["five thousand", "5,000"],
+    ["fifty kilometres", "50 km"],
+    ["a hundred", "100"],
+    ["eight thousand", "8,000"]
+  ],
+  "coverStyle": "paper",
+  "cover": {
+    "series": "This just changed",
+    "ep": "1 Jan",
+    "place": "Mexico",
+    "verdict": "FEE UP",
+    "figure": "MXN 27,000"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": { "text": "1 JAN", "locks": [380], "size": 300 },
+        "card": "Mexico's permit fee\ngoes up",
+        "small": "for foreigners",
+        "smallAt": -700,
+        "backdrop": {
+          "iso": "MEX",
+          "view": { "cy": 0.73, "fill": 0.42 },
+          "focusShift": [1.5, 0],
+          "zoom": { "from": 0.62, "to": 1.0, "s": 0, "d": 2400 },
+          "wideShift": [4, 2],
+          "zone": { "coastKm": 50, "borderKm": 100, "at": 0, "ms": 1200 },
+          "points": [
+            { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": -300, "side": "left", "dy": 30 },
+            { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "Mexican", "side": "right", "dy": -100 }
+          ]
+        }
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "It's the",
+      "data": {
+        "kicker": "What changes",
+        "lines": [
+          { "text": "The permit", "at": 100 },
+          { "text": "for your", "at": "for your" },
+          { "text": "*bank trust*", "at": "bank" }
+        ],
+        "small": "from Mexico's foreign ministry",
+        "smallAt": "foreign",
+        "sources": [
+          { "n": 1, "text": "Ley de Inversión Extranjera art. 11" }
+        ],
+        "sourceAt": "ministry"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "This year",
+      "data": {
+        "kicker": "The fee in 2026",
+        "value": 21648.83,
+        "decimals": 2,
+        "label": "Mexican pesos.\nThe trust permit, this year.",
+        "scale": { "min": 0, "max": 40000, "major": 5000, "labelEvery": 8, "unit": "MXN", "mark": "2026" },
+        "at": 150,
+        "countMs": 1400,
+        "sources": [
+          { "n": 2, "text": "Ley Federal de Derechos art. 25, V" }
+        ],
+        "sourceAt": "twenty-one"
+      }
+    },
+    {
+      "type": "hook",
+      "startAt": "Guess the",
+      "data": {
+        "kicker": "From 1 January 2027",
+        "text": "Your\nguess?\n*??,???*"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "Twenty-seven",
+      "data": {
+        "kicker": "From 1 January 2027",
+        "value": 27000,
+        "label": "Mexican pesos.\nThe new trust permit fee.",
+        "scale": { "min": 0, "max": 40000, "major": 5000, "labelEvery": 8, "unit": "MXN", "mark": "NEW" },
+        "at": 0,
+        "countMs": 700,
+        "sources": [
+          { "n": 3, "text": "Decree in the Diario Oficial, 13 Nov 2026" }
+        ]
+      }
+    },
+    {
+      "type": "sum",
+      "startAt": "That's over",
+      "data": {
+        "kicker": "The rise, in pesos",
+        "terms": [
+          { "label": "From 1 January 2027", "text": "27,000.00", "at": 0 },
+          { "label": "This year", "text": "− 21,648.83", "at": 250 }
+        ],
+        "result": { "label": "Nearly a quarter more", "text": "+5,351.17", "at": "more", "ms": 800 },
+        "sources": [
+          { "n": 2, "text": "Ley Federal de Derechos art. 25, V" }
+        ]
+      }
+    },
+    {
+      "type": "locator",
+      "startAt": "This trust",
+      "data": {
+        "iso": "MEX",
+        "name": "Mexico",
+        "map": { "view": { "cy": 0.52, "fill": 0.54 }, "scaleBar": false },
+        "zoom": { "from": 0.45, "to": 1.0, "s": -200, "d": 1600 },
+        "zone": { "coastKm": 50, "borderKm": 100, "at": "fifty", "ms": 1300 },
+        "points": [
+          { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": "within", "side": "left", "dy": 90 },
+          { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "beaches", "side": "right", "dy": -100 },
+          { "name": "Puerto Vallarta", "lat": 20.6771, "lon": -105.245, "at": "hundred", "side": "right", "dy": 110 }
+        ],
+        "sources": [
+          { "n": 4, "text": "Constitution art. 27 · Natural Earth" }
+        ],
+        "sourceAt": "applies"
+      }
+    },
+    {
+      "type": "sum",
+      "startAt": "Think inland",
+      "data": {
+        "kicker": "Outside the strips: the agreement",
+        "terms": [
+          { "label": "This year", "text": "5,252.02", "at": 150 },
+          { "label": "The rise: over half", "text": "+ 2,747.98", "at": "jumps" }
+        ],
+        "result": { "label": "From 1 January 2027 · MXN", "text": "8,000.00", "at": "eight", "ms": 600 },
+        "sources": [
+          { "n": 5, "text": "Ley Federal de Derechos art. 25, XV" }
+        ],
+        "sourceAt": "agreement"
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "So, beach",
+      "data": {
+        "figure": { "text": "1 JAN", "locks": [380], "size": 300 },
+        "card": "Both fees rise:\nbeach and inland",
+        "backdrop": {
+          "iso": "MEX",
+          "view": { "cy": 0.6, "fill": 0.46 },
+          "zoom": { "from": 1, "to": 1, "s": 0, "d": 2400 },
+          "wideShift": [0, 0],
+          "locked": true,
+          "points": []
+        },
+        "cta": "Buying in Mexico?\nFollow @foreignyield",
+        "ctaSmall": "Save it: 27,000 and 8,000 pesos",
+        "ctaAt": 500
+      }
+    }
+  ]
+}
