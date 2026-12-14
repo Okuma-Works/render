@@ -1,0 +1,219 @@
+{
+  "title": "Can a foreigner own it? EP 03 Australia",
+  "series": "Can a foreigner own it?",
+  "episode": 3,
+  "place": "Australia",
+  "status": "voiced 2026-12-14, not rendered. Facts: research/australia.md",
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    [
+      "mid twenty twenty-nine",
+      "mid-2029"
+    ],
+    [
+      "four years",
+      "4 years"
+    ],
+    [
+      "a hundred and eighty-three days",
+      "183 days"
+    ]
+  ],
+  "coverStyle": "ink",
+  "cover": {
+    "iso": "AUS",
+    "verdict": "YES, BUT",
+    "figure": "2029",
+    "point": {
+      "lat": -33.8714,
+      "lon": 151.2125
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": {
+          "text": "2029",
+          "locks": [
+            0,
+            200,
+            420,
+            640
+          ],
+          "size": 300
+        },
+        "card": "Australia's ban on foreigners\nbuying existing homes runs to",
+        "small": "30 June 2029, with narrow exceptions",
+        "smallAt": "Until mid",
+        "backdrop": {
+          "view": {
+            "cy": 0.79,
+            "fill": 0.4
+          },
+          "focusShift": [
+            6,
+            0
+          ],
+          "iso": "AUS",
+          "points": [
+            {
+              "name": "Sydney",
+              "lat": -33.8714,
+              "lon": 151.2125,
+              "at": -300,
+              "side": "left",
+              "dy": -20
+            },
+            {
+              "name": "Brisbane",
+              "lat": -27.4531,
+              "lon": 153.0331,
+              "at": "existing",
+              "side": "left",
+              "dy": -90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "stamp",
+      "startAt": "Can a foreigner",
+      "data": {
+        "question": "Can a foreigner\n*own it?*",
+        "verdict": "YES, BUT",
+        "verdictAt": "Yes",
+        "small": "only a new home, or land to build one on",
+        "smallAt": "only if"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "A new home",
+      "data": {
+        "kicker": "From abroad",
+        "title": "New, or\n*not at all*",
+        "rows": [
+          {
+            "k": "New home",
+            "v": "Yes",
+            "at": 200
+          },
+          {
+            "k": "Land to build on",
+            "v": "Yes",
+            "at": "empty land"
+          },
+          {
+            "k": "Existing home",
+            "v": "No",
+            "on": true,
+            "at": "build on"
+          }
+        ],
+        "note": "Vacant land generally has to be built on within 4 years.",
+        "noteAt": "four years",
+        "sources": [
+          {
+            "n": 1,
+            "text": "FIRB Guidance Note 6 · Budget 2026-27"
+          }
+        ],
+        "sourceAt": "empty"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "You need",
+      "data": {
+        "kicker": "Before you sign",
+        "lines": [
+          {
+            "text": "Government",
+            "at": "government's"
+          },
+          {
+            "text": "*approval first.*",
+            "at": "approval"
+          }
+        ],
+        "small": "whatever the price",
+        "smallAt": "whatever",
+        "sources": [
+          {
+            "n": 1,
+            "text": "FIRB Guidance Note 6 · Budget 2026-27"
+          }
+        ],
+        "sourceAt": "approval"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "And don't",
+      "data": {
+        "kicker": "After you buy",
+        "value": 183,
+        "unit": "days",
+        "label": "Lived in or let for fewer than this\nin a year: you owe a vacancy fee.",
+        "scale": {
+          "min": 0,
+          "max": 365,
+          "major": 73,
+          "labelEvery": 5,
+          "unit": "DAYS",
+          "mark": "MINIMUM USE"
+        },
+        "at": "Live in it",
+        "countMs": 1600,
+        "sources": [
+          {
+            "n": 2,
+            "text": "FATA 1975 s.115C · Guidance Note 10"
+          }
+        ],
+        "sourceAt": "vacancy"
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "So from",
+      "data": {
+        "figure": {
+          "text": "2029",
+          "locks": [
+            0,
+            200,
+            420,
+            640
+          ],
+          "size": 300
+        },
+        "backdrop": {
+          "view": {
+            "cy": 0.56,
+            "fill": 0.5
+          },
+          "iso": "AUS",
+          "locked": true,
+          "points": [],
+          "zoom": {
+            "from": 0.4,
+            "to": 1,
+            "s": 0,
+            "d": 3600
+          },
+          "wideShift": [
+            0,
+            0
+          ]
+        },
+        "cta": "Buying in Australia?\nFollow @foreignyield",
+        "ctaSmall": "One country per episode · EP 04 follows",
+        "ctaAt": 900
+      }
+    }
+  ]
+}
