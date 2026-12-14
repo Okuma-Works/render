@@ -1,0 +1,109 @@
+{
+  "title": "World map 01: eight countries, two where you can't own the land",
+  "station": "CAN A FOREIGNER OWN THE LAND?",
+  "status": "voiced 2026-12-14 (Michael, 34.0 s), bed B (marimba). Not posted. Facts: script.md and research/*.md",
+  "_points": "Label points are Natural Earth 1:10m populated places (public domain) via tools/reel/geo.js place(): Lisbon 38.7247 N 9.1468 W, Tokyo 35.6870 N 139.7495 E, Washington D.C. 38.9015 N 77.0114 W, Canberra 35.2830 S 149.1290 E, Mexico City 19.4444 N 99.1329 W, Dubai 25.2149 N 55.2869 E, Bangkok 13.7519 N 100.5147 E, Denpasar 8.6500 S 115.2200 E. Dubai fills the whole UAE (Natural Earth has no emirate polygon); Indonesia fills the whole country, the marker sits on Bali.",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    ["mid twenty twenty-nine", "mid-2029"],
+    ["these eight countries", "these 8 countries"]
+  ],
+  "coverStyle": "map",
+  "cover": {
+    "kicker": "CAN A FOREIGNER OWN THE LAND?",
+    "figure": "2 of 8",
+    "line": "countries where you\ncan't own the land",
+    "legend": { "yes": "Can own", "limits": "With limits", "no": "No title" },
+    "countries": [
+      { "iso": "PRT", "verdict": "yes", "lon": -9.1468, "lat": 38.7247 },
+      { "iso": "JPN", "verdict": "yes", "lon": 139.7495, "lat": 35.687 },
+      { "iso": "USA", "verdict": "limits", "lon": -77.0114, "lat": 38.9015 },
+      { "iso": "AUS", "verdict": "limits", "lon": 149.129, "lat": -35.283 },
+      { "iso": "MEX", "verdict": "limits", "lon": -99.1329, "lat": 19.4444 },
+      { "iso": "ARE", "verdict": "limits", "lon": 55.2869, "lat": 25.2149 },
+      { "iso": "THA", "verdict": "no", "lon": 100.5147, "lat": 13.7519 },
+      { "iso": "IDN", "verdict": "no", "lon": 115.22, "lat": -8.65 }
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": { "text": "2 of 8", "locks": [0, 380], "size": 300 },
+        "card": "countries where you\ncan't own the land",
+        "backdrop": {
+          "view": { "lon": 0, "lat": 25, "span": 372, "cy": 0.7 },
+          "stops": [ { "lon": 0, "lat": 25, "span": 340, "at": 0, "ms": 5200 } ],
+          "countries": [
+            { "iso": "PRT", "name": "Portugal", "verdict": "pending", "at": -700, "lon": -9.1468, "lat": 38.7247 },
+            { "iso": "JPN", "name": "Japan", "verdict": "pending", "at": -540, "lon": 139.7495, "lat": 35.687 },
+            { "iso": "USA", "name": "United States", "verdict": "pending", "at": -380, "lon": -77.0114, "lat": 38.9015 },
+            { "iso": "AUS", "name": "Australia", "verdict": "pending", "at": -220, "lon": 149.129, "lat": -35.283 },
+            { "iso": "MEX", "name": "Mexico", "verdict": "pending", "at": -60, "lon": -99.1329, "lat": 19.4444 },
+            { "iso": "ARE", "name": "Dubai", "verdict": "pending", "at": 100, "lon": 55.2869, "lat": 25.2149 },
+            { "iso": "THA", "name": "Thailand", "verdict": "pending", "at": 260, "lon": 100.5147, "lat": 13.7519 },
+            { "iso": "IDN", "name": "Indonesia", "verdict": "pending", "at": 420, "lon": 115.22, "lat": -8.65 }
+          ]
+        }
+      }
+    },
+    {
+      "type": "world",
+      "startAt": "Which two",
+      "data": {
+        "kicker": "Land ownership",
+        "title": "Can a foreigner\n*own the land?*",
+        "note": "General rule for foreign individuals. Exceptions exist.",
+        "legend": { "yes": "Can own", "limits": "With limits", "no": "Can't own the land" },
+        "view": { "lon": 0, "lat": 28, "span": 372 },
+        "countries": [
+          { "iso": "PRT", "name": "Portugal", "verdict": "yes", "label": "You can", "at": "Portugal", "side": "left", "lon": -9.1468, "lat": 38.7247 },
+          { "iso": "JPN", "name": "Japan", "verdict": "yes", "label": "You can", "at": "Japan", "side": "left", "lon": 139.7495, "lat": 35.687 },
+          { "iso": "USA", "name": "United States", "verdict": "limits", "label": "Some states limit", "at": "United", "side": "left", "lon": -77.0114, "lat": 38.9015 },
+          { "iso": "AUS", "name": "Australia", "verdict": "limits", "label": "Not an existing home", "at": "Australia", "side": "left", "lon": 149.129, "lat": -35.283 },
+          { "iso": "MEX", "name": "Mexico", "verdict": "limits", "label": "Not near the beach", "at": "Mexico", "side": "right", "lon": -99.1329, "lat": 19.4444 },
+          { "iso": "ARE", "name": "Dubai", "verdict": "limits", "label": "Set zones only", "at": "Dubai", "side": "right", "lon": 55.2869, "lat": 25.2149 },
+          { "iso": "THA", "name": "Thailand", "verdict": "no", "label": "Lease only", "at": "Thailand", "side": "left", "lon": 100.5147, "lat": 13.7519 },
+          { "iso": "IDN", "name": "Indonesia", "verdict": "no", "label": "Right to use", "at": "Indonesia", "side": "right", "lon": 115.22, "lat": -8.65 }
+        ],
+        "stops": [
+          { "lon": -8, "lat": 39, "span": 26, "at": 600, "ms": 1000 },
+          { "lon": 137, "lat": 37, "span": 36, "at": 2500, "ms": 1100 },
+          { "lon": -98, "lat": 39, "span": 66, "at": 4500, "ms": 1100 },
+          { "lon": 134, "lat": -26, "span": 62, "at": 8500, "ms": 1100 },
+          { "lon": -101, "lat": 23, "span": 52, "at": 13200, "ms": 1100 },
+          { "lon": 54, "lat": 25, "span": 30, "at": 15600, "ms": 1100 },
+          { "lon": 106, "lat": 4, "span": 66, "at": 19500, "ms": 1100 },
+          { "lon": 115, "lat": -8, "span": 22, "at": 22300, "ms": 1100 },
+          { "lon": 0, "lat": 28, "span": 372, "at": 23500, "ms": 1000 }
+        ],
+        "sources": [ { "n": 1, "text": "Laws in the caption · Natural Earth" } ],
+        "sourceAt": 500
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "There you get",
+      "data": {
+        "world": true,
+        "view": { "lon": 0, "lat": 28, "span": 392 },
+        "legend": { "yes": "Can own", "limits": "With limits", "no": "Can't own the land" },
+        "note": "General rule for foreign individuals. Exceptions exist.",
+        "countries": [
+          { "iso": "PRT", "name": "Portugal", "verdict": "yes", "lon": -9.1468, "lat": 38.7247 },
+          { "iso": "JPN", "name": "Japan", "verdict": "yes", "lon": 139.7495, "lat": 35.687 },
+          { "iso": "USA", "name": "United States", "verdict": "limits", "lon": -77.0114, "lat": 38.9015 },
+          { "iso": "AUS", "name": "Australia", "verdict": "limits", "lon": 149.129, "lat": -35.283 },
+          { "iso": "MEX", "name": "Mexico", "verdict": "limits", "lon": -99.1329, "lat": 19.4444 },
+          { "iso": "ARE", "name": "Dubai", "verdict": "limits", "lon": 55.2869, "lat": 25.2149 },
+          { "iso": "THA", "name": "Thailand", "verdict": "no", "lon": 100.5147, "lat": 13.7519 },
+          { "iso": "IDN", "name": "Indonesia", "verdict": "no", "lon": 115.22, "lat": -8.65 }
+        ],
+        "cta": "Buying abroad?\nFollow @foreignyield",
+        "ctaSmall": "Which country next?",
+        "ctaAt": 900
+      }
+    }
+  ]
+}
