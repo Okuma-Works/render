@@ -2,7 +2,7 @@
   "title": "One word: fideicomiso",
   "station": "ONE WORD · MEXICO",
   "status": "written 2026-12-14, not voiced. Facts: research/mexico.md",
-  "_points": "Cancún 21.1700 N 86.8300 W, Cabo San Lucas 22.8928 N 109.9045 W: Natural Earth 1:10m populated places (public domain), as in 2026-12-18-mexico-beach-title. The strip is drawn from the Natural Earth 1:50m coastline and land boundary lines; the law does not say where the 50 km is measured from, so the map says 'indicative'.",
+  "_points": "Cancún 21.1700 N 86.8300 W, Cabo San Lucas 22.8928 N 109.9045 W, Mexico City 19.4444 N 99.1329 W (outside the strip): Natural Earth 1:10m populated places (public domain), as in 2026-12-18-mexico-beach-title. The strip is drawn from the Natural Earth 1:50m coastline and land boundary lines; the law does not say where the 50 km is measured from, so the map says 'indicative'.",
   "lines": [
     { "text": "One Spanish word matters for a foreigner's beach house in Mexico." },
     { "text": "Fideicomiso: a bank trust." },
@@ -40,8 +40,8 @@
           "wideShift": [3, 1],
           "zone": { "coastKm": 50, "borderKm": 100, "at": 0, "ms": 1200 },
           "points": [
-            { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": -300, "side": "left", "dy": -70 },
-            { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "beach", "side": "right", "dy": -80 }
+            { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": -300, "side": "left", "dy": -100 },
+            { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "beach", "side": "right", "dy": 120 }
           ]
         }
       }
@@ -102,7 +102,7 @@
           "tilt": { "deg": 10, "s": 1500, "d": 1900 },
           "wideShift": [0, 0],
           "points": [
-            { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": 900, "side": "left", "dy": -90 }
+            { "name": "Mexico City", "lat": 19.4444, "lon": -99.1329, "at": 900, "side": "right", "dy": -80 }
           ]
         }
       }
