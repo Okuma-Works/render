@@ -38,8 +38,8 @@
       "type": "hook",
       "data": {
         "figure": { "text": "1 JAN", "locks": [380], "size": 300 },
-        "card": "Mexico's permit fee\ngoes up",
-        "small": "for foreigners",
+        "card": "Buying near a beach\nin Mexico?",
+        "small": "The permit fee goes up",
         "smallAt": -700,
         "backdrop": {
           "iso": "MEX",
@@ -139,8 +139,7 @@
         "zone": { "coastKm": 50, "borderKm": 100, "at": "fifty", "ms": 1300 },
         "points": [
           { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": "kilometres", "side": "left", "dy": 90 },
-          { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "within", "side": "right", "dy": -100 },
-          { "name": "Puerto Vallarta", "lat": 20.6771, "lon": -105.245, "at": "beaches", "side": "left", "dy": 110 }
+          { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "within", "side": "right", "dy": -100 }
         ],
         "sources": [
           { "n": 4, "text": "Constitution art. 27 · Natural Earth" }
@@ -149,17 +148,35 @@
       }
     },
     {
-      "type": "sum",
+      "type": "statement",
       "startAt": "Think inland",
+      "data": {
+        "kicker": "Outside the strips",
+        "lines": [
+          { "text": "Inland,", "at": 100 },
+          { "text": "you can hold", "at": "Outside" },
+          { "text": "*the title*", "at": "those" }
+        ],
+        "small": "after a written agreement and a permit",
+        "smallAt": "strips",
+        "sources": [
+          { "n": 5, "text": "Ley de Inversión Extranjera art. 10 A" }
+        ],
+        "sourceAt": "strips"
+      }
+    },
+    {
+      "type": "sum",
+      "startAt": "your agreement",
       "data": {
         "kicker": "Outside the strips: the agreement",
         "terms": [
-          { "label": "This year", "text": "5,252.02", "at": 150 },
+          { "label": "This year", "text": "5,252.02", "at": 0 },
           { "label": "The rise: over half", "text": "+ 2,747.98", "at": "jumps" }
         ],
         "result": { "label": "From 1 January 2027 · MXN", "text": "8,000.00", "at": "half", "ms": 600 },
         "sources": [
-          { "n": 5, "text": "Ley Federal de Derechos art. 25, XV" }
+          { "n": 6, "text": "Ley Federal de Derechos art. 25, XV" }
         ],
         "sourceAt": "agreement"
       }
@@ -172,7 +189,7 @@
         "card": "Both fees rise:\nbeach and inland",
         "backdrop": {
           "iso": "MEX",
-          "view": { "cy": 0.56, "fill": 0.25 },
+          "view": { "cy": 0.58, "fill": 0.22 },
           "zoom": { "from": 1, "to": 1, "s": 0, "d": 2400 },
           "wideShift": [0, 0],
           "locked": true,
