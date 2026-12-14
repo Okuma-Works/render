@@ -1,0 +1,179 @@
+{
+  "title": "One number: Japan's nine million empty homes",
+  "station": "ONE NUMBER · JAPAN",
+  "status": "script written 2026-12-14, not voiced or rendered. Facts: research/japan.md",
+  "_points": "Natural Earth 1:10m populated places (public domain), as already read into the world-map reel: Tokyo 35.6870 N 139.7495 E.",
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "bedVolume": 0.16,
+  "tail": 1600,
+  "display": [
+    ["thirteen point eight percent", "13.8%"],
+    ["thirteen point six", "13.6%"],
+    ["twenty eighteen", "2018"],
+    ["three point nine million", "3.9 million"],
+    ["nine million", "9 million"],
+    ["five million", "5 million"]
+  ],
+  "coverStyle": "paper",
+  "cover": {
+    "series": "One number",
+    "ep": "9 million",
+    "place": "Japan",
+    "verdict": "EMPTY HOW?",
+    "figure": "9,002,000"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": { "text": "9,002,000", "locks": [0, 0, 180, 300, 420, 540, 660], "size": 260 },
+        "card": "empty homes in Japan,\n2023 survey",
+        "small": "the highest ever",
+        "smallAt": "nine",
+        "backdrop": {
+          "iso": "JPN",
+          "view": { "cy": 0.76, "fill": 0.46 },
+          "zoom": { "from": 0.6, "to": 1, "s": 0, "d": 2600 },
+          "wideShift": [0, 0],
+          "points": [
+            { "name": "Tokyo", "lat": 35.687, "lon": 139.7495, "at": -300, "side": "left", "dy": 0 }
+          ]
+        }
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "How many",
+      "data": {
+        "kicker": "Out of 9 million",
+        "lines": [
+          { "text": "Not for rent.", "at": "not" },
+          { "text": "Not for sale.", "at": "sale" },
+          { "text": "No holiday use.", "at": "holiday" }
+        ],
+        "small": "How many? Make your guess.",
+        "smallAt": "use",
+        "sources": [ { "n": 1, "text": "Statistics Bureau · 2023 survey" } ],
+        "sourceAt": "rent"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "Nine million is",
+      "data": {
+        "kicker": "All vacant homes, 2023",
+        "value": 13.8,
+        "decimals": 1,
+        "unit": "%",
+        "label": "of all homes in Japan",
+        "scale": { "min": 0, "max": 100, "major": 25, "labelEvery": 1, "unit": "%", "mark": "VACANT" },
+        "at": "million",
+        "countMs": 1100,
+        "sources": [ { "n": 1, "text": "Statistics Bureau · 2023 survey" } ],
+        "sourceAt": "thirteen"
+      }
+    },
+    {
+      "type": "compare",
+      "startAt": "up from",
+      "data": {
+        "kicker": "Share of homes vacant",
+        "title": "Up from\n*13.6%*",
+        "titleAt": 0,
+        "steps": [
+          { "v": 13.6, "label": "13.6%" },
+          { "v": 13.8, "label": "13.8%" }
+        ],
+        "stepsAt": "from",
+        "stepMs": 800,
+        "axis": { "max": 16, "major": 2, "every": 4, "unit": "%" },
+        "axisNote": "2018 → 2023",
+        "sources": [ { "n": 1, "text": "Statistics Bureau · 2018 and 2023" } ],
+        "sourceAt": "six"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "Answer",
+      "data": {
+        "kicker": "The answer",
+        "value": 3.856,
+        "decimals": 3,
+        "unit": "million",
+        "label": "not for rent, sale or holiday use",
+        "scale": { "min": 0, "max": 10, "major": 2, "labelEvery": 1, "unit": "M", "mark": "THIS GROUP", "ghost": { "to": 9.002, "label": "ALL VACANT" } },
+        "at": "under",
+        "countMs": 1200,
+        "sources": [ { "n": 1, "text": "Statistics Bureau · final report 2023" } ],
+        "sourceAt": "three"
+      }
+    },
+    {
+      "type": "sum",
+      "startAt": "The other",
+      "data": {
+        "kicker": "The rest of the headline",
+        "terms": [
+          { "label": "All vacant homes", "text": "9.002 m", "at": 0 },
+          { "label": "Not for rent, sale or holiday use", "text": "− 3.856 m", "at": "other" }
+        ],
+        "result": { "label": "For rent, for sale or holiday homes", "text": "= 5.146 m", "at": "rent", "ms": 1000 },
+        "sources": [ { "n": 1, "text": "Statistics Bureau · final report 2023" } ],
+        "sourceAt": "five"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "Yet that",
+      "data": {
+        "kicker": "From 2018 to 2023",
+        "title": "Where the\n*rise* is",
+        "titleAt": 0,
+        "rows": [
+          { "k": "All vacant\nhomes", "v": "+513,000", "at": "Yet" },
+          { "k": "Not for rent,\nsale, holidays", "v": "+369,000", "on": true, "at": "smaller" }
+        ],
+        "note": "369,000 of the 513,000 extra empty homes\nare in the smaller group.",
+        "noteAt": "most",
+        "sources": [ { "n": 1, "text": "Statistics Bureau · 2018 and 2023" } ],
+        "sourceAt": "group"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "That group",
+      "data": {
+        "kicker": "In the 3.856 million",
+        "lines": [
+          { "text": "Awaiting", "at": "includes" },
+          { "text": "*demolition.*", "at": "awaiting" },
+          { "text": "Long absences.", "at": "long" }
+        ],
+        "small": "two examples of what it holds",
+        "smallAt": "absences",
+        "sources": [ { "n": 1, "text": "Statistics Bureau · final report 2023" } ],
+        "sourceAt": "demolition"
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "Nine million empty",
+      "data": {
+        "figure": { "text": "9,002,000", "locks": [0, 0, 180, 300, 420, 540, 660], "size": 260 },
+        "card": "empty homes in Japan,\n2023 survey",
+        "small": "*Empty how?*",
+        "backdrop": {
+          "iso": "JPN",
+          "view": { "cy": 0.6, "fill": 0.36 },
+          "zoom": { "from": 1, "to": 1, "s": 0, "d": 3600 },
+          "wideShift": [0, 0],
+          "locked": true,
+          "points": []
+        },
+        "cta": "Buying in Japan?\nFollow @foreignyield",
+        "ctaSmall": "Save this for the next empty-homes headline",
+        "ctaAt": "how"
+      }
+    }
+  ]
+}
