@@ -7,3 +7,7 @@ node_modules/
 package*.json
 foreign-yield/tools/geo/data/
 __pycache__/
+*.wav
+*.mp3
+*.ogg
+*.flac
