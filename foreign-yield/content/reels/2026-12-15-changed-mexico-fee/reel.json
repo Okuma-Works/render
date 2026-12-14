@@ -154,15 +154,15 @@
         "kicker": "Outside the strips",
         "lines": [
           { "text": "Inland,", "at": 100 },
-          { "text": "you can hold", "at": "Outside" },
-          { "text": "*the title*", "at": "those" }
+          { "text": "you can hold", "at": 350 },
+          { "text": "*the title*", "at": 600 }
         ],
         "small": "after a written agreement and a permit",
-        "smallAt": "strips",
+        "smallAt": 850,
         "sources": [
           { "n": 5, "text": "Ley de Inversión Extranjera art. 10 A" }
         ],
-        "sourceAt": "strips"
+        "sourceAt": 850
       }
     },
     {
