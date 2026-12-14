@@ -80,7 +80,7 @@ jobs:
               node tools/reel/build.js "$folder/reel.json" > build.log 2>&1
               cp "$folder"/{reel.mp4,cover.jpg,cover-grid.jpg,contact-sheet.png} out/ 2>/dev/null
               cat "$folder/reel.lint.txt" > out/check.txt 2>/dev/null
-              grep -i -E "issue|anchor|not found|error" build.log >> out/check.txt || true
+              grep -i -E "issue|anchor|not found|error" build.log | grep -v "bed not found" >> out/check.txt || true   # the music is added privately
               [ -s out/reel.mp4 ] && [ -s out/cover.jpg ] && state=ok || state=failed
             else
               node tools/render.js "$folder"/[0-9][0-9]-*.html > build.log 2>&1
