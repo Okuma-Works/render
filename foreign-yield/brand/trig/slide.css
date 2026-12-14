@@ -1,0 +1,189 @@
+/* ==========================================================================
+   FOREIGN YIELD · Trig Point slide system (carousel 1080x1350)
+   Brief: brand/trig-point-brief.md. Chart paper, survey ink, one datum red.
+   Type is set large on purpose: headlines 110px and up, body 42px and up,
+   nothing that carries meaning below 28px. One red accent per slide.
+   The older "cinematic research house" files (brand/tokens.css,
+   brand/templates/) are untouched until the full swap.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Azeret+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --paper: #EEEBE3;    /* chart paper: ground */
+  --ink: #14304A;      /* survey ink: type, lines */
+  --red: #C8401E;      /* datum red: the one accent */
+  --shoal: #CFE0E0;    /* sea, fills */
+  --contour: #B0532A;  /* map contours only */
+  --muted: #45596B;    /* ink, lightened: 5.9:1 on paper */
+
+  --ground: var(--paper);
+  --accent: var(--red);
+  --rule: var(--ink);
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; }
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  padding: 150px 80px 150px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* Corner registration crosses: on every frame */
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1350'%3E%3Cpath d='M40 24V56M24 40H56M1040 24V56M1024 40H1056M40 1294V1326M24 1310H56M1040 1294V1326M1024 1310H1056' stroke='%2314304A' stroke-width='2'/%3E%3C/svg%3E") no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Head line: station on the left, sheet number on the right ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.brandline { display: flex; align-items: center; gap: 16px; }
+.brandline svg { width: 46px; height: 46px; flex: none; }
+.brandline b {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 680;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Kicker: mono, red, with a survey triangle ---------- */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--red);
+}
+.kicker::before {
+  content: "";
+  width: 26px; height: 24px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M13 2.5 24 22H2Z' fill='none' stroke='%23C8401E' stroke-width='3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.kicker.ink { color: var(--ink); }
+.kicker.ink::before { filter: grayscale(1) brightness(0.35); }
+
+/* ---------- Headlines ---------- */
+.h {
+  font-weight: 620;
+  font-size: 124px;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.h.xl { font-size: 150px; line-height: 0.92; }
+.h.m { font-size: 110px; }
+.h em { font-style: normal; color: var(--red); }
+
+/* ---------- The one big figure ---------- */
+.figure {
+  font-stretch: 125%;
+  font-weight: 300;
+  font-size: 400px;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--red);
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-left: -14px;
+}
+.figure small {
+  font-size: 150px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.figure .pre {
+  font-family: var(--font-mono);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  align-self: flex-start;
+  margin: 26px 6px 0 14px;
+}
+
+/* ---------- Body ---------- */
+.body {
+  font-size: 46px;
+  line-height: 1.17;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  max-width: 900px;
+}
+.body + .body { margin-top: 26px; }
+.body strong { font-weight: 680; }
+.body.muted { color: var(--muted); font-size: 42px; }
+.lead { font-size: 64px; line-height: 1.04; font-weight: 620; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* ---------- Table: one row carries the ink ---------- */
+.sheet { display: flex; flex-direction: column; border-top: 3px solid var(--ink); }
+.row {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  column-gap: 28px;
+  align-items: center;
+  padding: 30px 24px;
+  margin: 0 -24px;
+  border-bottom: 2px solid var(--ink);
+}
+.row .k { font-weight: 680; font-size: 46px; line-height: 1; letter-spacing: -0.015em; }
+.row .v { font-size: 40px; line-height: 1.12; }
+.row .v b { font-weight: 680; }
+.row.on { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+.row.on .v b { color: #F2A083; } /* datum red, lifted for ink ground: 6.4:1 */
+
+/* ---------- Source rail: every figure's station, at the foot ---------- */
+.rail {
+  margin-top: auto;
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.rail i { font-style: normal; color: var(--red); font-weight: 600; }
+
+/* ---------- Spacing helpers ---------- */
+.push { margin-top: auto; }
+.gap-s { margin-top: 24px; }
+.gap-m { margin-top: 40px; }
+.gap-l { margin-top: 64px; }

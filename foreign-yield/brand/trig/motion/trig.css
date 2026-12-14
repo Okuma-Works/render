@@ -1,0 +1,130 @@
+/* ==========================================================================
+   FOREIGN YIELD · Trig Point reel system (1080x1920), round two
+   One survey sheet, one camera. Scenes are panels on a large sheet; the
+   camera moves between them. Fonts are bundled in ./fonts.
+   Safe zone: x 80-920, y 250-1600. Content lives in y 250-1340; the caption
+   band is a fixed ink bar at y 1396-1600.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Azeret Mono";
+  src: url("fonts/azeret-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  --paper: #EEEBE3;
+  --ink: #14304A;
+  --red: #C8401E;
+  --shoal: #CFE0E0;
+  --muted: #45596B;
+  --lift: #F2A083;   /* datum red lifted for ink ground */
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Azeret Mono", ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; overflow: hidden; }
+
+#stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.panel { position: absolute; width: 1080px; height: 1920px; }
+.content { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.abs { position: absolute; }
+.tx { position: absolute; white-space: nowrap; }
+
+/* ---------- mono labels ---------- */
+.mono {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  line-height: 1;
+}
+.head {
+  position: absolute; left: 80px; top: 264px; width: 840px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 28px; height: 32px; white-space: nowrap;
+}
+.head .hl-l { letter-spacing: 0.05em; }
+.head .roll { position: relative; height: 32px; overflow: hidden; width: 2.4em; }
+.head .roll div { height: 32px; line-height: 32px; }
+
+.kicker {
+  position: absolute; left: 80px; display: flex; align-items: center; gap: 16px;
+  font-size: 30px; font-weight: 600; color: var(--red); white-space: nowrap;
+}
+.kicker svg { width: 26px; height: 24px; flex: none; }
+.kicker.ink { color: var(--ink); }
+
+/* ---------- type: words rise from behind a baseline mask ---------- */
+.h { font-weight: 620; letter-spacing: -0.025em; }
+.h em, .em { font-style: normal; color: var(--red); }
+.lead { font-weight: 620; letter-spacing: -0.02em; line-height: 1.04; }
+.body { font-weight: 400; line-height: 1.17; letter-spacing: -0.005em; }
+.tl { position: relative; width: max-content; white-space: nowrap; }
+.m {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding: 0.16em 0.05em 0.12em; margin: -0.16em -0.05em -0.12em;
+}
+.mi { display: inline-block; }
+.m.em .mi { color: var(--red); }
+.ul { position: absolute; transform-origin: left center; background: var(--red); }
+.pen {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--ink); opacity: 0; pointer-events: none;
+}
+.pen.red { background: var(--red); }
+
+/* ---------- mechanical counter ---------- */
+.ctr { position: absolute; display: flex; align-items: flex-end; white-space: nowrap; line-height: 1; }
+.ds { position: relative; display: inline-block; overflow: hidden; height: 1em; }
+.dstrip { position: absolute; left: 0; top: 0; width: 100%; }
+.dstrip div { height: 1em; line-height: 1em; text-align: center; }
+.dst { display: inline-block; height: 1em; line-height: 1em; }
+.cunit { display: inline-block; line-height: 1; }
+
+/* ---------- source rail ---------- */
+.rail-rule { position: absolute; left: 80px; width: 840px; height: 2px; background: var(--ink); transform-origin: left center; }
+.rail-tx {
+  position: absolute; left: 80px; width: 840px;
+  font-family: var(--mono); font-size: 28px; font-weight: 500;
+  line-height: 1.32; letter-spacing: 0.02em; text-transform: uppercase;
+  white-space: normal;
+}
+.rail-tx i { font-style: normal; color: var(--red); font-weight: 600; }
+
+/* ---------- caption band: its own layer, fixed to the frame ---------- */
+#bar {
+  position: absolute; left: 0; top: 1396px; width: 1080px; height: 204px;
+  background: var(--ink); color: var(--paper);
+}
+#bar .txt {
+  position: absolute; left: 80px; top: 0; width: 840px; height: 204px;
+  display: flex; align-items: center;
+  font-weight: 680; font-size: 76px; line-height: 1.04; letter-spacing: -0.015em;
+}
+#bar .txt > div { width: 840px; }
+#bar .cw { opacity: 0.45; }
+#bar .cw.past { opacity: 1; }
+#bar .cw.on { opacity: 1; color: var(--lift); }
