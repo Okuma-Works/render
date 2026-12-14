@@ -3,3 +3,7 @@ out/
 renders/
 *.env
 .env
+node_modules/
+package*.json
+foreign-yield/tools/geo/data/
+__pycache__/

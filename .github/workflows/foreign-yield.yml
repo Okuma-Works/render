@@ -1,0 +1,108 @@
+# Renders Foreign Yield's reels and carousels on this public repo's free minutes.
+# The producer (a private server job) pushes foreign-yield/queue/<id>.json plus the piece's visual files; this renders every
+# queued tag that has no release yet and publishes the release "<tag>" with the pictures, check.txt and done.txt ("ok" or
+# "failed"). Reels come out silent: voice and music are added privately afterwards. No secrets are used or needed.
+name: foreign-yield
+
+on:
+  push:
+    branches: [main]
+    paths: ["foreign-yield/queue/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foreign-yield
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: foreign-yield
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: What is waiting
+        id: todo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags=$(python3 - <<'PY'
+          import glob, json, re, subprocess
+          for f in sorted(glob.glob("queue/*.json")):
+              j = json.load(open(f))
+              if not (re.fullmatch(r"fy-[a-z0-9-]{3,80}", j["tag"]) and j["kind"] in ("reel", "carousel") and re.fullmatch(r"content/(reels|posts)/[a-z0-9-]+", j["folder"])):
+                  raise SystemExit(f"bad queue file {f}")
+              if subprocess.run(["gh", "release", "view", j["tag"]], capture_output=True).returncode:
+                  print(j["tag"], j["kind"], j["folder"], sep="|")
+          PY
+          )
+          echo "to render: $tags"
+          { echo "jobs<<END"; echo "$tags"; echo "END"; } >> "$GITHUB_OUTPUT"
+
+      - name: Tools
+        if: steps.todo.outputs.jobs != ''
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow
+          npm init -y > /dev/null && npm install --silent playwright@1.60 && npx playwright install --with-deps chromium > /dev/null
+          echo "PLAYWRIGHT=$PWD/node_modules/playwright" >> "$GITHUB_ENV"
+
+      - name: Map data (Natural Earth, public domain)
+        if: steps.todo.outputs.jobs != ''
+        uses: actions/cache@v4
+        with:
+          path: foreign-yield/tools/geo/data
+          key: natural-earth-${{ hashFiles('foreign-yield/tools/geo/fetch-countries.js') }}
+
+      - name: Render and publish
+        if: steps.todo.outputs.jobs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOBS: ${{ steps.todo.outputs.jobs }}
+        run: |
+          node tools/geo/fetch-countries.js --all
+          failed=0
+          while IFS='|' read -r tag kind folder; do
+            [ -n "$tag" ] || continue
+            echo "::group::$tag"
+            rm -rf out && mkdir out
+            if [ "$kind" = reel ]; then
+              node tools/reel/build.js "$folder/reel.json" > build.log 2>&1
+              cp "$folder"/{reel.mp4,cover.jpg,cover-grid.jpg,contact-sheet.png} out/ 2>/dev/null
+              cat "$folder/reel.lint.txt" > out/check.txt 2>/dev/null
+              grep -i -E "issue|anchor|not found|error" build.log >> out/check.txt || true
+              [ -s out/reel.mp4 ] && [ -s out/cover.jpg ] && state=ok || state=failed
+            else
+              node tools/render.js "$folder"/[0-9][0-9]-*.html > build.log 2>&1
+              cp build.log out/check.txt
+              python3 - "$folder" <<'PY' && state=ok || state=failed
+          import glob, sys
+          from PIL import Image
+          pngs = [f[:-5] + ".png" for f in sorted(glob.glob(sys.argv[1] + "/[0-9][0-9]-*.html"))]
+          w, h = 540, 675
+          sheet = Image.new("RGB", (w * 3 + 40, (h + 10) * ((len(pngs) + 2) // 3) + 10), "#1b1b1b")
+          for i, f in enumerate(pngs):
+              im = Image.open(f).convert("RGB")
+              im.save(f"out/s{i + 1:02d}.jpg", quality=92)
+              sheet.paste(im.resize((w, h), Image.LANCZOS), (10 + (i % 3) * (w + 10), 10 + (i // 3) * (h + 10)))
+          sheet.save("out/contact-sheet.png")
+          PY
+            fi
+            [ "$state" = ok ] || { tail -c 1500 build.log >> out/check.txt; failed=1; }
+            tail -5 build.log | tr '\r' '\n' | tail -5
+            [ -s out/check.txt ] || echo clean > out/check.txt
+            echo "$state" > out/done.txt
+            gh release create "$tag" out/* --title "$tag" --notes "Silent render of a post that is about to be published." > /dev/null && echo "$tag: $state"
+            echo "::endgroup::"
+          done <<< "$JOBS"
+          exit $failed
