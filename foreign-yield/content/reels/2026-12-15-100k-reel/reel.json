@@ -32,7 +32,8 @@
         "smallAt": "about eleven",
         "backdrop": {
           "iso": "AUS",
-          "view": { "cy": 0.83, "fill": 0.32 },
+          "frame": { "x": 40, "y": 1030, "w": 1000, "h": 320 },
+          "view": { "cy": 0.5, "fill": 0.88 },
           "focusShift": [6, 0],
           "zoom": { "from": 0.7, "to": 1, "s": 0, "d": 5200 },
           "wideShift": [0, 0],
@@ -78,11 +79,11 @@
         "iso": "PRT",
         "name": "Portugal",
         "zoom": { "from": 0.7, "to": 1, "s": -300, "d": 900 },
-        "map": { "locked": true, "ink": null, "scaleBar": false, "wideShift": [0, 0], "tilt": { "deg": 0, "s": 0, "d": 1 }, "view": { "cy": 0.55, "fill": 0.68 } },
+        "map": { "frame": { "x": 80, "y": 360, "w": 920, "h": 912 }, "locked": true,"ink": null, "scaleBar": false, "wideShift": [0, 0], "tilt": { "deg": 0, "s": 0, "d": 1 }, "view": { "cy": 0.55, "fill": 0.68 } },
         "points": [
           { "name": "Lisbon", "lat": 38.7247, "lon": -9.1468, "at": "Lisbon", "side": "left" }
         ],
-        "sources": [ { "n": 2, "text": "Natural Earth · public domain" } ],
+        "sources": [ { "text": "Natural Earth · public domain" } ],
         "sourceAt": 200
       }
     },
@@ -138,7 +139,6 @@
       "type": "stamp",
       "startAt": "The twist",
       "data": {
-        "kicker": "The twist",
         "question": "Existing home,\n*foreign buyer?*",
         "verdict": "GENERALLY NO",
         "verdictAt": "generally",
