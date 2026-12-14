@@ -1,0 +1,169 @@
+{
+  "title": "What US$100,000 buys: New South Wales, the US, Lisbon",
+  "station": "WHAT US$100,000 BUYS",
+  "status": "script written 2026-12-14, not voiced or rendered. Facts: research/prices-usd-100k.md, research/australia.md",
+  "_points": "Natural Earth 1:10m populated places (public domain), as already read into earlier reels: Sydney 33.8714 S 151.2125 E (marker labelled NSW), Lisbon 38.7247 N 9.1468 W.",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    ["a hundred thousand US dollars", "US$100,000"],
+    ["the hundred thousand", "the US$100,000"],
+    ["eleven percent", "11%"],
+    ["Twenty-four percent", "24%"],
+    ["mid twenty twenty-nine", "mid-2029"],
+    ["twenty twenty-five", "2025"],
+    ["eighteen square metres", "18 m²"],
+    ["four metres by four", "4 m by 4 m"]
+  ],
+  "coverStyle": "paper",
+  "cover": {
+    "series": "What it buys",
+    "ep": "US$100,000",
+    "place": "3 places",
+    "verdict": "NO RANKING"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": { "text": "11%", "locks": [0, 420], "size": 340 },
+        "card": "US$100,000 in\nNew South Wales",
+        "small": "Average value of all homes\nABS, March quarter 2026",
+        "smallAt": "about eleven",
+        "backdrop": {
+          "iso": "AUS",
+          "view": { "cy": 0.83, "fill": 0.32 },
+          "focusShift": [6, 0],
+          "zoom": { "from": 0.7, "to": 1, "s": 0, "d": 5200 },
+          "wideShift": [0, 0],
+          "points": [
+            { "name": "NSW", "lat": -33.8714, "lon": 151.2125, "at": "average", "side": "left", "dy": 0 }
+          ]
+        }
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "Guess how",
+      "data": {
+        "kicker": "Same money, United States",
+        "lines": [
+          { "text": "New house:", "at": "Guess" },
+          { "text": "how much", "at": "how much" },
+          { "text": "*of it?*", "at": "of a new" }
+        ],
+        "small": "Make your guess",
+        "smallAt": "American"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "Twenty-four percent",
+      "data": {
+        "kicker": "United States",
+        "value": 24,
+        "unit": "%",
+        "label": "of the median new house, 2025:\nUS$417,400, land included",
+        "scale": { "min": 0, "max": 100, "major": 25, "labelEvery": 4, "unit": "%", "mark": "YOUR SHARE" },
+        "at": 0,
+        "countMs": 1100,
+        "sources": [ { "n": 1, "text": "US Census · new single-family, 2025" } ],
+        "sourceAt": "middle"
+      }
+    },
+    {
+      "type": "locator",
+      "startAt": "In Lisbon",
+      "data": {
+        "iso": "PRT",
+        "name": "Portugal",
+        "zoom": { "from": 0.35, "to": 1, "s": -200, "d": 1200 },
+        "points": [
+          { "name": "Lisbon", "lat": 38.7247, "lon": -9.1468, "at": "Lisbon", "side": "left" }
+        ],
+        "sources": [ { "n": 2, "text": "Natural Earth · public domain" } ],
+        "sourceAt": 200
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "about eighteen",
+      "data": {
+        "kicker": "City of Lisbon",
+        "value": 18,
+        "unit": "m²",
+        "label": "at the median sale price of\n€5,192 per m², year to June 2026",
+        "scale": { "min": 0, "max": 50, "major": 10, "labelEvery": 5, "unit": "M²", "mark": "ABOUT" },
+        "at": 0,
+        "countMs": 700,
+        "sources": [ { "n": 2, "text": "INE Portugal · ECB rate 11 Dec 2026" } ],
+        "sourceAt": "square"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "just over",
+      "data": {
+        "kicker": "Picture the floor",
+        "lines": [
+          { "text": "Just over", "at": "just" },
+          { "text": "*4 × 4 m*", "at": "four" }
+        ],
+        "small": "at Lisbon's median price",
+        "smallAt": "by four",
+        "sources": [ { "n": 2, "text": "INE Portugal · year to June 2026" } ],
+        "sourceAt": "metres"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "Three different",
+      "data": {
+        "kicker": "US$100,000",
+        "title": "Three measures,\n*no ranking*",
+        "titleAt": 0,
+        "rows": [
+          { "k": "NSW\naverage home", "v": "11%", "at": 100 },
+          { "k": "US median\nnew house", "v": "24%", "at": "different" },
+          { "k": "Lisbon\nfloor area", "v": "18 m²", "at": "measures" }
+        ],
+        "note": "NSW: all homes, March 2026. US: 2025.\nLisbon: year to June 2026.",
+        "noteAt": "ranking",
+        "sources": [ { "n": 3, "text": "ABS · Census · INE · RBA 14 Dec 2026" } ],
+        "sourceAt": "so"
+      }
+    },
+    {
+      "type": "stamp",
+      "startAt": "The twist",
+      "data": {
+        "kicker": "The twist",
+        "question": "Existing home,\n*foreign buyer?*",
+        "verdict": "GENERALLY NO",
+        "verdictAt": "generally",
+        "small": "Australia: 1 April 2025 to 30 June 2029, for foreign persons, temporary residents included. FIRB Guidance Note 6",
+        "smallAt": "until"
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "Where next",
+      "data": {
+        "figure": { "text": "11%", "locks": [0, 420], "size": 340 },
+        "card": "US$100,000 in\nNew South Wales",
+        "small": "Average value of all homes\nABS, March quarter 2026",
+        "backdrop": {
+          "iso": "AUS",
+          "view": { "cy": 0.515, "fill": 0.34 },
+          "locked": true,
+          "points": [],
+          "zoom": { "from": 1, "to": 1, "s": 0, "d": 3600 },
+          "wideShift": [0, 0]
+        },
+        "cta": "Buying abroad?\nFollow @foreignyield",
+        "ctaSmall": "Which place should we check next?",
+        "ctaAt": 500
+      }
+    }
+  ]
+}
