@@ -55,9 +55,9 @@
         "label": "The longest fixed\nterm of a lease.",
         "scale": {
           "min": 0,
-          "max": 60,
+          "max": 50,
           "major": 10,
-          "labelEvery": 1,
+          "labelEvery": 3,
           "unit": "YEARS",
           "mark": "THE LAW",
           "ghost": { "to": 50, "label": "CONTRACT: 50" }
@@ -77,7 +77,7 @@
           { "text": "get *30?*", "at": "get" }
         ],
         "small": "Lock in your guess",
-        "smallAt": "Guess"
+        "smallAt": "thirty"
       }
     },
     {
@@ -91,7 +91,7 @@
           { "k": "The law", "v": "30 years", "on": true, "at": "law" }
         ],
         "note": "50 is an example: any longer\nterm is cut to 30.",
-        "noteAt": "thirty",
+        "noteAt": "law",
         "sources": [{ "n": 1, "text": "Civil and Commercial Code s.540" }],
         "sourceAt": "law"
       }
@@ -108,7 +108,7 @@
           { "text": "years", "at": "years" }
         ],
         "small": "counted from the renewal",
-        "smallAt": "from",
+        "smallAt": "thirty",
         "sources": [{ "n": 1, "text": "Civil and Commercial Code s.540" }],
         "sourceAt": "renewed"
       }
@@ -121,7 +121,7 @@
         "verdict": "NO",
         "verdictAt": "not",
         "small": "A second rule decides it",
-        "smallAt": "automatic"
+        "smallAt": "not"
       }
     },
     {
@@ -135,7 +135,7 @@
           { "k": "Registered", "v": "Needed", "on": true, "at": "registered" }
         ],
         "note": "Registered with the\ncompetent official",
-        "noteAt": "proper",
+        "noteAt": "registered",
         "sources": [{ "n": 2, "text": "Civil and Commercial Code s.538" }],
         "sourceAt": "lease"
       }
@@ -150,9 +150,9 @@
         "label": "The most you can enforce if it is\nin writing but not registered.",
         "scale": {
           "min": 0,
-          "max": 60,
+          "max": 50,
           "major": 10,
-          "labelEvery": 1,
+          "labelEvery": 3,
           "unit": "YEARS",
           "ghost": { "to": 50, "label": "CONTRACT: 50" }
         },
