@@ -1,0 +1,277 @@
+{
+  "title": "Can a foreigner own it? EP 02 Mexico",
+  "series": "Can a foreigner own it?",
+  "episode": 2,
+  "place": "Mexico",
+  "status": "script v1, real voice (Michael, 30.2 s) and bed B (measured marimba). Not posted. Facts: research/mexico.md",
+  "_points": "Cancún 21.1700 N 86.8300 W, Cabo San Lucas 22.8928 N 109.9045 W, Puerto Vallarta 20.6771 N 105.2450 W: Natural Earth 1:10m populated places (public domain), read with tools/reel/geo.js place(name, 'Mexico'). The strip is drawn from the Natural Earth 1:50m coastline and land boundary lines; the law does not say where the 50 km is measured from, so the map says 'indicative'.",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    [
+      "fifty kilometres",
+      "50 km"
+    ],
+    [
+      "fifty years",
+      "50 years"
+    ]
+  ],
+  "coverStyle": "ink",
+  "cover": {
+    "iso": "MEX",
+    "verdict": "YES, BUT",
+    "figure": "50 km",
+    "point": {
+      "lat": 21.17,
+      "lon": -86.83
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": {
+          "text": "50 km",
+          "locks": [
+            0,
+            380
+          ],
+          "size": 230
+        },
+        "card": "from the beach:\nno foreign title",
+        "small": "about 31 miles",
+        "smallAt": "Mexico",
+        "backdrop": {
+          "iso": "MEX",
+          "view": {
+            "cy": 0.68,
+            "fill": 0.5
+          },
+          "focusShift": [
+            1.5,
+            0
+          ],
+          "zoom": {
+            "from": 0.62,
+            "to": 1.0,
+            "s": 0,
+            "d": 2400
+          },
+          "wideShift": [
+            4,
+            2
+          ],
+          "zone": {
+            "coastKm": 50,
+            "borderKm": 100,
+            "at": 0,
+            "ms": 1200
+          },
+          "points": [
+            {
+              "name": "Cancún",
+              "lat": 21.17,
+              "lon": -86.83,
+              "at": -300,
+              "side": "left",
+              "dy": -90
+            },
+            {
+              "name": "Cabo San Lucas",
+              "lat": 22.8928,
+              "lon": -109.9045,
+              "at": "can't",
+              "side": "right",
+              "dy": -60
+            },
+            {
+              "name": "Puerto Vallarta",
+              "lat": 20.6771,
+              "lon": -105.245,
+              "at": "title",
+              "side": "left",
+              "dy": 70
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "stamp",
+      "startAt": "Can a foreigner",
+      "data": {
+        "question": "Can a foreigner\n*own it?*",
+        "verdict": "YES, BUT",
+        "verdictAt": "Yes",
+        "small": "Constitution art. 27: no direct ownership in the strip",
+        "smallAt": "directly"
+      }
+    },
+    {
+      "type": "locator",
+      "startAt": "Within",
+      "data": {
+        "iso": "MEX",
+        "name": "Mexico",
+        "map": {
+          "view": {
+            "cy": 0.52,
+            "fill": 0.54
+          }
+        },
+        "zone": {
+          "coastKm": 50,
+          "borderKm": 100,
+          "at": "fifty",
+          "ms": 1300
+        },
+        "points": [
+          {
+            "name": "Cancún",
+            "lat": 21.17,
+            "lon": -86.83,
+            "at": "beach",
+            "side": "left"
+          },
+          {
+            "name": "Cabo San Lucas",
+            "lat": 22.8928,
+            "lon": -109.9045,
+            "at": "constitution",
+            "side": "right"
+          }
+        ],
+        "sources": [
+          {
+            "n": 1,
+            "text": "Constitution art. 27 · Natural Earth 1:50m"
+          }
+        ],
+        "sourceAt": "constitution"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "So a bank",
+      "data": {
+        "kicker": "In the strip",
+        "title": "A bank holds it,\n*you use it*",
+        "rows": [
+          {
+            "k": "Title",
+            "v": "Bank, in trust",
+            "at": "bank"
+          },
+          {
+            "k": "Use",
+            "v": "You",
+            "at": "use"
+          },
+          {
+            "k": "Rental income",
+            "v": "You",
+            "on": true,
+            "at": "rent"
+          }
+        ],
+        "sources": [
+          {
+            "n": 2,
+            "text": "Ley de Inversión Extranjera art. 11 to 13"
+          }
+        ],
+        "sourceAt": "trust"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "The trust runs",
+      "data": {
+        "kicker": "The trust",
+        "value": 50,
+        "unit": "years",
+        "label": "The longest a trust can run.\nExtension on request.",
+        "scale": {
+          "min": 0,
+          "max": 100,
+          "major": 25,
+          "labelEvery": 2,
+          "unit": "YEARS",
+          "mark": "MAXIMUM"
+        },
+        "at": "fifty",
+        "countMs": 1500,
+        "sources": [
+          {
+            "n": 2,
+            "text": "Ley de Inversión Extranjera art. 13"
+          }
+        ],
+        "sourceAt": "fifty"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "One thing",
+      "data": {
+        "kicker": "Before you sign",
+        "lines": [
+          {
+            "text": "Ejido land:",
+            "at": "ejido"
+          },
+          {
+            "text": "*walk away.*",
+            "at": "land"
+          }
+        ],
+        "small": "until it is converted to full ownership",
+        "smallAt": "converted",
+        "sources": [
+          {
+            "n": 3,
+            "text": "Ley Agraria art. 80 to 83"
+          }
+        ],
+        "sourceAt": "Outsiders"
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "The house",
+      "data": {
+        "figure": {
+          "text": "50 km",
+          "locks": [
+            0,
+            380
+          ],
+          "size": 230
+        },
+        "backdrop": {
+          "iso": "MEX",
+          "view": {
+            "cy": 0.5,
+            "fill": 0.5
+          },
+          "zoom": {
+            "from": 0.42,
+            "to": 1.0,
+            "s": 0,
+            "d": 2400
+          },
+          "wideShift": [
+            0,
+            0
+          ],
+          "locked": true,
+          "points": []
+        },
+        "cta": "Buying in Mexico?\nFollow @foreignyield",
+        "ctaSmall": "The ejido trap is the next post · EP 03 follows",
+        "ctaAt": 900
+      }
+    }
+  ]
+}

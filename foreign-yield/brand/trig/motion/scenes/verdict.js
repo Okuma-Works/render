@@ -24,7 +24,7 @@
         const wrap = el(root, 'abs', `left:80px;top:${y}px;width:840px;height:${RH}px`);
         const ln = line(root, { x: 80, y, w: 840, h: r.on ? 0 : 3 });
         const plate = r.on ? el(wrap, 'abs', `left:-24px;top:0;width:888px;height:${RH}px;background:#14304A;transform-origin:left center;transform:scaleX(0)`) : null;
-        const k = el(wrap, 'abs', `left:0;top:${RH / 2 - 56}px;width:520px;font-size:50px;font-weight:680;letter-spacing:-0.015em;line-height:56px;white-space:nowrap;color:${r.on ? '#EEEBE3' : '#14304A'}`, String(r.k).split('\n').map(lineHTML).join('<br>'));
+        const k = el(wrap, 'abs', `left:0;top:${RH / 2 - 56}px;width:max-content;max-width:520px;font-size:50px;font-weight:680;letter-spacing:-0.015em;line-height:56px;white-space:nowrap;color:${r.on ? '#EEEBE3' : '#14304A'}`, String(r.k).split('\n').map(lineHTML).join('<br>'));
         k.setAttribute('data-lint', '');
         const kh = String(r.k).split('\n').length * 56;
         k.style.top = (RH / 2 - kh / 2) + 'px';

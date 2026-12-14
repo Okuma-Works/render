@@ -442,6 +442,7 @@
     sv(tp, 'path', { d: 'M540 1392L548 1378H532Z', fill: RED });
     const head = el(chromeRoot, 'head mono', '');
     const hl = el(head, 'hl-l', '', meta.head || ''); hl.setAttribute('data-lint', '');
+    if (!meta.sheet) { const hw = hl.getBoundingClientRect().width; if (hw > 836) hl.style.fontSize = (parseFloat(getComputedStyle(hl).fontSize) * 836 / hw) + "px"; }   // a long place name must not push the head line out of the safe zone
     sheetStrip = null;
     if (meta.sheet) {
       const roll = el(head, 'roll', ''); roll.setAttribute('data-lint', ''); roll.style.width = '5.6em';
