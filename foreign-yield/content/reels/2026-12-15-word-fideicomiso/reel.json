@@ -1,0 +1,101 @@
+{
+  "title": "One word: fideicomiso",
+  "station": "ONE WORD · MEXICO",
+  "status": "written 2026-12-14, not voiced. Facts: research/mexico.md",
+  "lines": [
+    { "text": "One Spanish word matters for a foreigner's beach house in Mexico." },
+    { "text": "Fideicomiso: a bank trust." },
+    { "text": "You use it. It can earn through others or the bank." },
+    { "text": "Fifty years at most, extendable on request." },
+    { "text": "Outside the beach and border strips, you can hold title, with conditions." },
+    { "text": "Beach house? Fideicomiso." }
+  ],
+  "tail": 1800,
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    ["fifty years", "50 years"]
+  ],
+  "coverStyle": "paper",
+  "cover": {
+    "series": "One word",
+    "ep": "Fideicomiso",
+    "place": "Mexico",
+    "verdict": "BANK TRUST",
+    "figure": "50 years"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "kicker": "Mexico · foreign buyers",
+        "text": "A beach house\nin Mexico?\n*Fideicomiso*"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "Fideicomiso",
+      "data": {
+        "kicker": "In the strip",
+        "title": "*Fideicomiso:*\na bank trust",
+        "rows": [
+          { "k": "Trustee", "v": "A bank", "at": "bank" },
+          { "k": "Use", "v": "You", "at": "You use" },
+          { "k": "Rental income", "v": "Via others", "on": true, "at": "earn" }
+        ],
+        "sources": [
+          { "n": 1, "text": "Ley de Inversión Extranjera art. 11-12" }
+        ],
+        "sourceAt": "trust"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "Fifty years",
+      "data": {
+        "kicker": "The trust",
+        "value": 50,
+        "unit": "years",
+        "label": "At most.\nExtension on request.",
+        "scale": {
+          "min": 0,
+          "max": 100,
+          "major": 25,
+          "labelEvery": 2,
+          "unit": "YEARS",
+          "mark": "MAXIMUM"
+        },
+        "at": "Fifty",
+        "countMs": 1300,
+        "sources": [
+          { "n": 2, "text": "Ley de Inversión Extranjera art. 13" }
+        ]
+      }
+    },
+    {
+      "type": "hook",
+      "startAt": "Outside the",
+      "data": {
+        "figure": { "text": "50 km", "locks": [450, 750], "size": 300 },
+        "card": "from beaches · 100 km from borders\nConstitution art. 27 · LIE art. 10 A",
+        "small": "Outside: title can be yours,\non conditions",
+        "smallAt": "you can",
+        "backdrop": {
+          "iso": "MEX",
+          "view": { "cy": 0.76, "fill": 0.5 },
+          "zoom": { "from": 0.55, "to": 1.0, "s": 0, "d": 3600 },
+          "wideShift": [0, 0]
+        }
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "Beach house",
+      "data": {
+        "headline": "Beach house?\n*Fideicomiso.*",
+        "follow": "Buying in Mexico?\nFollow @foreignyield",
+        "followAt": 900
+      }
+    }
+  ]
+}
