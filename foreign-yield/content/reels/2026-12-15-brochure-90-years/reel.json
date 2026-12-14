@@ -33,7 +33,7 @@
       "type": "hook",
       "data": {
         "figure": { "text": "50 years", "locks": [0, 420], "size": 230 },
-        "card": "what the contract says",
+        "card": "what your Thai lease says",
         "small": "Thailand's law: *not 50*",
         "smallAt": "home",
         "backdrop": {
@@ -104,8 +104,7 @@
         "lines": [
           { "text": "May be", "at": "may" },
           { "text": "renewed:", "at": "renewed" },
-          { "text": "*up to 30*", "at": "up" },
-          { "text": "years", "at": "years" }
+          { "text": "*up to 30 years*", "at": "up" }
         ],
         "small": "counted from the renewal",
         "smallAt": "thirty",
@@ -166,7 +165,7 @@
       "startAt": "Sign a fixed",
       "data": {
         "figure": { "text": "50 years", "locks": [0, 420], "size": 230 },
-        "card": "what the contract says",
+        "card": "what your Thai lease says",
         "small": "Fixed term: *30 at most*",
         "backdrop": {
           "iso": "THA",
