@@ -44,10 +44,20 @@
           ],
           "size": 300
         },
-        "card": "Australia's ban on foreigners\nbuying existing homes runs to",
-        "small": "30 June 2029, with narrow exceptions",
+        "card": "End date: Australia's ban on\nforeigners buying existing homes",
+        "small": "30 June 2029, with\nnarrow exceptions",
         "smallAt": "Until mid",
         "backdrop": {
+          "zoom": {
+            "from": 0.85,
+            "to": 1,
+            "s": 0,
+            "d": 3600
+          },
+          "wideShift": [
+            0,
+            0
+          ],
           "view": {
             "cy": 0.79,
             "fill": 0.4
@@ -113,7 +123,7 @@
             "at": "build on"
           }
         ],
-        "note": "Vacant land generally has to be built on within 4 years.",
+        "note": "Vacant land generally has to be built on\nwithin 4 years.",
         "noteAt": "four years",
         "sources": [
           {
@@ -135,8 +145,12 @@
             "at": "government's"
           },
           {
-            "text": "*approval first.*",
+            "text": "approval",
             "at": "approval"
+          },
+          {
+            "text": "*first.*",
+            "at": "first"
           }
         ],
         "small": "whatever the price",
@@ -166,7 +180,7 @@
           "unit": "DAYS",
           "mark": "MINIMUM USE"
         },
-        "at": "Live in it",
+        "at": "leave",
         "countMs": 1600,
         "sources": [
           {
@@ -193,14 +207,14 @@
         },
         "backdrop": {
           "view": {
-            "cy": 0.56,
-            "fill": 0.5
+            "cy": 0.515,
+            "fill": 0.34
           },
           "iso": "AUS",
           "locked": true,
           "points": [],
           "zoom": {
-            "from": 0.4,
+            "from": 1,
             "to": 1,
             "s": 0,
             "d": 3600
