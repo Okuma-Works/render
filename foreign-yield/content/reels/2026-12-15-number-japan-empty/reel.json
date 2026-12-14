@@ -32,11 +32,11 @@
         "smallAt": "nine",
         "backdrop": {
           "iso": "JPN",
-          "view": { "cy": 0.76, "fill": 0.46 },
+          "view": { "cy": 0.69, "fill": 0.36 },
           "zoom": { "from": 0.6, "to": 1, "s": 0, "d": 2600 },
           "wideShift": [0, 0],
           "points": [
-            { "name": "Tokyo", "lat": 35.687, "lon": 139.7495, "at": -300, "side": "left", "dy": 0 }
+            { "name": "Tokyo", "lat": 35.687, "lon": 139.7495, "at": -300, "side": "right", "dx": 40, "dy": 0 }
           ]
         }
       }
@@ -161,14 +161,17 @@
       "data": {
         "figure": { "text": "9,002,000", "locks": [0, 0, 180, 300, 420, 540, 660], "size": 260 },
         "card": "empty homes in Japan,\n2023 survey",
-        "small": "*Empty how?*",
+        "small": "Empty how?",
         "backdrop": {
           "iso": "JPN",
-          "view": { "cy": 0.6, "fill": 0.36 },
+          "view": { "cy": 0.48, "fill": 0.235 },
           "zoom": { "from": 1, "to": 1, "s": 0, "d": 3600 },
           "wideShift": [0, 0],
+          "focusShift": [-5, 0],
           "locked": true,
-          "points": []
+          "points": [
+            { "name": "Tokyo", "lat": 35.687, "lon": 139.7495, "at": 0, "side": "right", "dx": 30, "dy": 70 }
+          ]
         },
         "cta": "Buying in Japan?\nFollow @foreignyield",
         "ctaSmall": "Save this for the next empty-homes headline",
