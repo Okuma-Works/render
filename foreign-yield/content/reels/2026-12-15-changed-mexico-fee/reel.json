@@ -134,13 +134,13 @@
       "data": {
         "iso": "MEX",
         "name": "Mexico",
-        "map": { "view": { "cy": 0.52, "fill": 0.54 }, "scaleBar": false },
+        "map": { "frame": { "x": 80, "y": 350, "w": 920, "h": 926 }, "view": { "cy": 0.52, "fill": 0.54 }, "scaleBar": false },
         "zoom": { "from": 0.45, "to": 1.0, "s": -200, "d": 1600 },
         "zone": { "coastKm": 50, "borderKm": 100, "at": "fifty", "ms": 1300 },
         "points": [
-          { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": "within", "side": "left", "dy": 90 },
-          { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "beaches", "side": "right", "dy": -100 },
-          { "name": "Puerto Vallarta", "lat": 20.6771, "lon": -105.245, "at": "hundred", "side": "right", "dy": 110 }
+          { "name": "Cancún", "lat": 21.17, "lon": -86.83, "at": "kilometres", "side": "left", "dy": 90 },
+          { "name": "Cabo San Lucas", "lat": 22.8928, "lon": -109.9045, "at": "within", "side": "right", "dy": -100 },
+          { "name": "Puerto Vallarta", "lat": 20.6771, "lon": -105.245, "at": "beaches", "side": "left", "dy": 110 }
         ],
         "sources": [
           { "n": 4, "text": "Constitution art. 27 · Natural Earth" }
@@ -157,7 +157,7 @@
           { "label": "This year", "text": "5,252.02", "at": 150 },
           { "label": "The rise: over half", "text": "+ 2,747.98", "at": "jumps" }
         ],
-        "result": { "label": "From 1 January 2027 · MXN", "text": "8,000.00", "at": "eight", "ms": 600 },
+        "result": { "label": "From 1 January 2027 · MXN", "text": "8,000.00", "at": "half", "ms": 600 },
         "sources": [
           { "n": 5, "text": "Ley Federal de Derechos art. 25, XV" }
         ],
@@ -172,7 +172,7 @@
         "card": "Both fees rise:\nbeach and inland",
         "backdrop": {
           "iso": "MEX",
-          "view": { "cy": 0.6, "fill": 0.46 },
+          "view": { "cy": 0.56, "fill": 0.25 },
           "zoom": { "from": 1, "to": 1, "s": 0, "d": 2400 },
           "wideShift": [0, 0],
           "locked": true,
