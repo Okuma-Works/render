@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   render:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04            # pinned: Playwright 1.60 does not know the newer image yet
     timeout-minutes: 70
     defaults:
       run:
@@ -106,3 +106,16 @@ jobs:
             echo "::endgroup::"
           done <<< "$JOBS"
           exit $failed
+
+      # If anything broke before a piece was rendered, say so in its release, so the producer stops waiting at once.
+      - name: Tell the producer it failed
+        if: failure() && steps.todo.outputs.jobs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOBS: ${{ steps.todo.outputs.jobs }}
+        run: |
+          echo failed > done.txt
+          echo "The run broke before rendering: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > check.txt
+          while IFS='|' read -r tag _; do
+            [ -n "$tag" ] && ! gh release view "$tag" > /dev/null 2>&1 && gh release create "$tag" done.txt check.txt --title "$tag" --notes "Failed" || true
+          done <<< "$JOBS"
