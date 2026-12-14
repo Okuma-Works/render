@@ -1,0 +1,185 @@
+{
+  "title": "Contract vs law: the Thai lease",
+  "station": "CONTRACT VS LAW · THAILAND",
+  "status": "written 2026-12-14, not voiced. Facts: research/thailand.md",
+  "_points": "No named points: the piece is about the whole country, and no town coordinates are needed.",
+  "lines": [
+    { "text": "Sign a fifty-year lease on a home in Thailand, and the law cuts it to thirty." },
+    { "text": "So do you get thirty? Guess now." },
+    { "text": "The contract says fifty. The law says thirty. It may be renewed, for up to thirty years from the renewal." },
+    { "text": "Thirty is not automatic. If the lease is in writing but not registered with the proper official, only three years can be enforced." },
+    { "text": "Sign a fixed term of fifty, and thirty is the most." }
+  ],
+  "tail": 1800,
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    ["fifty-year", "50-year"],
+    ["thirty years", "30 years"],
+    ["three years", "3 years"],
+    ["thirty", "30"],
+    ["fifty", "50"]
+  ],
+  "coverStyle": "paper",
+  "cover": {
+    "series": "Contract vs law",
+    "ep": "The lease",
+    "place": "Thailand",
+    "verdict": "LAW: 30",
+    "figure": "50 years"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": { "text": "50 years", "locks": [0, 420], "size": 230 },
+        "card": "what the contract says",
+        "small": "Thailand's law: *not 50*",
+        "smallAt": "home",
+        "backdrop": {
+          "iso": "THA",
+          "view": { "cy": 0.74, "fill": 0.46 },
+          "zoom": { "from": 0.65, "to": 1.0, "s": 0, "d": 2600 },
+          "wideShift": [3, 2],
+          "points": []
+        }
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "and the law",
+      "data": {
+        "kicker": "The cut",
+        "value": 30,
+        "unit": "years",
+        "label": "The longest fixed\nterm of a lease.",
+        "scale": {
+          "min": 0,
+          "max": 60,
+          "major": 10,
+          "labelEvery": 1,
+          "unit": "YEARS",
+          "mark": "THE LAW",
+          "ghost": { "to": 50, "label": "CONTRACT: 50" }
+        },
+        "at": "law",
+        "countMs": 900,
+        "sources": [{ "n": 1, "text": "Civil and Commercial Code s.540" }]
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "So do you",
+      "data": {
+        "kicker": "Your call",
+        "lines": [
+          { "text": "So do you", "at": "So" },
+          { "text": "get *30?*", "at": "get" }
+        ],
+        "small": "Lock in your guess",
+        "smallAt": "Guess"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "The contract says",
+      "data": {
+        "kicker": "Side by side",
+        "title": "Contract\nvs *law*",
+        "rows": [
+          { "k": "The contract", "v": "50 years", "at": "contract" },
+          { "k": "The law", "v": "30 years", "on": true, "at": "law" }
+        ],
+        "note": "50 is an example: any longer\nterm is cut to 30.",
+        "noteAt": "thirty",
+        "sources": [{ "n": 1, "text": "Civil and Commercial Code s.540" }],
+        "sourceAt": "law"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "It may be",
+      "data": {
+        "kicker": "The law also says",
+        "lines": [
+          { "text": "May be", "at": "may" },
+          { "text": "renewed:", "at": "renewed" },
+          { "text": "*up to 30*", "at": "up" },
+          { "text": "years", "at": "years" }
+        ],
+        "small": "counted from the renewal",
+        "smallAt": "from",
+        "sources": [{ "n": 1, "text": "Civil and Commercial Code s.540" }],
+        "sourceAt": "renewed"
+      }
+    },
+    {
+      "type": "stamp",
+      "startAt": "Thirty is not",
+      "data": {
+        "question": "Is 30\n*automatic?*",
+        "verdict": "NO",
+        "verdictAt": "not",
+        "small": "A second rule decides it",
+        "smallAt": "automatic"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "If the lease",
+      "data": {
+        "kicker": "The second rule",
+        "title": "A long lease\nneeds *both*",
+        "rows": [
+          { "k": "In writing", "v": "Needed", "at": "writing" },
+          { "k": "Registered", "v": "Needed", "on": true, "at": "registered" }
+        ],
+        "note": "Registered with the\ncompetent official",
+        "noteAt": "proper",
+        "sources": [{ "n": 2, "text": "Civil and Commercial Code s.538" }],
+        "sourceAt": "lease"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "only three",
+      "data": {
+        "kicker": "Not registered",
+        "value": 3,
+        "unit": "years",
+        "label": "The most you can enforce if it is\nin writing but not registered.",
+        "scale": {
+          "min": 0,
+          "max": 60,
+          "major": 10,
+          "labelEvery": 1,
+          "unit": "YEARS",
+          "ghost": { "to": 50, "label": "CONTRACT: 50" }
+        },
+        "at": "only",
+        "countMs": 800,
+        "sources": [{ "n": 2, "text": "Civil and Commercial Code s.538" }]
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "Sign a fixed",
+      "data": {
+        "figure": { "text": "50 years", "locks": [0, 420], "size": 230 },
+        "card": "what the contract says",
+        "small": "Fixed term: *30 at most*",
+        "backdrop": {
+          "iso": "THA",
+          "view": { "cy": 0.55, "fill": 0.3 },
+          "zoom": { "from": 0.65, "to": 1.0, "s": 0, "d": 2400 },
+          "wideShift": [0, 0],
+          "locked": true,
+          "points": []
+        },
+        "cta": "Buying in Thailand?\nFollow @foreignyield",
+        "ctaSmall": "General information, not legal advice",
+        "ctaAt": 900
+      }
+    }
+  ]
+}
