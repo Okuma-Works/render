@@ -105,7 +105,7 @@
         "verdict": "YES, BUT",
         "verdictAt": "Yes",
         "small": "Constitution art. 27: no direct ownership in the strip",
-        "smallAt": "directly"
+        "smallAt": "but"
       }
     },
     {
@@ -227,7 +227,7 @@
           }
         ],
         "small": "until it is converted to full ownership",
-        "smallAt": "converted",
+        "smallAt": "until",
         "sources": [
           {
             "n": 3,
