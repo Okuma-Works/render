@@ -45,8 +45,8 @@
         "backdrop": {
           "iso": "MEX",
           "view": {
-            "cy": 0.68,
-            "fill": 0.5
+            "cy": 0.71,
+            "fill": 0.43
           },
           "focusShift": [
             1.5,
@@ -81,17 +81,9 @@
               "name": "Cabo San Lucas",
               "lat": 22.8928,
               "lon": -109.9045,
-              "at": "can't",
+              "at": "Mexico",
               "side": "right",
               "dy": -60
-            },
-            {
-              "name": "Puerto Vallarta",
-              "lat": 20.6771,
-              "lon": -105.245,
-              "at": "title",
-              "side": "left",
-              "dy": 70
             }
           ]
         }
@@ -138,7 +130,7 @@
             "name": "Cabo San Lucas",
             "lat": 22.8928,
             "lon": -109.9045,
-            "at": "constitution",
+            "at": "kilometres",
             "side": "right"
           }
         ],
@@ -172,7 +164,7 @@
             "k": "Rental income",
             "v": "You",
             "on": true,
-            "at": "rent"
+            "at": 3200
           }
         ],
         "sources": [
@@ -227,7 +219,7 @@
           }
         ],
         "small": "until it is converted to full ownership",
-        "smallAt": "until",
+        "smallAt": "Outsiders",
         "sources": [
           {
             "n": 3,
