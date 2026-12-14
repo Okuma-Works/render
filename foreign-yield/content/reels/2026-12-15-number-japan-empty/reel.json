@@ -86,8 +86,8 @@
         ],
         "stepsAt": "from",
         "stepMs": 800,
-        "axis": { "max": 16, "major": 2, "every": 4, "unit": "%" },
-        "axisNote": "2018 → 2023",
+        "axis": { "max": 16, "major": 2, "every": 4, "unit": "" },
+        "axisNote": "        2018                 2023",
         "sources": [ { "n": 1, "text": "Statistics Bureau · 2018 and 2023" } ],
         "sourceAt": "six"
       }
@@ -127,7 +127,7 @@
       "startAt": "Yet that",
       "data": {
         "kicker": "From 2018 to 2023",
-        "title": "Where the\n*rise* is",
+        "title": "*+369,000*\nof the rise",
         "titleAt": 0,
         "rows": [
           { "k": "All vacant\nhomes", "v": "+513,000", "at": "Yet" },
