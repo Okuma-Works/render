@@ -59,8 +59,8 @@
             0
           ],
           "view": {
-            "cy": 0.79,
-            "fill": 0.4
+            "cy": 0.83,
+            "fill": 0.32
           },
           "focusShift": [
             6,
@@ -74,7 +74,7 @@
               "lon": 151.2125,
               "at": -300,
               "side": "left",
-              "dy": -20
+              "dy": 0
             },
             {
               "name": "Brisbane",
@@ -82,7 +82,7 @@
               "lon": 153.0331,
               "at": "existing",
               "side": "left",
-              "dy": -90
+              "dy": -95
             }
           ]
         }

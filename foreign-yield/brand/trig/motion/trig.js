@@ -247,6 +247,7 @@
           const k = p(t, w.s, cfg.dur || 300);
           w.mi.style.transform = k >= 1 ? 'none' : `translateY(${(1 - k) * 1.05}em)`;
           w.m.style.overflow = k >= 1 ? 'visible' : 'hidden';
+          w.mi.style.visibility = k > 0 ? 'visible' : 'hidden';   // letter tips showed above the mask while a word waited
         });
         uls.forEach(o => {
           const k = p(t, o.at, 460, 'inOut');
