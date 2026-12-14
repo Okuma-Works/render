@@ -75,7 +75,7 @@
               "lon": -86.83,
               "at": -300,
               "side": "left",
-              "dy": -90
+              "dy": 30
             },
             {
               "name": "Cabo San Lucas",
@@ -83,7 +83,7 @@
               "lon": -109.9045,
               "at": "Mexico",
               "side": "right",
-              "dy": -60
+              "dy": -100
             }
           ]
         }
@@ -124,14 +124,16 @@
             "lat": 21.17,
             "lon": -86.83,
             "at": "beach",
-            "side": "left"
+            "side": "left",
+            "dy": 90
           },
           {
             "name": "Cabo San Lucas",
             "lat": 22.8928,
             "lon": -109.9045,
             "at": "kilometres",
-            "side": "right"
+            "side": "right",
+            "dy": -100
           }
         ],
         "sources": [
@@ -164,7 +166,7 @@
             "k": "Rental income",
             "v": "You",
             "on": true,
-            "at": 3200
+            "at": "and rent"
           }
         ],
         "sources": [
@@ -210,15 +212,19 @@
         "kicker": "Before you sign",
         "lines": [
           {
-            "text": "Ejido land:",
-            "at": "ejido"
+            "text": "Walk away",
+            "at": "One"
           },
           {
-            "text": "*walk away.*",
-            "at": "land"
+            "text": "from",
+            "at": "from"
+          },
+          {
+            "text": "*ejido land.*",
+            "at": "ejido"
           }
         ],
-        "small": "until it is converted to full ownership",
+        "small": "Outsiders can't buy it until it is converted to full ownership",
         "smallAt": "Outsiders",
         "sources": [
           {
@@ -241,6 +247,7 @@
           ],
           "size": 230
         },
+        "card": "from the beach:\nno foreign title",
         "backdrop": {
           "iso": "MEX",
           "view": {
