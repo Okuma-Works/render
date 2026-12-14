@@ -242,8 +242,12 @@ async function main() {
   }
   const cols = sheetN === 1 ? Math.min(n, 4) : sheetN, rows = Math.ceil(n / cols);
   const sheetOut = path.join(dir, 'contact-sheet.png');
-  const sh = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1', '-i', path.join(tmp, 's-%04d.png'),
-    '-vf', `scale=360:-1,tile=${cols}x${rows}:padding=14:margin=14:color=0x1c1c1c`, '-frames:v', '1', sheetOut], { encoding: 'utf8' });
+  // One input per frame, each brought to the same pixel format first: as one image sequence, ffmpeg 6 restarts the tile when
+  // a screenshot's format changes and silently drops every frame before it (GitHub's runner did, 2026-12-14).
+  const shots = Array.from({ length: n }, (_, i) => path.join(tmp, `s-${String(i + 1).padStart(4, '0')}.png`));
+  const sh = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...shots.flatMap(f => ['-i', f]), '-filter_complex',
+    shots.map((_, i) => `[${i}:v]scale=360:-1,format=rgb24,setsar=1[f${i}];`).join('') + shots.map((_, i) => `[f${i}]`).join('')
+    + `concat=n=${n}:v=1,tile=${cols}x${rows}:padding=14:margin=14:color=0x1c1c1c[o]`, '-map', '[o]', '-frames:v', '1', sheetOut], { encoding: 'utf8' });
   if (sh.status !== 0) console.warn('contact sheet failed:', sh.stderr);
   else console.log('wrote', path.relative(process.cwd(), sheetOut));
   fs.rmSync(tmp, { recursive: true, force: true });
