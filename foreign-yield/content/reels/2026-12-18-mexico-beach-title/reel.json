@@ -110,7 +110,8 @@
           "view": {
             "cy": 0.52,
             "fill": 0.54
-          }
+          },
+          "scaleBar": false
         },
         "zone": {
           "coastKm": 50,
@@ -160,13 +161,13 @@
           {
             "k": "Use",
             "v": "You",
-            "at": "use"
+            "at": "You get"
           },
           {
             "k": "Rental income",
             "v": "You",
             "on": true,
-            "at": "and rent"
+            "at": "use"
           }
         ],
         "sources": [
@@ -194,8 +195,8 @@
           "unit": "YEARS",
           "mark": "MAXIMUM"
         },
-        "at": "fifty",
-        "countMs": 1500,
+        "at": "trust",
+        "countMs": 1400,
         "sources": [
           {
             "n": 2,
@@ -224,7 +225,7 @@
             "at": "ejido"
           }
         ],
-        "small": "Outsiders can't buy it until it is converted to full ownership",
+        "small": "Outsiders can't buy it until it is\nconverted to full ownership",
         "smallAt": "Outsiders",
         "sources": [
           {
@@ -251,7 +252,7 @@
         "backdrop": {
           "iso": "MEX",
           "view": {
-            "cy": 0.5,
+            "cy": 0.585,
             "fill": 0.5
           },
           "zoom": {
