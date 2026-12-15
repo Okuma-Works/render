@@ -1,0 +1,82 @@
+{
+  "title": "Two homes by the sea: Mexico or Japan",
+  "voiceless": true,
+  "head": "PICK ONE",
+  "status": "voiceless reach reel, loops. Facts: research/mexico.md (LIE arts. 11, 13), research/japan.md row 6",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "coverStyle": "paper",
+  "cover": {
+    "scene": 0,
+    "head": "PICK ONE"
+  },
+  "scenes": [
+    {
+      "type": "pick",
+      "start": 0,
+      "end": 17000,
+      "data": {
+        "intro": {
+          "title": "Along Mexico's beaches,\na foreigner can't\n*hold title.*",
+          "timer": {
+            "label": "PICK A OR B"
+          }
+        },
+        "options": [
+          {
+            "place": "Mexico",
+            "iso": "MEX",
+            "main": 3500,
+            "figure": "50",
+            "unit": " years",
+            "line": "at most, extendable on request.",
+            "art": {
+              "kind": "coast",
+              "frontTag": "YOUR BEACH HOUSE",
+              "holder": "A BANK TRUST",
+              "bar": "USE: UP TO 50 YEARS",
+              "barW": 440
+            },
+            "catch": {
+              "head": "A bank trust, not title",
+              "text": "Along the beaches, a trust gives use and enjoyment for up to 50 years, extendable on request.",
+              "art": {}
+            }
+          },
+          {
+            "place": "Japan",
+            "iso": "JPN",
+            "main": 2500,
+            "figure": "Report",
+            "line": "within 20 days after the acquisition.",
+            "art": {
+              "kind": "coast",
+              "frontTag": "YOUR BEACH HOUSE",
+              "holder": "REPORT AFTER BUYING",
+              "bar": "REPORT IT: 20 DAYS",
+              "barW": 200
+            },
+            "catch": {
+              "head": "Report it in 20 days",
+              "text": "A buyer who counts as a non-resident reports it afterwards, in Japanese.",
+              "art": {}
+            }
+          }
+        ],
+        "outro": {
+          "title": "*A* or\n*B?*",
+          "rows": [
+            "Mexico: a bank trust, not title",
+            "Japan: buy, then report"
+          ],
+          "ask": "Comment *A* or *B.*\nFollow for the next pick."
+        },
+        "t": {
+          "intro": 3400,
+          "slot": 4800,
+          "outro": 2800,
+          "catchAt": 2500
+        }
+      }
+    }
+  ]
+}
