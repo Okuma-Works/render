@@ -37,8 +37,8 @@
         "small": "But 15% of *what?*",
         "smallAt": "Generally",
         "backdrop": {
-          "view": { "lon": -90, "lat": 38, "span": 130, "cy": 0.8 },
-          "stops": [ { "lon": -90, "lat": 38, "span": 90, "at": 0, "ms": 3200 } ],
+          "view": { "lon": -90, "lat": 38, "span": 88, "cy": 0.815 },
+          "stops": [ { "lon": -90, "lat": 38, "span": 80, "at": 0, "ms": 3200 } ],
           "labelSpan": 1,
           "countries": [
             { "iso": "USA", "name": "United States", "verdict": "pending", "at": -300, "lon": -77.0114, "lat": 38.9015 }
@@ -142,13 +142,6 @@
       "data": {
         "figure": { "text": "15%", "locks": [0, 380], "size": 300 },
         "card": "generally of the price,\nnot the profit",
-        "backdrop": {
-          "view": { "lon": -90, "lat": 38, "span": 76, "cy": 0.58 },
-          "labelSpan": 1,
-          "countries": [
-            { "iso": "USA", "name": "United States", "verdict": "pending", "at": -900, "lon": -77.0114, "lat": 38.9015 }
-          ]
-        },
         "cta": "About to buy in the US?\nFollow @foreignyield",
         "ctaSmall": "Save it: 15% of the price, generally",
         "ctaAt": 500
