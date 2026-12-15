@@ -1,0 +1,139 @@
+{
+  "title": "True size: Japan along the US East Coast",
+  "voiceless": true,
+  "head": "TRUE SIZE",
+  "status": "voiceless reach reel, loops. Sizes computed from Natural Earth (research/map-sizes.md M6 to M8). Facts: research/japan.md row 29",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "coverStyle": "map",
+  "cover": {
+    "scene": 0,
+    "head": "TRUE SIZE"
+  },
+  "scenes": [
+    {
+      "type": "overlay",
+      "start": 0,
+      "end": 18400,
+      "data": {
+        "shape": {
+          "iso": "JPN",
+          "label": "Japan"
+        },
+        "over": {
+          "iso": "USA",
+          "box": [
+            -125,
+            24,
+            -66,
+            50
+          ],
+          "label": "Maine to Florida",
+          "focus": [
+            -92,
+            21,
+            -62,
+            48
+          ],
+          "fit": {
+            "from": {
+              "lat": 44.827686,
+              "lon": -66.987012
+            },
+            "to": {
+              "lat": 24.542334,
+              "lon": -81.809229
+            }
+          },
+          "measure": {
+            "from": {
+              "lat": 44.827686,
+              "lon": -66.987012
+            },
+            "to": {
+              "lat": 24.542334,
+              "lon": -81.809229
+            }
+          }
+        },
+        "measure": {
+          "from": "auto",
+          "to": "auto"
+        },
+        "rotate": 0,
+        "t": {
+          "ret": 15200,
+          "retractB": [
+            3900,
+            4400
+          ],
+          "land": [
+            4500,
+            5300
+          ],
+          "measure": [
+            5500,
+            7100
+          ]
+        },
+        "counterOut": 9700,
+        "texts": [
+          {
+            "text": "Japan looks small.\n*Its end to end beats\nMaine to Florida.*",
+            "out": 2300
+          },
+          {
+            "text": "First,\n*Maine to Florida,\nin a straight line.*",
+            "at": 2900,
+            "out": 4700
+          },
+          {
+            "text": "Japan's line is\n*350 km longer.*",
+            "at": 5700,
+            "out": 7300
+          },
+          {
+            "text": "It ends near\n*Havana.*",
+            "at": 7800,
+            "out": 9400
+          },
+          {
+            "text": "In 2023, *1 in 7* homes\nwere vacant, rent, sale\nand holiday homes included.",
+            "at": 9900,
+            "out": 12400
+          },
+          {
+            "text": "Name the next country.\n*Follow to see it measured.*",
+            "at": 13000,
+            "out": 14900
+          },
+          {
+            "text": "Japan looks small.\n*Its end to end beats\nMaine to Florida.*",
+            "at": 15900
+          }
+        ],
+        "pulse": [
+          7500,
+          7950
+        ],
+        "towns": [
+          {
+            "name": "Havana",
+            "lat": 23.1339,
+            "lon": -82.3661
+          }
+        ],
+        "twist": {
+          "text": "13.8",
+          "unit": "% vacant, 2023",
+          "at": 10000,
+          "out": 12900
+        },
+        "platePos": [
+          -330,
+          -30
+        ],
+        "scalePos": "bl"
+      }
+    }
+  ]
+}
