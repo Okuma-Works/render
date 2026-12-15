@@ -78,16 +78,16 @@
         "counterOut": 9700,
         "texts": [
           {
-            "text": "Japan looks small.\n*Its end to end beats\nMaine to Florida.*",
+            "text": "Japan looks small.\n*It's longer than\nMaine to Florida.*",
             "out": 2300
           },
           {
-            "text": "First,\n*Maine to Florida,\nin a straight line.*",
+            "text": "First, *Maine to Florida,*\nas the crow flies.",
             "at": 2900,
             "out": 4700
           },
           {
-            "text": "Japan's line is\n*350 km longer.*",
+            "text": "Japan is\n*350 km longer.*",
             "at": 5700,
             "out": 7300
           },
@@ -97,7 +97,7 @@
             "out": 9400
           },
           {
-            "text": "Is it full? In 2023,\n*1 in 7* homes were vacant,\nrent, sale, holiday included.",
+            "text": "All that land, and\n*1 in 7* of its homes\nsits empty.",
             "at": 9900,
             "out": 12400
           },
@@ -107,7 +107,7 @@
             "out": 14900
           },
           {
-            "text": "Japan looks small.\n*Its end to end beats\nMaine to Florida.*",
+            "text": "Japan looks small.\n*It's longer than\nMaine to Florida.*",
             "at": 15900
           }
         ],
@@ -117,6 +117,16 @@
         ],
         "towns": [
           {
+            "name": "Boston",
+            "lat": 42.3319,
+            "lon": -71.072
+          },
+          {
+            "name": "Miami",
+            "lat": 25.7896,
+            "lon": -80.226
+          },
+          {
             "name": "Havana",
             "lat": 23.1339,
             "lon": -82.3661
@@ -124,7 +134,7 @@
         ],
         "twist": {
           "text": "13.8",
-          "unit": "% vacant, 2023",
+          "unit": "% empty",
           "at": 10000,
           "out": 12900
         },
@@ -135,5 +145,36 @@
         "scalePos": "bl"
       }
     }
+  ],
+  "loopAt": 15900,
+  "warp": [
+    [
+      0,
+      0
+    ],
+    [
+      2900,
+      3774
+    ],
+    [
+      5700,
+      6927
+    ],
+    [
+      7800,
+      9953
+    ],
+    [
+      9900,
+      12053
+    ],
+    [
+      13000,
+      15901
+    ],
+    [
+      15900,
+      19188
+    ]
   ]
 }
