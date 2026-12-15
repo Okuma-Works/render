@@ -1,0 +1,144 @@
+{
+  "title": "True size: Indonesia over the United States",
+  "voiceless": true,
+  "head": "TRUE SIZE",
+  "status": "voiceless reach reel, loops. Sizes computed from Natural Earth (research/map-sizes.md). Facts: research/indonesia.md I1",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "coverStyle": "map",
+  "cover": {
+    "scene": 0,
+    "head": "TRUE SIZE"
+  },
+  "scenes": [
+    {
+      "type": "overlay",
+      "start": 0,
+      "end": 21200,
+      "data": {
+        "shape": {
+          "iso": "IDN",
+          "label": "Indonesia"
+        },
+        "over": {
+          "iso": "USA",
+          "box": [
+            -125,
+            24,
+            -66,
+            50
+          ],
+          "label": "Lower 48",
+          "measure": {
+            "from": "auto",
+            "to": "auto"
+          }
+        },
+        "measure": {
+          "from": "auto",
+          "to": "auto"
+        },
+        "rotate": 0,
+        "zoom": {
+          "at": {
+            "lat": -8.65,
+            "lon": 115.22
+          },
+          "label": "Bali",
+          "z": 7,
+          "t": [
+            9000,
+            10600
+          ],
+          "back": [
+            16200,
+            17300
+          ]
+        },
+        "t": {
+          "ret": 18000,
+          "retractB": [
+            3900,
+            4400
+          ],
+          "land": [
+            4500,
+            5300
+          ],
+          "measure": [
+            5500,
+            7100
+          ]
+        },
+        "counterOut": 12000,
+        "texts": [
+          {
+            "text": "Your map is lying.\n*Indonesia is longer\nthan the lower 48.*",
+            "out": 2300
+          },
+          {
+            "text": "First,\n*the lower 48.*",
+            "at": 2900,
+            "out": 4700
+          },
+          {
+            "text": "About\n*680 km longer.*",
+            "at": 5700,
+            "out": 7300
+          },
+          {
+            "text": "It sticks out\non *both coasts.*",
+            "at": 7800,
+            "out": 8900
+          },
+          {
+            "text": "And Bali?\n*Only this wide.*",
+            "at": 9500,
+            "out": 11700
+          },
+          {
+            "text": "Can a foreigner own it?\n*Not freehold.*\nNot anywhere in it.",
+            "at": 12300,
+            "out": 13900
+          },
+          {
+            "text": "Live there, and you\ncan hold *a right to use it.*",
+            "at": 14400,
+            "out": 16400
+          },
+          {
+            "text": "Which country\n*should be next?*",
+            "at": 17400,
+            "out": 19000
+          },
+          {
+            "text": "Your map is lying.\n*Indonesia is longer\nthan the lower 48.*",
+            "at": 19700
+          }
+        ],
+        "sources": [
+          {
+            "n": 1,
+            "text": "UUPA 21, 42 · GR 18/2021 arts. 52, 71"
+          }
+        ],
+        "sourceAt": 12400,
+        "sourceOut": 16400,
+        "lease": {
+          "label": "HAK PAKAI · UP TO 30 YEARS",
+          "renew": "PRIVATE LAND · NEW DEED IF OWNER AGREES",
+          "at": 14700,
+          "out": 16300,
+          "years": 30
+        },
+        "pulse": [
+          7400,
+          7850
+        ],
+        "hatch": [
+          12500,
+          14000
+        ]
+      }
+    }
+  ]
+}
