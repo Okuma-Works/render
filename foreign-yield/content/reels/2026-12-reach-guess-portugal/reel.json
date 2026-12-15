@@ -1,0 +1,107 @@
+{
+  "title": "Guess the country: Portugal",
+  "voiceless": true,
+  "head": "GUESS THE COUNTRY",
+  "status": "voiceless reach reel, loops. Facts: research/portugal.md (rights of foreigners, IMI art. 112 n.o 3, Tabela Geral do Imposto do Selo verba 1.1)",
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "coverStyle": "map",
+  "cover": {
+    "scene": 0,
+    "head": "GUESS THE COUNTRY"
+  },
+  "scenes": [
+    {
+      "type": "guess",
+      "start": 0,
+      "end": 19400,
+      "data": {
+        "iso": "PRT",
+        "box": [
+          -10,
+          36.5,
+          -6,
+          42.5
+        ],
+        "texts": [
+          {
+            "text": "Name this\ncountry *in 3 clues.*",
+            "out": 800
+          },
+          {
+            "text": "Clue 1.\n*Hard.*",
+            "at": 1300,
+            "out": 5000
+          },
+          {
+            "text": "Clue 2.\n*Easier.*",
+            "at": 5500,
+            "out": 8600
+          },
+          {
+            "text": "Last clue.\n*Easy.*",
+            "at": 9100,
+            "out": 11400
+          },
+          {
+            "text": "Time's up.\n*Name it.*",
+            "at": 11900,
+            "out": 12650
+          },
+          {
+            "text": "Buying a home?\n*Stamp duty: 0.8%.*",
+            "at": 13200,
+            "out": 14800
+          },
+          {
+            "text": "Comment your clue: *1, 2 or 3.*\nFollow for the next round.",
+            "at": 15200,
+            "out": 17000
+          },
+          {
+            "text": "Name this\ncountry *in 3 clues.*",
+            "at": 18000
+          }
+        ],
+        "clues": [
+          {
+            "text": "A foreigner has the same rights as a citizen here, with few exceptions.",
+            "draw": "house"
+          },
+          {
+            "text": "Leave a home empty for over a year and its yearly tax triples.",
+            "draw": "taxbar"
+          },
+          {
+            "text": "Buy a property here and the stamp duty is 0.8% of its value.",
+            "draw": "stamp"
+          }
+        ],
+        "answer": "Portugal",
+        "t": {
+          "clue": [
+            1500,
+            5500,
+            9100
+          ],
+          "timer": [
+            1300,
+            12400
+          ],
+          "answer": 12700,
+          "ret": 17000,
+          "chipPulse": 15700
+        },
+        "progress": [
+          0.3,
+          0.55,
+          0.8
+        ],
+        "payoff": {
+          "draw": "stamp",
+          "label": "STAMP DUTY 0.8% OF THE VALUE",
+          "at": 13300
+        }
+      }
+    }
+  ]
+}
