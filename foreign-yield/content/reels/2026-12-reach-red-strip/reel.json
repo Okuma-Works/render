@@ -66,7 +66,7 @@
         ],
         "texts": [
           {
-            "text": "Foreigners can never\n*own land directly*\nin the red.",
+            "text": "Foreigners never\n*own land directly*\nin the red.",
             "out": 2400
           },
           {
@@ -90,7 +90,7 @@
             "out": 15900
           },
           {
-            "text": "Foreigners can never\n*own land directly*\nin the red.",
+            "text": "Foreigners never\n*own land directly*\nin the red.",
             "at": 16900
           }
         ],
