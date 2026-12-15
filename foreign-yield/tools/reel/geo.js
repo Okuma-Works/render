@@ -159,4 +159,33 @@ function place(name, adm0) {
   const p = all[0];
   return p ? { name, lon: p.geometry.coordinates[0], lat: p.geometry.coordinates[1] } : null;
 }
-module.exports = { chartFor, place, worldFor };
+// ---- true-size reels: full-resolution rings of a shape spec { iso | isos, box? } and their farthest pair
+function shapeRings(spec) {
+  const isos = spec.isos || [spec.iso], out = [];
+  load('ne_50m_admin_0_countries').forEach(f => {
+    if (!isos.includes(f.properties.ADM0_A3) && !isos.includes(f.properties.ISO_A3)) return;
+    polyRings(f.geometry).forEach(r => {
+      if (r.length < 4) return;
+      const cx = r.reduce((s, p) => s + p[0], 0) / r.length, cy = r.reduce((s, p) => s + p[1], 0) / r.length;
+      if (!spec.box || (cx >= spec.box[0] && cx <= spec.box[2] && cy >= spec.box[1] && cy <= spec.box[3])) out.push(r);
+    });
+  });
+  return out;
+}
+const R_EARTH = 6371.0088;
+function greatCircle(a, b) {
+  const rad = Math.PI / 180, p1 = a[1] * rad, p2 = b[1] * rad, dl = (b[0] - a[0]) * rad;
+  const h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return 2 * R_EARTH * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+// the two vertices farthest apart (great-circle), pruned by the convex-ish extremes first so thousands of points stay quick
+function diameter(rings) {
+  const pts = rings.flat();
+  let best = { km: 0, from: null, to: null };
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const d = greatCircle(pts[i], pts[j]);
+    if (d > best.km) best = { km: d, from: pts[i], to: pts[j] };
+  }
+  return best;
+}
+module.exports = { chartFor, place, worldFor, shapeRings, diameter, greatCircle };

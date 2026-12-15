@@ -64,6 +64,94 @@
     });
   }
 
+  // true-size cover (reach reels): head line, the question, the map with the shape laid over the region at one scale, the figure
+  function overlayCover(d, c) {
+    const D = d.data, LAND = '#F4F2EB', SEA = '#CFE0E0';
+    const WIN = { x: 80, y: 770, w: 920, h: 600 };
+    el('cv mono', `left:80px;top:376px;font-size:32px;font-weight:600;letter-spacing:0.09em;color:${c.soft}`, d.head || 'TRUE SIZE');
+    const q = el('cv', `left:80px;top:430px;font-weight:620;letter-spacing:-0.025em;line-height:0.97;color:${INK}`, String((D.texts && D.texts[0] ? D.texts[0].text : '')).replace(/\*([^*]+)\*/g, `<span style="color:${RED}">$1</span>`).replace(/\n/g, '<br>'));
+    q.style.whiteSpace = 'nowrap'; q.style.fontSize = '118px';
+    const L = AEA.overlay(D, d.world, { w: WIN.w, h: WIN.h }), k = L.k;
+    const ms = document.createElementNS(NS, 'svg'); ms.setAttribute('width', 1080); ms.setAttribute('height', 1920); ms.style.cssText = 'position:absolute;left:0;top:0'; stage.appendChild(ms);
+    const defs = sv(ms, 'defs'), cp = sv(defs, 'clipPath', { id: 'oc' }); sv(cp, 'rect', { x: WIN.x, y: WIN.y, width: WIN.w, height: WIN.h });
+    sv(ms, 'rect', { x: WIN.x, y: WIN.y, width: WIN.w, height: WIN.h, fill: SEA });
+    const g = sv(sv(ms, 'g', { 'clip-path': 'url(#oc)' }), 'g', { transform: `translate(${WIN.x + WIN.w / 2} ${WIN.y + WIN.h / 2})` });
+    sv(g, 'path', { d: AEA.pathOf(L.awayCtx, k, L.view[0], L.view[1]), fill: LAND, stroke: INK, 'stroke-opacity': 0.55, 'stroke-width': 1.4, 'stroke-linejoin': 'round' });
+    sv(g, 'path', { d: AEA.pathOf(L.B.km, k, L.view[0], L.view[1]), fill: '#FAF8F2', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' });
+    sv(g, 'path', { d: AEA.pathOf(L.aFinal, k, L.view[0], L.view[1]), fill: RED, 'fill-opacity': 0.2, stroke: RED, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    sv(ms, 'rect', { x: WIN.x, y: WIN.y, width: WIN.w, height: WIN.h, fill: 'none', stroke: INK, 'stroke-width': 4 });
+    const km = L.A.meas ? AEA.round10(L.A.meas.km) : 0, kb = L.B.meas ? AEA.round10(L.B.meas.km) : 0;
+    const fg2 = el('cv', `left:80px;top:1400px;font-weight:420;font-stretch:100%;letter-spacing:-0.03em;color:${RED}`, km ? AEA.fmt(km) + '<span style="font-size:0.38em;margin-left:0.1em;color:' + RED + '">km</span>' : '');
+    fitW(fg2, 640, 80, 220);
+    if (kb) el('cv mono', `left:80px;top:1400px;margin-top:${parseFloat(fg2.style.fontSize) + 14}px;font-size:28px;font-weight:600;letter-spacing:0.06em;color:${INK}`, (D.over.label || '').toUpperCase() + ' ' + AEA.fmt(kb) + ' KM');
+  }
+
+  // reach covers (choice, rules, oneIn): head line, the headline of the reel, and the picture the reel is about
+  function outlineIn(world, spec, x, y, w, h, stroke) {
+    const A = AEA.pick(world, spec);
+    let rings = A.rings;
+    if (spec.main) {
+      const ar = r => Math.abs(r.reduce((s2, p, i) => s2 + (i ? r[i - 1][0] * p[1] - p[0] * r[i - 1][1] : 0), 0));
+      const big = rings.reduce((a, r) => (ar(r) > ar(a) ? r : a), rings[0]), bc = AEA.ringCentre(big);
+      rings = rings.filter(r => AEA.gc(AEA.ringCentre(r), bc) < spec.main);
+    }
+    const c = AEA.mid(AEA.bbox(rings)), pa = AEA.aea(c[0], c[1]), km = rings.map(r => r.map(([a, b]) => pa(a, b))), b = AEA.bbox(km);
+    const k = Math.min(w / (b[2] - b[0]), h / (b[3] - b[1])), ox = x + (w - (b[2] - b[0]) * k) / 2 - b[0] * k, oy = y + (h - (b[3] - b[1]) * k) / 2 - b[1] * k;
+    return km.map(r => 'M' + r.map(([a, bb]) => (a * k + ox).toFixed(1) + ' ' + (bb * k + oy).toFixed(1)).join('L') + 'Z').join('');
+  }
+  function reachCover(d, c) {
+    const D = d.data, mark = t => String(t || '').replace(/\*([^*]+)\*/g, `<span style="color:${RED}">$1</span>`).replace(/\n/g, '<br>');
+    el('cv mono', `left:80px;top:376px;font-size:32px;font-weight:600;letter-spacing:0.09em;color:${c.soft}`, d.head || '');
+    const q = el('cv', `left:80px;top:430px;font-weight:620;letter-spacing:-0.025em;line-height:0.97;color:${INK};font-size:112px`, mark((D.texts && D.texts[0] ? D.texts[0].text : D.intro && D.intro.title) || ''));
+    const qh = q.getBoundingClientRect().height, y0 = 430 + qh + 40;
+    const ms = document.createElementNS(NS, 'svg'); ms.setAttribute('width', 1080); ms.setAttribute('height', 1920); ms.style.cssText = 'position:absolute;left:0;top:0'; stage.appendChild(ms);
+    if (d.type === 'choice' || d.type === 'pick') {
+      D.options.forEach((o, i) => {
+        const y = y0 + i * 300, h = 270;
+        sv(ms, 'rect', { x: 80, y, width: 920, height: h, fill: '#F8F6F0', stroke: INK, 'stroke-width': 4 });
+        sv(ms, 'rect', { x: 100, y: y + 20, width: 52, height: 52, fill: INK });
+        el('cv mono', `left:${100 + 13}px;top:${y + 30}px;font-size:30px;font-weight:700;color:${PAPER}`, 'AB'[i]);
+        el('cv', `left:172px;top:${y + 22}px;font-size:46px;font-weight:680;letter-spacing:-0.02em;color:${INK}`, o.place);
+        const f = el('cv', `left:98px;top:${y + 90}px;font-weight:420;letter-spacing:-0.03em;color:${INK}`, o.figure + (o.unit ? `<span style="font-size:0.38em">${o.unit.replace(/ /g, '&nbsp;')}</span>` : ''));
+        fitW(f, 520, 60, 170);
+        sv(ms, 'path', { d: outlineIn(d.world, { iso: o.iso, box: o.box, main: o.main || 1500 }, 640, y + 20, 330, h - 40), fill: RED, 'fill-opacity': 0.16, stroke: INK, 'stroke-width': 4.5, 'stroke-linejoin': 'round' });
+      });
+    } else if (d.type === 'rules') {
+      D.items.slice().reverse().forEach((it, j) => {
+        const x = 80 + j * 310;
+        sv(ms, 'path', { d: outlineIn(d.world, { iso: it.iso, box: it.box, main: it.main || 1500 }, x, y0 + 20, 270, 330), fill: RED, 'fill-opacity': 0.16, stroke: INK, 'stroke-width': 4.5, 'stroke-linejoin': 'round' });
+        el('cv', `left:${x}px;top:${y0 + 380}px;font-weight:420;font-size:190px;letter-spacing:-0.03em;color:${RED}`, it.n);
+        el('cv mono', `left:${x + 130}px;top:${y0 + 470}px;font-size:26px;font-weight:650;letter-spacing:0.08em;color:${INK}`, it.place.toUpperCase());
+      });
+    } else if (d.type === 'guess') {
+      sv(ms, 'rect', { x: 80, y: y0, width: 420, height: 700, fill: '#F8F6F0', stroke: INK, 'stroke-width': 4 });
+      sv(ms, 'path', { d: outlineIn(d.world, { iso: D.iso, box: D.box, main: D.main || 1500 }, 100, y0 + 20, 380, 660), fill: RED, 'fill-opacity': 0.16, stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+      el('cv', `left:540px;top:${y0 - 40}px;font-weight:420;font-size:560px;letter-spacing:-0.03em;color:${RED}`, '?');
+      el('cv mono', `left:540px;top:${y0 + 560}px;font-size:30px;font-weight:650;letter-spacing:0.08em;color:${INK}`, '3 CLUES');
+      el('cv mono', `left:540px;top:${y0 + 610}px;font-size:30px;font-weight:650;letter-spacing:0.08em;color:${INK}`, '1 COUNTRY');
+    } else if (d.type === 'zonemap') {
+      sv(ms, 'rect', { x: 80, y: y0, width: 920, height: 700, fill: '#CFE0E0', stroke: INK, 'stroke-width': 4 });
+      const mexP = outlineIn(d.world, { iso: D.iso }, 100, y0 + 20, 880, 660);
+      sv(ms, 'path', { d: mexP, fill: '#FAF8F2', stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+      sv(ms, 'path', { d: mexP, fill: 'none', stroke: RED, 'stroke-width': 26, 'stroke-opacity': 0.5, 'stroke-linejoin': 'round' });
+    } else if (d.type === 'oneIn') {
+      const cols = D.cols || 21, rows = D.rows || 14, N = D.n || 7, pitchX = 920 / cols, pitchY = Math.min(pitchX * 1.25, (1560 - y0) / rows);
+      const k = pitchX / 120, mid = Math.floor(rows / 2), cN = Math.floor(cols / 2) - Math.floor(N / 2) + N - 1;
+      let o = '', lit = '', dk = '', roof = '';
+      const rc = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}Z`;
+      let n = 0, nTag = 0;
+      for (let r = 0; r < rows; r++) for (let cc = 0; cc < cols; cc++) {
+        const x = 80 + cc * pitchX + 14 * k, y = y0 + r * pitchY + 22 * k, w = 92 * k, h = 70 * k;
+        o += `M${x} ${y + h}V${y + 22 * k}H${x + w}V${y + h}ZM${x - 8 * k} ${y + 26 * k}L${x + w / 2} ${y - 18 * k}L${x + w + 8 * k} ${y + 26 * k}`;
+        const dark = (((cc - cN) - 3 * (r - mid)) % N + N) % N === 0;
+        const ws = rc(x + 14 * k, y + 34 * k, 22 * k, 22 * k) + rc(x + w - 36 * k, y + 34 * k, 22 * k, 22 * k);
+        if (dark) { dk += ws; n++; if (n % 7 < 4) { roof += `M${x - 8 * k} ${y + 26 * k}L${x + w / 2} ${y - 18 * k}L${x + w + 8 * k} ${y + 26 * k}Z`; nTag++; } } else lit += ws;
+      }
+      sv(ms, 'path', { d: o, fill: '#F8F6F0', stroke: INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' });
+      sv(ms, 'path', { d: lit, fill: RED }); sv(ms, 'path', { d: dk, fill: INK }); sv(ms, 'path', { d: roof, fill: RED });
+    }
+  }
+
   window.__cover = async function (d) {
     await Promise.all([document.fonts.load('620 100px Archivo', 'AaÅ€0123456789'), document.fonts.load('300 100px Archivo'), document.fonts.load('500 28px "Azeret Mono"', 'AaN')]);
     await document.fonts.ready;
@@ -77,6 +165,8 @@
     stage.appendChild(cs);
     [[44, 330], [1036, 330], [44, 1690 - 60], [1036, 1690 - 60]].forEach(([x, y]) => sv(cs, 'path', { d: `M${x - 22} ${y}H${x + 22}M${x} ${y - 22}V${y + 22}`, stroke: fg, 'stroke-width': 2.5, fill: 'none' }));
 
+    if (d.type === 'overlay') return overlayCover(d, { bg, fg, soft });
+    if (['choice', 'rules', 'oneIn', 'guess', 'pick', 'zonemap'].includes(d.type)) return reachCover(d, { bg, fg, soft });
     if (d.world) return worldCover(d, { bg, fg, soft });
 
     // series name, small

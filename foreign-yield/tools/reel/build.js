@@ -22,7 +22,8 @@ const { decodeGray, changedFraction } = require('./png');
 const ROOT = path.resolve(__dirname, '..', '..');
 const PLAYER = path.join(ROOT, 'brand', 'trig', 'motion', 'player.html');
 const COVER = path.join(ROOT, 'brand', 'trig', 'motion', 'cover.html');
-const TYPES = ['hook', 'locator', 'figure', 'verdict', 'statement', 'closing', 'stamp', 'compare', 'sum', 'world'];
+const TYPES = ['hook', 'locator', 'figure', 'verdict', 'statement', 'closing', 'stamp', 'compare', 'sum', 'world', 'overlay', 'guess', 'choice', 'rules', 'oneIn', 'zonemap', 'pick'];
+const NEEDS_WORLD = ['world', 'overlay', 'guess', 'choice', 'rules', 'oneIn', 'zonemap', 'pick'];   // scenes that draw countries from the world data
 
 function loadPlaywright() {
   const tries = [process.env.PLAYWRIGHT, 'playwright',
@@ -46,6 +47,13 @@ const worldCache = {};
 function worldOpts(d) {
   const spans = [(d.view || {}).span || 360].concat((d.stops || []).map(s => s.span || 360));
   return { eps: Math.max(0.008, Math.min(0.1, Math.min(...spans) * 0.0009)) };
+}
+// farthest pair of vertices (great-circle) of a shape, from the full 50 m rings, for measure lines set to "auto"
+function diameters(d) {
+  const geo = require('./geo'), out = {};
+  if (d.shape) out.shape = geo.diameter(geo.shapeRings(d.shape));
+  if (d.over && d.over.measure) out.over = geo.diameter(geo.shapeRings(d.over));
+  return out;
 }
 function worldFor(opts) { const k = JSON.stringify(opts); return worldCache[k] || (worldCache[k] = require('./geo').worldFor(opts)); }
 const geoCache = {};
@@ -79,7 +87,11 @@ async function main() {
     if (!spec.cover) return;
     const c = Object.assign({ series: spec.series, ep: 'EP ' + String(spec.episode || 1).padStart(2, '0'), place: spec.place }, spec.cover);
     c.style = spec.coverStyle || c.style || 'ink';
-    if (c.style === 'map' && c.countries) c.world = worldFor({ eps: 0.04 });
+    if (c.scene != null) {               // a reach-reel cover is drawn from one of the reel's own scenes
+      const sc = scenes[c.scene];
+      c.type = sc.type; c.data = JSON.parse(JSON.stringify(sc.data || {})); c.world = worldFor({ eps: 0.03 });
+      if (sc.type === 'overlay') c.data.__diam = diameters(c.data);
+    } else if (c.style === 'map' && c.countries) c.world = worldFor({ eps: 0.04 });
     else if (c.style === 'map') c.geo = geoFor(c.iso, {});
     c.series = String(c.series || '').toUpperCase(); c.place = String(c.place || '').toUpperCase();
     const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -98,11 +110,13 @@ async function main() {
   const voiceFile = spec.voice ? path.resolve(dir, spec.voice) : (fs.existsSync(path.join(dir, 'voice.mp3')) ? path.join(dir, 'voice.mp3') : null);
   const alignFile = spec.alignment ? path.resolve(dir, spec.alignment) : (fs.existsSync(path.join(dir, 'alignment.json')) ? path.join(dir, 'alignment.json') : null);
   const bedFile = spec.bed ? path.resolve(dir, spec.bed) : null;
-  const hasVoice = !!(voiceFile && fs.existsSync(voiceFile));
+  const voiceless = !!spec.voiceless;          // a reach reel: no voice, no captions, bed and effects only; the scenes time themselves
+  const hasVoice = !voiceless && !!(voiceFile && fs.existsSync(voiceFile));
   const hasBed = !!(bedFile && fs.existsSync(bedFile));
   if (spec.bed && !hasBed) console.warn('bed not found:', bedFile);
   let words, timing;
-  if (alignFile && fs.existsSync(alignFile)) { words = wordsFromAlignment(JSON.parse(fs.readFileSync(alignFile, 'utf8'))); timing = 'alignment.json'; }
+  if (voiceless) { words = []; timing = 'scene start/end (voiceless)'; }
+  else if (alignFile && fs.existsSync(alignFile)) { words = wordsFromAlignment(JSON.parse(fs.readFileSync(alignFile, 'utf8'))); timing = 'alignment.json'; }
   else {
     if (hasVoice) console.warn('voice.mp3 found but no alignment.json: captions use the estimated line timings and will drift from the audio.');
     words = wordsFromLines(spec.lines || [], spec.leadIn != null ? spec.leadIn : 250, spec.wpm || 165); timing = `estimated from lines (${spec.wpm || 165} wpm)`;
@@ -126,7 +140,8 @@ async function main() {
     return { type: s.type, start, end: s.end != null ? s.end : null, endAt: s.endAt };
   });
   const tail = spec.tail != null ? spec.tail : 800;
-  const total = Math.max(audioMs, lastWord + tail, T[T.length - 1].start + 1500);
+  const total = voiceless ? (spec.duration != null ? spec.duration : (scenes[scenes.length - 1].end != null ? scenes[scenes.length - 1].end : 0)) : Math.max(audioMs, lastWord + tail, T[T.length - 1].start + 1500);
+  if (voiceless && !(total >= 7000 && total <= 24000)) throw new Error(`voiceless reel: the last scene must end between 7 s and 24 s (got ${(total / 1000).toFixed(1)} s)`);
   T.forEach((t, i) => {
     if (t.endAt) { const k = findPhrase(words, t.endAt, 0); if (k >= 0) t.end = words[k].e; }
     if (t.end == null) t.end = i < T.length - 1 ? T[i + 1].start : total;
@@ -140,16 +155,18 @@ async function main() {
     if (s.captions != null) d.captions = s.captions;
     d.__voice = words.filter(w => w.s >= T[i].start - 40 && w.s < T[i].end).map(w => ({ w: w.w, s: Math.max(0, w.s - T[i].start), e: Math.max(0, w.e - T[i].start) }));
     d.__dur = T[i].end - T[i].start;
+    if (s.type === 'zonemap' && !d.__geo) d.__geo = geoFor(d.iso, { zone: true });
     if (s.type === 'locator' && !d.__geo) d.__geo = geoFor(d.iso, Object.assign({}, d.geo, d.zone ? { zone: true } : {}));
     if (d.backdrop && d.backdrop.iso && !d.backdrop.__geo) d.backdrop.__geo = geoFor(d.backdrop.iso, Object.assign({}, d.backdrop.geo, d.backdrop.zone ? { zone: true } : {}));
-    if ((s.type === 'world' || d.world) && !d.__world) d.__world = worldFor(worldOpts(d));
+    if ((NEEDS_WORLD.includes(s.type) || d.world) && !d.__world) d.__world = worldFor(s.type === 'world' ? worldOpts(d) : { eps: d.eps || 0.03 });
+    if (s.type === 'overlay' || s.type === 'zonemap') d.__diam = diameters(d);
     if (d.backdrop && d.backdrop.countries && !d.backdrop.__world) d.backdrop.__world = worldFor(worldOpts(d.backdrop));
     return d;
   });
   const pad = n => String(n).padStart(2, '0');
   const series = spec.series ? String(spec.series).toUpperCase() : null;
   const head = series ? `${series} · EP ${pad(spec.episode || 1)}${spec.place ? ' · ' + String(spec.place).toUpperCase() : ''}` : (spec.station || '');
-  const meta = { head, sheet: spec.sheet != null ? !!spec.sheet : !series };
+  const meta = { head: voiceless ? (spec.head || spec.station || '') : head, sheet: voiceless ? false : (spec.sheet != null ? !!spec.sheet : !series), voiceless };
 
   const capWords = applyDisplay(words, spec.display);
   const groups = spec.captions === false ? [] : captionGroups(capWords);
@@ -164,9 +181,10 @@ async function main() {
   const issues = [];
   init.warnings.forEach(w => issues.push('build: ' + w));
   const cues = init.cues.map(c => Object.assign({}, c, { t: Math.max(0, c.t) }));
+  if (voiceless) cues.forEach(c => { c.t = Math.min(c.t, Math.round(total - 1)); });
   T.forEach((t, i) => { if (i) cues.push({ t: Math.round(t.start - 300), event: `scene-move ${i} -> ${i + 1} (${t.type})`, scene: i }); });
   cues.sort((a, b) => a.t - b.t);
-  fs.writeFileSync(path.join(dir, 'reel.cues.json'), JSON.stringify(cues.map(c => ({ t_ms: c.t, event: c.event })), null, 1));
+  fs.writeFileSync(path.join(dir, 'reel.cues.json'), JSON.stringify(cues.map(c => (c.type ? { t_ms: c.t, type: c.type, event: c.event } : { t_ms: c.t, event: c.event })), null, 1));
   fs.writeFileSync(path.join(dir, 'reel.timeline.json'), JSON.stringify({
     timing, totalMs: Math.round(total), fps,
     scenes: T.map(t => ({ type: t.type, startMs: Math.round(t.start), endMs: Math.round(t.end) })),
@@ -262,10 +280,11 @@ async function main() {
     if (hasVoice) ffArgs.push('-i', voiceFile);
     const bi = hasBed ? ai++ : -1;
     if (hasBed) ffArgs.push('-stream_loop', '-1', '-i', bedFile);
-    const sec = total / 1000, bedVol = spec.bedVolume != null ? spec.bedVolume : 0.16;
+    const sec = total / 1000, bedVol = spec.bedVolume != null ? spec.bedVolume : (voiceless ? 0.5 : 0.16);
+    const fadeIn = voiceless ? 0.3 : 0.6, fadeOut = voiceless ? 0.5 : 1;
     ffArgs.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', preview ? '26' : '16', '-preset', preview ? 'veryfast' : 'medium', '-r', String(fps));
     if (hasVoice || hasBed) {
-      const bedF = `[${bi}:a]volume=${bedVol},afade=t=in:st=0:d=0.6,afade=t=out:st=${Math.max(0, sec - 1).toFixed(3)}:d=1,atrim=0:${sec.toFixed(3)}`;
+      const bedF = `[${bi}:a]volume=${bedVol},afade=t=in:st=0:d=${fadeIn},afade=t=out:st=${Math.max(0, sec - fadeOut).toFixed(3)}:d=${fadeOut},atrim=0:${sec.toFixed(3)}`;
       let fc;
       if (hasVoice && hasBed) fc = `[${vi}:a]apad=whole_dur=${sec.toFixed(3)}[v];${bedF}[b];[v][b]amix=inputs=2:duration=longest:normalize=0,atrim=0:${sec.toFixed(3)}[a]`;
       else if (hasBed) fc = `${bedF}[a]`;

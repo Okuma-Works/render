@@ -1,0 +1,88 @@
+{
+  "title": "About 1 in 7 homes in Japan is empty",
+  "voiceless": true,
+  "head": "ONE IN SEVEN",
+  "status": "voiceless reach reel, loops. Facts: research/japan.md rows 29 and 30 (2023 Housing and Land Survey)",
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "coverStyle": "paper",
+  "cover": {
+    "scene": 0,
+    "head": "ONE IN SEVEN"
+  },
+  "scenes": [
+    {
+      "type": "oneIn",
+      "start": 0,
+      "end": 16700,
+      "data": {
+        "n": 7,
+        "cols": 15,
+        "rows": 10,
+        "texts": [
+          {
+            "text": "*About 1 in 7*\nhomes in Japan\nis empty.",
+            "out": 3200
+          },
+          {
+            "text": "Zoom out.\nSame ratio,\nacross *Japan.*",
+            "at": 3700,
+            "out": 5700
+          },
+          {
+            "text": "That is\n*9 million*\nempty homes.",
+            "at": 6000,
+            "out": 7500
+          },
+          {
+            "text": "Over half are\nfor *rent, sale*\nor *holiday.*",
+            "at": 8000,
+            "out": 11000
+          },
+          {
+            "text": "Would you buy\none? *Comment\nyes or no.*",
+            "at": 11500,
+            "out": 13600
+          },
+          {
+            "text": "*About 1 in 7*\nhomes in Japan\nis empty.",
+            "at": 14700
+          }
+        ],
+        "figure": {
+          "text": "9",
+          "unit": " million empty",
+          "at": 5800,
+          "size": 190,
+          "unitScale": 0.26
+        },
+        "figure2": {
+          "text": "57%",
+          "at": 8300,
+          "size": 190
+        },
+        "tagged": {
+          "share": [
+            24,
+            42
+          ],
+          "at": 7900,
+          "label": "RENT, SALE OR HOLIDAY",
+          "other": "OTHER EMPTY · 43%"
+        },
+        "note": "MODEL TOWN · 1 IN 7 DARK · STAT. BUREAU 2023",
+        "noteAt": 5900,
+        "t": {
+          "pull": [
+            3300,
+            5700
+          ],
+          "dark": [
+            1900,
+            2700
+          ],
+          "ret": 13900
+        }
+      }
+    }
+  ]
+}

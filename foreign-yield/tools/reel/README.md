@@ -71,3 +71,17 @@ On a `locator` (`data.zone`) or a `hook` backdrop (`backdrop.zone`): `{ coastKm:
 ## Lint
 
 The build checks several moments of every scene (text outside the safe zone x 80-920 / y 250-1600, text overlapping text, content reaching the caption band), frame one (the hook's figure or headline at full opacity, no logo), and stillness: no frame may be pixel-identical to the frame 400 ms earlier outside the closing hold; with the camera frozen it also reports "calm" spans where the content itself stands nearly still.
+
+## Reach reels (voiceless, looping)
+
+`"voiceless": true` in reel.json makes a piece with no voice and no caption band: the scene may use the whole safe height (y 250 to 1600), timing comes from the scenes' own `start`/`end` (the last `end` is the length, 7 to 24 s), the sound is the music bed (`bedVolume`, default 0.5 for these, 0.3 s in and 0.5 s out) plus the recorded effects `tools/reel/sound.py` lays on `reel.cues.json`, and `head` (or `station`) is the small head line ("TRUE SIZE"). The camera drifts out and back, so frame N flows into frame 1: each scene treats the last `pre` ms as the lead-in of frame one. `produce.py` lets such a piece through without `voice.mp3` or `alignment.json` (6 to 60 s), and `gate.py` accepts a missing `voice.txt`. Cues carry a `type` (line-draw, lock, counter-roll, counter-landing, land, lift, slice, flip, stamp, tick, camera-move) so the sound mix can find them. Covers: `"cover": { "scene": 0, "head": "TRUE SIZE" }` draws the cover from that scene's own data (`coverStyle` map or paper, no episode number).
+
+| type | what it is | data |
+|---|---|---|
+| `overlay` | True size. Country A's outline is lifted off its map, carried over the sheet and laid on region B at the SAME scale in km (each shape on a Lambert azimuthal equal-area projection centred on itself, `aea.js`), turning or sliding as it lands; a ruled dimension line whose km is computed by great-circle distance; the scale bar is recomputed as the camera moves. | `texts [{text,at,out}]`, `shape {iso\|isos,box?,label}`, `over {iso\|isos,box?,label,focus?,at?,nudge?,fit?{from,to},measure?}`, `rotate`, `measure {from,to,text}` (`"auto"` = the two farthest vertices), `zoom {at,label,z,t,back}`, `sources`, `t` |
+| `choice` | A question, two cards (place, outline, one figure, one line), a timer, then each card flips over to show its catch. | `texts`, `options [{place,iso,box?,main?,mark?,figure,unit?,line,back{head,figure\|word,line}}]`, `timer`, `sources`, `t` |
+| `rules` | A countdown of strange rules: a tease, then one rule per panel with a drawn gag (`calendar`, `taxbar`, `nation`), carried by the kit's camera; an outro asks the question. | `intro {title,tease}`, `outro {title,ask}`, `items [{n,place,iso,gag,gagData,text,source}]`, `t` |
+| `oneIn` | N ruled houses plotted one by one, one goes dark, the camera pulls back to a model town at the same ratio, a counter rolls, the empty ones that are for rent, sale or holiday get a red roof. | `texts`, `n`, `cols`, `rows`, `figure`, `figure2`, `tagged {share,at}`, `note`, `t` |
+| `guess` | An outline drawn by a pen in three stages, three clues (each with a small drawing) beside a shrinking timer, then the name stamps in. | `texts`, `iso`, `box?`, `main?`, `clues [{text,draw}]`, `answer`, `line`, `t` |
+
+Sizes computed from Natural Earth go in `research/map-sizes.md` ("computed" rows, accepted by the gate from that file only).

@@ -245,7 +245,7 @@
       render(t) {
         words.forEach(w => {
           const k = p(t, w.s, cfg.dur || 300);
-          w.mi.style.transform = k >= 1 ? 'none' : `translateY(${(1 - k) * 1.05}em)`;
+          w.mi.style.transform = k >= 1 ? 'none' : `translateY(${(1 - k) * 1.4}em)`;
           w.m.style.overflow = k >= 1 ? 'visible' : 'hidden';
           w.mi.style.visibility = k > 0 ? 'visible' : 'hidden';   // letter tips showed above the mask while a word waited
         });
@@ -355,9 +355,16 @@
   }
 
   // ---------- camera ----------
+  // drift progress of scene i. A looping (voiceless, single scene) reel drifts out and back so its last frame meets its first.
+  function prog(i, T, freeze) {
+    if (freeze) return 0;
+    const S = state.S[i], E = state.E[i];
+    if (state.meta.voiceless && state.S.length === 1) return 0.5 - 0.5 * Math.cos(2 * Math.PI * clamp((T - S) / (E - S)));
+    return clamp((T - S + 300) / (E - S + 600));
+  }
   function pose(i, T, freeze) {
     const { ox, oy } = origin(i), S = state.S[i], E = state.E[i];
-    const pr = freeze ? 0 : clamp((T - S + 300) / (E - S + 600));
+    const pr = prog(i, T, freeze);
     const dir = i % 2 ? 1 : -1;
     return { cx: ox + 540 + dir * 9 * pr, cy: oy + 960 + 10 * pr, s: 1 + 0.026 * pr, pr };
   }
@@ -437,10 +444,11 @@
     });
     // a measuring tape along the foot of the content: it keeps reading while the sheet moves
     const tp = svgBox(chromeRoot, 'left:0;top:0', 1080, 1920);
-    sv(tp, 'path', { d: 'M0 1390H1080', stroke: INK, 'stroke-width': 2, 'stroke-opacity': 0.5, fill: 'none' });
-    let td = ''; for (let i = -1; i < 47; i++) { const x = i * 24; td += `M${x} 1390V${i % 5 === 0 ? 1374 : 1382}`; }
+    const TY = meta.voiceless ? 1628 : 1390;
+    sv(tp, 'path', { d: `M0 ${TY}H1080`, stroke: INK, 'stroke-width': 2, 'stroke-opacity': 0.5, fill: 'none' });
+    let td = ''; for (let i = -1; i < 47; i++) { const x = i * 24; td += `M${x} ${TY}V${TY - (i % 5 === 0 ? 16 : 8)}`; }
     tapeG = sv(tp, 'path', { d: td, stroke: INK, 'stroke-width': 2, 'stroke-opacity': 0.5, fill: 'none' });
-    sv(tp, 'path', { d: 'M540 1392L548 1378H532Z', fill: RED });
+    sv(tp, 'path', { d: `M540 ${TY + 2}L548 ${TY - 12}H532Z`, fill: RED });
     const head = el(chromeRoot, 'head mono', '');
     const hl = el(head, 'hl-l', '', meta.head || ''); hl.setAttribute('data-lint', '');
     if (!meta.sheet) { const hw = hl.getBoundingClientRect().width; if (hw > 836) hl.style.fontSize = (parseFloat(getComputedStyle(hl).fontSize) * 836 / hw) + "px"; }   // a long place name must not push the head line out of the safe zone
@@ -487,7 +495,7 @@
       const S = state.S[i], E = state.E[i];
       const live = (T >= S - 460 && T <= E + 460) || opts.all || (i === 0 && T < S + 460);
       if (!live) return;
-      const pr = opts.freeze ? 0 : clamp((T - S + 300) / (E - S + 600));
+      const pr = prog(i, T, opts.freeze);
       const dir = i % 2 ? 1 : -1;
       sc.content.style.transform = `translate(${(-dir * 6 * pr).toFixed(2)}px,${(5 * pr).toFixed(2)}px)`;
       if (sc.inst.render) sc.inst.render(T - S);
@@ -504,11 +512,14 @@
     tr.penDot.setAttribute('opacity', pd);
     tr.marks.forEach((g, i) => {
       const near = i === 0 ? clamp(1 - T / 400) : clamp(1 - Math.abs(T - state.S[i]) / 520);
-      g.setAttribute('opacity', (cam.moving && (cam.i === i || cam.from === i)) ? 1 : near);
+      g.setAttribute('opacity', state.meta.voiceless ? 0 : (cam.moving && (cam.i === i || cam.from === i)) ? 1 : near);
     });
     if (sheetStrip) sheetStrip.style.transform = `translateY(${-(cam.moving ? lerp(cam.from, cam.i, cam.e) : cam.i) * 32}px)`;
-    tapeG.setAttribute('transform', `translate(${-((Math.max(0, T) * 0.034) % 120)} 0)`);
-    renderBar(caption, T, opts.bar !== false);
+    if (state.meta.voiceless) {                       // the tape travels a whole number of ticks per loop, so it meets itself
+      const L = Math.max(1, state.E[state.E.length - 1]), cyc = Math.max(1, Math.round(L * 0.034 / 120));
+      tapeG.setAttribute('transform', `translate(${-(120 * cyc * ((T / L) % 1))} 0)`);
+    } else tapeG.setAttribute('transform', `translate(${-((Math.max(0, T) * 0.034) % 120)} 0)`);
+    renderBar(caption, T, opts.bar !== false && !state.meta.voiceless);
   };
 
   // ---------- lint ----------
