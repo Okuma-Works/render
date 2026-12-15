@@ -1,0 +1,109 @@
+{
+  "title": "3 more property rules that sound made up (Thailand, Australia, United States)",
+  "voiceless": true,
+  "head": "STRANGE RULES",
+  "status": "voiceless reach reel, loops. Facts: thailand.md (lease 30 years), australia.md rows 3, 7, 9, usa.md rows 5, 6, 8",
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "coverStyle": "paper",
+  "cover": {
+    "scene": 0,
+    "head": "STRANGE RULES"
+  },
+  "scenes": [
+    {
+      "type": "rules",
+      "start": 0,
+      "end": 18400,
+      "data": {
+        "intro": {
+          "title": "A foreign seller's US home:\n*15%* of the price is\ngenerally held back.",
+          "tease": "And 2 more rules that sound fake."
+        },
+        "outro": {
+          "title": "Which is\nthe *strangest?*",
+          "ask": "Comment *1, 2 or 3.*\nFollow for the next round."
+        },
+        "items": [
+          {
+            "n": "3",
+            "place": "Thailand",
+            "iso": "THA",
+            "main": 1800,
+            "gag": "lease",
+            "gagData": {
+              "years": 50,
+              "cut": 30
+            },
+            "text": "Sign a lease for 50 years and\nthe law cuts it to 30.",
+            "source": "Civil and Commercial Code s.540"
+          },
+          {
+            "n": "2",
+            "place": "Australia",
+            "iso": "AUS",
+            "main": 4000,
+            "gag": "signature",
+            "gagData": {
+              "title": "OFFER: EXISTING HOME",
+              "reg": "BUYER: FOREIGN PERSON",
+              "stamp": "GENERALLY<br>BANNED",
+              "stampSize": 92
+            },
+            "text": "Foreign buyers are generally banned\nfrom buying existing homes\nuntil 30 June 2029.",
+            "source": "Treasury foreign investment policy, 2026-27 Budget"
+          },
+          {
+            "n": "1",
+            "place": "United States",
+            "iso": "USA",
+            "box": [
+              -125,
+              24,
+              -66,
+              50
+            ],
+            "gag": "pricebar",
+            "gagData": {
+              "profit": 0.12,
+              "cut": 0.15
+            },
+            "text": "The buyer generally holds back\n15% of the price, not the profit.\nA home the buyer will live in,\n$300,000 or less: nothing. Above that, the rule differs.",
+            "source": "26 U.S.C. 1445(a), (b)(5) (FIRPTA). Bar: sample figures"
+          }
+        ],
+        "t": {
+          "intro": 2600,
+          "slot": 4000,
+          "outro": 2600
+        }
+      }
+    }
+  ],
+  "loopAt": 17200,
+  "warp": [
+    [
+      0,
+      0
+    ],
+    [
+      2600,
+      7249
+    ],
+    [
+      6600,
+      12649
+    ],
+    [
+      10600,
+      19470
+    ],
+    [
+      14600,
+      32059
+    ],
+    [
+      17200,
+      37084
+    ]
+  ]
+}
