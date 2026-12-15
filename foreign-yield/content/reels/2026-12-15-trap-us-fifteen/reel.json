@@ -1,0 +1,158 @@
+{
+  "title": "The trap: selling a US home from abroad",
+  "station": "THE TRAP",
+  "status": "written 2026-12-15, not voiced. Facts: research/usa.md",
+  "_points": "Washington D.C. 38.9015 N 77.0114 W: Natural Earth 1:10m populated places (public domain), as in 2026-12-17-world-map.",
+  "lines": [
+    { "text": "Foreigner selling an American home? Generally, fifteen percent is held back." },
+    { "text": "Of your profit, or the price? Guess." },
+    { "text": "Say you sell for five hundred thousand dollars to someone who won't live there." },
+    { "text": "It's the price. Your buyer must hold back seventy-five thousand for the tax office." },
+    { "text": "But if your buyer will live there, it may not be fifteen percent. At three hundred thousand or less, nothing's held." },
+    { "text": "You can ask the IRS for a reduction." },
+    { "text": "Foreigner selling? Generally fifteen percent of the price, not profit." }
+  ],
+  "tail": 1800,
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "bedVolume": 0.16,
+  "display": [
+    ["five hundred thousand dollars", "$500,000"],
+    ["seventy-five thousand", "$75,000"],
+    ["three hundred thousand", "$300,000"],
+    ["fifteen percent", "15%"]  ],
+  "coverStyle": "paper",
+  "cover": {
+    "series": "The trap",
+    "ep": "15%",
+    "place": "US SALE",
+    "verdict": "HELD BACK",
+    "figure": "of the price"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "data": {
+        "figure": { "text": "15%", "locks": [0, 380], "size": 300 },
+        "card": "Foreign seller:\ngenerally held back",
+        "small": "But 15% of *what?*",
+        "smallAt": "Generally",
+        "backdrop": {
+          "view": { "lon": -98, "lat": 38, "span": 120, "cy": 0.75 },
+          "stops": [ { "lon": -98, "lat": 38, "span": 76, "at": 0, "ms": 3200 } ],
+          "labelSpan": 1,
+          "countries": [
+            { "iso": "USA", "name": "United States", "verdict": "pending", "at": -300, "lon": -77.0114, "lat": 38.9015 }
+          ]
+        }
+      }
+    },
+    {
+      "type": "hook",
+      "startAt": "Of your",
+      "data": {
+        "kicker": "Guess first",
+        "text": "Your\nprofit?\nOr the\n*price?*"
+      }
+    },
+    {
+      "type": "figure",
+      "startAt": "Say you sell",
+      "data": {
+        "kicker": "An example sale, in US dollars",
+        "value": 500,
+        "prefix": "$",
+        "unit": "k",
+        "label": "You sell your\nUS home.",
+        "scale": { "min": 0, "max": 500, "major": 100, "labelEvery": 5, "unit": "THOUSAND", "mark": "SALE" },
+        "at": "sell",
+        "countMs": 1400,
+        "sources": [
+          { "n": 1, "text": "Example price, chosen to show the sum" }
+        ],
+        "sourceAt": "five"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "to someone",
+      "data": {
+        "kicker": "In this example",
+        "lines": [
+          { "text": "The buyer", "at": 0 },
+          { "text": "won't live", "at": "won't" },
+          { "text": "*there*", "at": "there" }
+        ]
+      }
+    },
+    {
+      "type": "sum",
+      "startAt": "It's the",
+      "data": {
+        "kicker": "Of the price, not the gain",
+        "terms": [
+          { "label": "The price, in US dollars", "text": "500,000", "at": 0 },
+          { "label": "Generally withheld", "text": "× 15%", "at": "price" }
+        ],
+        "result": { "label": "The buyer sends it to the IRS", "text": "$75,000", "at": "seventy-five", "ms": 800 },
+        "sources": [
+          { "n": 2, "text": "26 U.S.C. 1445(a) · IRS FIRPTA page" }
+        ],
+        "sourceAt": "buyer"
+      }
+    },
+    {
+      "type": "verdict",
+      "startAt": "But if",
+      "data": {
+        "kicker": "The exception",
+        "title": "Who buys\n*changes it*",
+        "rows": [
+          { "k": "Buyer will\nlive there", "v": "Yes", "at": "live" },
+          { "k": "Always 15%?", "v": "No", "at": "may" },
+          { "k": "Price, at most", "v": "$300,000", "at": "three" },
+          { "k": "Held back", "v": "Nothing", "on": true, "at": "nothing's" }
+        ],
+        "sources": [
+          { "n": 3, "text": "26 U.S.C. 1445(b)(5)" }
+        ],
+        "sourceAt": "live"
+      }
+    },
+    {
+      "type": "statement",
+      "startAt": "You can ask",
+      "data": {
+        "kicker": "Worth saving",
+        "lines": [
+          { "text": "Ask the IRS", "at": "ask" },
+          { "text": "for a", "at": "for" },
+          { "text": "*reduction*", "at": "reduction" }
+        ],
+        "small": "Form 8288-B: a withholding certificate",
+        "smallAt": "IRS",
+        "sources": [
+          { "n": 4, "text": "IRS FIRPTA page · Form 8288-B" }
+        ],
+        "sourceAt": "IRS"
+      }
+    },
+    {
+      "type": "closing",
+      "startAt": "Foreigner selling",
+      "data": {
+        "figure": { "text": "15%", "locks": [0, 380], "size": 300 },
+        "card": "generally of the price,\nnot the profit",
+        "backdrop": {
+          "view": { "lon": -98, "lat": 38, "span": 76, "cy": 0.58 },
+          "labelSpan": 1,
+          "countries": [
+            { "iso": "USA", "name": "United States", "verdict": "pending", "at": -900, "lon": -77.0114, "lat": 38.9015 }
+          ]
+        },
+        "cta": "About to buy in the US?\nFollow @foreignyield",
+        "ctaSmall": "Save it: 15% of the price, generally",
+        "ctaAt": 500
+      }
+    }
+  ]
+}
