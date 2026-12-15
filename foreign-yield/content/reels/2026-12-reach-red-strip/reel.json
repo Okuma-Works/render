@@ -70,17 +70,17 @@
             "out": 2400
           },
           {
-            "text": "And the red\nwraps *every coast.*",
+            "text": "And the red\nfollows *the beaches.*",
             "at": 3000,
             "out": 6300
           },
           {
-            "text": "50 km along the beaches.\n*100 km* along the borders.",
+            "text": "50 km from the coastline\non this map.\n*100 km* along the borders.",
             "at": 6900,
             "out": 9200
           },
           {
-            "text": "So how do they buy here?\n*A bank trust,*\nup to 50 years.",
+            "text": "So how do they get in?\n*A bank trust,*\nup to 50 years.",
             "at": 9800,
             "out": 14200
           },
@@ -118,5 +118,32 @@
         }
       }
     }
+  ],
+  "loopAt": 16900,
+  "warp": [
+    [
+      0,
+      0
+    ],
+    [
+      3000,
+      3000
+    ],
+    [
+      6900,
+      6900
+    ],
+    [
+      9800,
+      11417
+    ],
+    [
+      14500,
+      16658
+    ],
+    [
+      16900,
+      21439
+    ]
   ]
 }
