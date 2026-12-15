@@ -20,7 +20,7 @@
         "rows": 10,
         "texts": [
           {
-            "text": "*About 1 in 7*\nhomes in Japan\nis empty.",
+            "text": "Japan has\n*9 million*\nempty homes.",
             "out": 3200
           },
           {
@@ -29,7 +29,7 @@
             "out": 5700
           },
           {
-            "text": "That is\n*9 million*\nempty homes.",
+            "text": "That is\n*1 in 7*\nof all its homes.",
             "at": 6000,
             "out": 7500
           },
@@ -39,12 +39,12 @@
             "out": 11000
           },
           {
-            "text": "Would you buy\none? *Comment\nyes or no.*",
+            "text": "Would you buy one?\n*Comment yes or no.*\nFollow for the next country.",
             "at": 11500,
             "out": 13600
           },
           {
-            "text": "*About 1 in 7*\nhomes in Japan\nis empty.",
+            "text": "Japan has\n*9 million*\nempty homes.",
             "at": 14700
           }
         ],
