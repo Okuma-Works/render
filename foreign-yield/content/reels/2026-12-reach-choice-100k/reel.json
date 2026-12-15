@@ -1,0 +1,88 @@
+{
+  "title": "US$100,000: pick one (Lisbon or New South Wales)",
+  "voiceless": true,
+  "head": "PICK ONE",
+  "status": "voiceless reach reel, loops. Facts: research/prices-usd-100k.md (L1, S1), portugal.md (IMT), australia.md row 7",
+  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+  "coverStyle": "paper",
+  "cover": {
+    "scene": 0,
+    "head": "PICK ONE"
+  },
+  "scenes": [
+    {
+      "type": "pick",
+      "start": 0,
+      "end": 17000,
+      "data": {
+        "intro": {
+          "title": "US$100,000\nis about *18 m²*\nin Lisbon.",
+          "timer": {
+            "label": "PICK A OR B"
+          }
+        },
+        "options": [
+          {
+            "place": "Lisbon",
+            "iso": "PRT",
+            "box": [
+              -10,
+              36.5,
+              -6,
+              42.5
+            ],
+            "figure": "18",
+            "unit": " m²",
+            "line": "of home, at the city's median price per m² (Lisboa only, 12 months to June 2026, ECB 11 Dec 2026).",
+            "art": {
+              "kind": "plan",
+              "w": 5,
+              "h": 3.6
+            },
+            "catch": {
+              "head": "7.5% tax for most non-residents",
+              "text": "A flat transfer tax on housing for non-residents. Some avoid it or get the difference back (see caption). 10% if you, or an entity that controls you, are domiciled in a listed low-tax jurisdiction.",
+              "art": {
+                "slice": 0.075
+              }
+            }
+          },
+          {
+            "place": "New South Wales",
+            "iso": "AUS",
+            "main": 4000,
+            "figure": "11%",
+            "line": "of the state's average dwelling value, not the price of homes for sale (Mar 2026, final; RBA 14 Dec 2026).",
+            "art": {
+              "kind": "housefill",
+              "pct": 0.11,
+              "label": "11%",
+              "top": "AVERAGE OF ALL DWELLINGS"
+            },
+            "catch": {
+              "head": "Foreign buyers: existing homes generally banned",
+              "text": "Government policy, applied through foreign investment approval, until 30 June 2029. Permanent visa holders and eligible NZ citizens need no approval.",
+              "art": {
+                "stampText": "GENERALLY BANNED"
+              }
+            }
+          }
+        ],
+        "outro": {
+          "title": "*A* or\n*B?*",
+          "rows": [
+            "18 m² + 7.5% tax for most non-residents + 0.8% stamp duty",
+            "11% of a dwelling's value; foreign buyers generally banned from existing homes"
+          ],
+          "ask": "Which catch is bigger? Comment *A* or *B.*\nFollow for the next one."
+        },
+        "t": {
+          "intro": 3400,
+          "slot": 4800,
+          "outro": 2800,
+          "catchAt": 2600
+        }
+      }
+    }
+  ]
+}
