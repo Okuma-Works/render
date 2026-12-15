@@ -73,7 +73,7 @@
           },
           {
             "text": "Buy a property here and the stamp duty is 0.8% of its value.",
-            "draw": "stamp"
+            "draw": "house"
           }
         ],
         "answer": "Portugal",
@@ -97,7 +97,7 @@
           0.8
         ],
         "payoff": {
-          "draw": "stamp",
+          "draw": "house",
           "label": "STAMP DUTY 0.8% OF THE VALUE",
           "at": 13300
         }
