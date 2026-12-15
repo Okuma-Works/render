@@ -142,6 +142,21 @@ async function main() {
   const tail = spec.tail != null ? spec.tail : 800;
   const total = voiceless ? (spec.duration != null ? spec.duration : (scenes[scenes.length - 1].end != null ? scenes[scenes.length - 1].end : 0)) : Math.max(audioMs, lastWord + tail, T[T.length - 1].start + 1500);
   if (voiceless && !(total >= 7000 && total <= 24000)) throw new Error(`voiceless reel: the last scene must end between 7 s and 24 s (got ${(total / 1000).toFixed(1)} s)`);
+  // a voiced reach reel plays its scenes on a stretched clock (reel.json "warp" from tools/reel/voiceover.py):
+  // [[scene ms, reel ms], ...], straight lines between the points, one to one after the last
+  const warp = voiceless && Array.isArray(spec.warp) && spec.warp.length > 1 ? spec.warp : null;
+  const toOut = s => {
+    if (!warp) return s;
+    for (let i = 1; i < warp.length; i++) { const [a0, o0] = warp[i - 1], [a1, o1] = warp[i]; if (s <= a1) return o0 + (s - a0) * (o1 - o0) / Math.max(1, a1 - a0); }
+    const [a, o] = warp[warp.length - 1]; return o + (s - a);
+  };
+  const toScene = o => {
+    if (!warp) return o;
+    for (let i = 1; i < warp.length; i++) { const [a0, o0] = warp[i - 1], [a1, o1] = warp[i]; if (o <= o1) return a0 + (o - o0) * (a1 - a0) / Math.max(1, o1 - o0); }
+    const [a, oo] = warp[warp.length - 1]; return a + (o - oo);
+  };
+  const totalOut = warp ? Math.round(toOut(total)) : total;
+  if (warp && totalOut > 40000) throw new Error(`voiced reach reel: ${(totalOut / 1000).toFixed(1)} s is too long`);
   T.forEach((t, i) => {
     if (t.endAt) { const k = findPhrase(words, t.endAt, 0); if (k >= 0) t.end = words[k].e; }
     if (t.end == null) t.end = i < T.length - 1 ? T[i + 1].start : total;
@@ -183,16 +198,18 @@ async function main() {
   const cues = init.cues.map(c => Object.assign({}, c, { t: Math.max(0, c.t) }));
   if (voiceless) cues.forEach(c => { c.t = Math.min(c.t, Math.round(total - 1)); });
   T.forEach((t, i) => { if (i) cues.push({ t: Math.round(t.start - 300), event: `scene-move ${i} -> ${i + 1} (${t.type})`, scene: i }); });
+  if (warp) cues.forEach(c => { c.t = Math.min(Math.round(toOut(c.t)), totalOut - 1); });     // effects land where the stretched picture shows them
   cues.sort((a, b) => a.t - b.t);
   fs.writeFileSync(path.join(dir, 'reel.cues.json'), JSON.stringify(cues.map(c => (c.type ? { t_ms: c.t, type: c.type, event: c.event } : { t_ms: c.t, event: c.event })), null, 1));
   fs.writeFileSync(path.join(dir, 'reel.timeline.json'), JSON.stringify({
-    timing, totalMs: Math.round(total), fps,
+    timing: warp ? timing + ', stretched to the voice-over' : timing, totalMs: Math.round(totalOut), fps,
     scenes: T.map(t => ({ type: t.type, startMs: Math.round(t.start), endMs: Math.round(t.end) })),
     words: words.map(w => ({ w: w.w, s: Math.round(w.s), e: Math.round(w.e) })),
     captionGroups: groups.map(g => ({ s: Math.round(g.s), text: g.words.map(w => w.w).join(' ') })),
   }, null, 1));
 
-  const frameAt = (ms, opts) => page.evaluate(([t, g, o]) => window.__frame(t, g, o), [ms, groupAt(groups, ms), opts || {}]);
+  // ms here is the reel's own clock; the scenes are asked for their (unstretched) time
+  const frameAt = (ms, opts) => page.evaluate(([t, g, o]) => window.__frame(t, g, o), [toScene(ms), groupAt(groups, ms), opts || {}]);
 
   if (val('--eval')) {   // debug: run JS in the page at --at T
     const T0 = +(val('--at') || 0); await frameAt(T0);
@@ -206,8 +223,8 @@ async function main() {
       await frameAt(ms);
       const f = path.join(dir, `still-${ms}.png`);
       await page.screenshot({ path: f });
-      const lint = await page.evaluate(([t, g]) => window.__lintAt(t, g), [ms, groupAt(groups, ms)]);
-      console.log(path.basename(f), 'scene', sceneAt(ms) + 1, lint.length ? '\n  ' + lint.join('\n  ') : '(clean)');
+      const lint = await page.evaluate(([t, g]) => window.__lintAt(t, g), [toScene(ms), groupAt(groups, ms)]);
+      console.log(path.basename(f), 'scene', sceneAt(toScene(ms)) + 1, lint.length ? '\n  ' + lint.join('\n  ') : '(clean)');
     }
     await browser.close();
     issues.forEach(w => console.warn('warning:', w));
@@ -273,14 +290,14 @@ async function main() {
   // ---------- 8. render ----------
   if (wantVideo) {
     const out = path.join(dir, preview ? 'reel.preview.mp4' : 'reel.mp4');
-    const frames = Math.ceil(total / 1000 * fps);
+    const frames = Math.ceil(totalOut / 1000 * fps);
     const ffArgs = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-'];
     let ai = 1;
     const vi = hasVoice ? ai++ : -1;
     if (hasVoice) ffArgs.push('-i', voiceFile);
     const bi = hasBed ? ai++ : -1;
     if (hasBed) ffArgs.push('-stream_loop', '-1', '-i', bedFile);
-    const sec = total / 1000, bedVol = spec.bedVolume != null ? spec.bedVolume : (voiceless ? 0.5 : 0.16);
+    const sec = totalOut / 1000, bedVol = spec.bedVolume != null ? spec.bedVolume : (voiceless ? 0.5 : 0.16);
     const fadeIn = voiceless ? 0.3 : 0.6, fadeOut = voiceless ? 0.5 : 1;
     ffArgs.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', preview ? '26' : '16', '-preset', preview ? 'veryfast' : 'medium', '-r', String(fps));
     if (hasVoice || hasBed) {
@@ -297,7 +314,7 @@ async function main() {
     const done = new Promise((res, rej) => ff.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg exit ' + c))));
     const t0 = Date.now();
     for (let i = 0; i < frames; i++) {
-      await frameAt(Math.min(total - 1, i * 1000 / fps));
+      await frameAt(Math.min(totalOut - 1, i * 1000 / fps));
       const buf = await page.screenshot({ type: 'png' });
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       if (i % 150 === 0) process.stdout.write(`\r${i}/${frames} frames`);

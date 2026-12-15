@@ -109,11 +109,11 @@
       const card = sv(S, 'rect', { x: 110, y: 30, width: 620, height: 500, fill: '#F8F6F0', stroke: INK, 'stroke-width': 6 });
       let ln = ''; for (let q = 0; q < 6; q++) ln += `M150 ${100 + q * 46}H690`;
       sv(S, 'path', { d: ln, stroke: INK, 'stroke-width': 2.5, 'stroke-opacity': 0.35, fill: 'none' });
-      const title = el(S.parentNode, 'mono', 'position:absolute;left:150px;top:44px;font-size:30px;font-weight:700;letter-spacing:0.08em;color:#14304A;white-space:nowrap', 'SALE OFF-PLAN'); title.setAttribute('data-lint', '');
+      const title = el(S.parentNode, 'mono', 'position:absolute;left:150px;top:44px;font-size:30px;font-weight:700;letter-spacing:0.08em;color:#14304A;white-space:nowrap', (g && g.title) || 'SALE OFF-PLAN'); title.setAttribute('data-lint', '');
       sv(S, 'path', { d: 'M150 440H690', stroke: INK, 'stroke-width': 4, fill: 'none' });
       const sig = sv(S, 'path', { d: 'M170 420C190 360 215 350 226 392C236 430 250 360 285 372C312 382 292 424 330 414C362 405 380 372 400 392C412 405 396 420 440 408C470 400 500 392 520 404C540 416 560 410 600 396', fill: 'none', stroke: INK, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-      const reg = el(S.parentNode, 'mono', 'position:absolute;left:150px;top:462px;font-size:28px;font-weight:650;letter-spacing:0.06em;color:#45596B;white-space:nowrap;opacity:0', 'NOT ON THE REGISTER'); reg.setAttribute('data-lint', '');
-      const voidS = el(S.parentNode, '', `position:absolute;left:150px;top:200px;border:10px solid ${RED};color:${RED};font-weight:800;font-stretch:112%;font-size:150px;padding:0 28px 8px;opacity:0;background:#EEEBE3;line-height:1.05`, 'VOID'); voidS.setAttribute('data-lint', '');
+      const reg = el(S.parentNode, 'mono', 'position:absolute;left:150px;top:462px;font-size:28px;font-weight:650;letter-spacing:0.06em;color:#45596B;white-space:nowrap;opacity:0', (g && g.reg) || 'NOT ON THE REGISTER'); reg.setAttribute('data-lint', '');
+      const voidS = el(S.parentNode, '', `position:absolute;left:150px;top:200px;border:10px solid ${RED};color:${RED};font-weight:800;font-stretch:112%;font-size:${(g && g.stampSize) || 150}px;padding:0 28px 8px;opacity:0;background:#EEEBE3;line-height:1.05`, (g && g.stamp) || 'VOID'); voidS.setAttribute('data-lint', '');
       cue(300, 'line-draw', 'the signature'); cue(1900, 'slice', 'the signature fades'); cue(2700, 'stamp', 'void');
       return ua => {
         draw(sig, seg(ua, 300, 1300, 'inOut'));

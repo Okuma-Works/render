@@ -80,7 +80,7 @@ def master(video, audio, out, target=-14.0):
 def mix(folder, video, out, fx=True):
     spec = json.load(open(os.path.join(folder, "reel.json"), encoding="utf-8"))
     sec, voice = seconds(video), os.path.join(folder, "voice.mp3")
-    voiced = os.path.exists(voice) and not spec.get("voiceless")
+    voiced = os.path.exists(voice) and (not spec.get("voiceless") or bool(spec.get("vo")))     # a reach reel with a voice-over counts as voiced
     inputs, parts, names = ["-i", video], [], []
 
     def add(args, chain, label):
@@ -91,7 +91,7 @@ def mix(folder, video, out, fx=True):
     if voiced:
         add(["-i", voice], f"apad=whole_dur={sec:.3f}", "v")
     if spec.get("bed"):
-        level = spec.get("bedVolume", 0.16 if voiced else 0.5)
+        level = spec.get("voBedVolume", 0.2) if voiced and spec.get("vo") else spec.get("bedVolume", 0.16 if voiced else 0.5)
         add(["-stream_loop", "-1", "-i", os.path.normpath(os.path.join(folder, spec["bed"]))],
             f"volume={level},afade=t=in:st=0:d={0.6 if voiced else 0.15},afade=t=out:st={max(0, sec - (1 if voiced else 0.25)):.3f}:d={1 if voiced else 0.25},atrim=0:{sec:.3f}", "b")
     used = effects(folder, sec, voiced) if fx else []
