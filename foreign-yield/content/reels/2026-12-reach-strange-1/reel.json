@@ -1,0 +1,72 @@
+{
+  "title": "3 property rules that sound made up (Mexico, Portugal, Australia)",
+  "voiceless": true,
+  "head": "STRANGE RULES",
+  "status": "voiceless reach reel, loops. Facts: mexico.md (art. 27 I), portugal.md (IMI art. 112), australia.md (rows 18, 20)",
+  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+  "coverStyle": "paper",
+  "cover": {
+    "scene": 0,
+    "head": "STRANGE RULES"
+  },
+  "scenes": [
+    {
+      "type": "rules",
+      "start": 0,
+      "end": 18400,
+      "data": {
+        "intro": {
+          "title": "Mexico can take\nthe house a foreigner owns\nfor *one broken promise.*",
+          "tease": "And 2 more laws that sound fake."
+        },
+        "outro": {
+          "title": "Which is\nthe *strangest?*",
+          "ask": "Comment *1, 2 or 3.*"
+        },
+        "items": [
+          {
+            "n": "3",
+            "place": "Australia",
+            "iso": "AUS",
+            "main": 4000,
+            "gag": "calendar",
+            "gagData": {
+              "days": 183
+            },
+            "text": "Some foreign owners owe a yearly fee\nunless they or a relative live there,\nor it is let or genuinely for rent on\n30+ day terms, for 183 days a year.",
+            "source": "FATA 1975 s 115C · Guidance Note 6 s J"
+          },
+          {
+            "n": "2",
+            "place": "Portugal",
+            "iso": "PRT",
+            "box": [
+              -10,
+              36.5,
+              -6,
+              42.5
+            ],
+            "gag": "taxbar",
+            "gagData": {},
+            "text": "Leave an urban property empty\nfor over a year and the yearly\nproperty tax triples.",
+            "source": "IMI Code art. 112 n.º 3"
+          },
+          {
+            "n": "1",
+            "place": "Mexico",
+            "iso": "MEX",
+            "gag": "nation",
+            "gagData": {},
+            "text": "A foreigner holding title agrees\nnot to invoke their government's\nprotection for that property. Break\nit, and it goes to the Nation.",
+            "source": "Constitution art. 27 I: agreement with the foreign ministry (SRE)"
+          }
+        ],
+        "t": {
+          "intro": 2600,
+          "slot": 4000,
+          "outro": 2600
+        }
+      }
+    }
+  ]
+}
