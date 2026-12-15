@@ -37,8 +37,8 @@
         "small": "But 15% of *what?*",
         "smallAt": "Generally",
         "backdrop": {
-          "view": { "lon": -98, "lat": 38, "span": 120, "cy": 0.75 },
-          "stops": [ { "lon": -98, "lat": 38, "span": 76, "at": 0, "ms": 3200 } ],
+          "view": { "lon": -90, "lat": 38, "span": 130, "cy": 0.8 },
+          "stops": [ { "lon": -90, "lat": 38, "span": 90, "at": 0, "ms": 3200 } ],
           "labelSpan": 1,
           "countries": [
             { "iso": "USA", "name": "United States", "verdict": "pending", "at": -300, "lon": -77.0114, "lat": 38.9015 }
@@ -110,7 +110,7 @@
           { "k": "Buyer will\nlive there", "v": "Yes", "at": "live" },
           { "k": "Always 15%?", "v": "No", "at": "may" },
           { "k": "Price, at most", "v": "$300,000", "at": "three" },
-          { "k": "Held back", "v": "Nothing", "on": true, "at": "nothing's" }
+          { "k": "Held back", "v": "Nothing", "on": true, "at": "less" }
         ],
         "sources": [
           { "n": 3, "text": "26 U.S.C. 1445(b)(5)" }
@@ -143,7 +143,7 @@
         "figure": { "text": "15%", "locks": [0, 380], "size": 300 },
         "card": "generally of the price,\nnot the profit",
         "backdrop": {
-          "view": { "lon": -98, "lat": 38, "span": 76, "cy": 0.58 },
+          "view": { "lon": -90, "lat": 38, "span": 76, "cy": 0.58 },
           "labelSpan": 1,
           "countries": [
             { "iso": "USA", "name": "United States", "verdict": "pending", "at": -900, "lon": -77.0114, "lat": 38.9015 }
