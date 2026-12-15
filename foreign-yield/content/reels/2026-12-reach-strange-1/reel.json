@@ -16,12 +16,12 @@
       "end": 18400,
       "data": {
         "intro": {
-          "title": "Mexico can take\na foreign-owned\nhouse for *one\nbroken promise.*",
+          "title": "Mexico can take\na house a foreigner\nholds title to for *one\nbroken promise.*",
           "tease": "And 2 more laws that sound fake."
         },
         "outro": {
           "title": "Which is\nthe *strangest?*",
-          "ask": "Comment *1, 2 or 3.*\nFollow for 3 more strange rules."
+          "ask": "Comment *1, 2 or 3.*\nFollow for more."
         },
         "items": [
           {
@@ -31,9 +31,10 @@
             "main": 4000,
             "gag": "calendar",
             "gagData": {
-              "days": 183
+              "days": 183,
+              "occupied": 182
             },
-            "text": "Some foreign owners owe a yearly fee\nunless they or a relative live there,\nor it is let or genuinely for rent on\n30+ day terms, for 183 days a year.",
+            "text": "A foreign owner owes a yearly fee if\nthe home is occupied fewer than 183 days\na year: lived in by them or a relative,\nor let or for rent on 30+ day terms.",
             "source": "FATA 1975 s 115C · Guidance Note 6 s J"
           },
           {
@@ -48,7 +49,7 @@
             ],
             "gag": "taxbar",
             "gagData": {},
-            "text": "Leave an urban property empty\nfor over a year and the yearly\nproperty tax triples.",
+            "text": "Leave an urban property empty\nfor over a year and the yearly\nproperty tax (IMI) triples.",
             "source": "IMI Code art. 112 n.º 3"
           },
           {
@@ -57,7 +58,7 @@
             "iso": "MEX",
             "gag": "nation",
             "gagData": {},
-            "text": "A foreigner holding title agrees\nnot to invoke their government's\nprotection for that property. Break\nit, and it goes to the Nation.",
+            "text": "Outside the border and beach strips,\na foreigner holding title agrees not to\ninvoke their government's protection\nfor it. Break it, and it goes to the Nation.",
             "source": "Constitution art. 27 I: agreement with the foreign ministry (SRE)"
           }
         ],
@@ -68,5 +69,32 @@
         }
       }
     }
+  ],
+  "loopAt": 17200,
+  "warp": [
+    [
+      0,
+      0
+    ],
+    [
+      2600,
+      6804
+    ],
+    [
+      6600,
+      14564
+    ],
+    [
+      10600,
+      21625
+    ],
+    [
+      14600,
+      28062
+    ],
+    [
+      17200,
+      32590
+    ]
   ]
 }
