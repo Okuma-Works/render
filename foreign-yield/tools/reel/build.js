@@ -22,7 +22,7 @@ const { decodeGray, changedFraction } = require('./png');
 const ROOT = path.resolve(__dirname, '..', '..');
 const PLAYER = path.join(ROOT, 'brand', 'trig', 'motion', 'player.html');
 const COVER = path.join(ROOT, 'brand', 'trig', 'motion', 'cover.html');
-const TYPES = ['hook', 'locator', 'figure', 'verdict', 'statement', 'closing', 'stamp', 'compare', 'sum', 'world', 'overlay', 'guess', 'choice', 'rules', 'oneIn', 'zonemap', 'pick'];
+const TYPES = ['hook', 'locator', 'figure', 'verdict', 'statement', 'closing', 'stamp', 'compare', 'sum', 'world', 'overlay', 'guess', 'choice', 'rules', 'oneIn', 'zonemap', 'pick', 'xray'];
 const NEEDS_WORLD = ['world', 'overlay', 'guess', 'choice', 'rules', 'oneIn', 'zonemap', 'pick'];   // scenes that draw countries from the world data
 
 function loadPlaywright() {
@@ -167,6 +167,11 @@ async function main() {
   // ---------- 3. per-scene data ----------
   const sceneData = scenes.map((s, i) => {
     const d = JSON.parse(JSON.stringify(s.data || {}));
+    if (s.type === 'xray') {             // the Blender film next to the spec: film/00000.webp ..., film.json, tracks.json
+      const fd = path.join(dir, d.film.dir || 'film'), info = JSON.parse(fs.readFileSync(path.join(fd, 'film.json'), 'utf8')), tr = JSON.parse(fs.readFileSync(path.join(fd, 'tracks.json'), 'utf8'));
+      d.tracks = Array.from({ length: info.frames }, (_, k) => tr[k]);
+      d.film = Object.assign({ fps: 30, every: 1 }, d.film, { base: pathToFileURL(fd).href, frames: info.frames });
+    }
     if (s.captions != null) d.captions = s.captions;
     d.__voice = words.filter(w => w.s >= T[i].start - 40 && w.s < T[i].end).map(w => ({ w: w.w, s: Math.max(0, w.s - T[i].start), e: Math.max(0, w.e - T[i].start) }));
     d.__dur = T[i].end - T[i].start;
@@ -181,7 +186,7 @@ async function main() {
   const pad = n => String(n).padStart(2, '0');
   const series = spec.series ? String(spec.series).toUpperCase() : null;
   const head = series ? `${series} · EP ${pad(spec.episode || 1)}${spec.place ? ' · ' + String(spec.place).toUpperCase() : ''}` : (spec.station || '');
-  const meta = { head: voiceless ? (spec.head || spec.station || '') : head, sheet: voiceless ? false : (spec.sheet != null ? !!spec.sheet : !series), voiceless };
+  const meta = { head: voiceless ? (spec.head || spec.station || '') : head, sheet: voiceless ? false : (spec.sheet != null ? !!spec.sheet : !series), voiceless, loop: !!spec.loop };
 
   const capWords = applyDisplay(words, spec.display);
   const groups = spec.captions === false ? [] : captionGroups(capWords);
@@ -209,7 +214,7 @@ async function main() {
   }, null, 1));
 
   // ms here is the reel's own clock; the scenes are asked for their (unstretched) time
-  const frameAt = (ms, opts) => page.evaluate(([t, g, o]) => window.__frame(t, g, o), [toScene(ms), groupAt(groups, ms), opts || {}]);
+  const frameAt = (ms, opts) => page.evaluate(async ([t, g, o]) => { window.__frame(t, g, o); if (TRIG.pending) await TRIG.pending; }, [toScene(ms), groupAt(groups, ms), opts || {}]);
 
   if (val('--eval')) {   // debug: run JS in the page at --at T
     const T0 = +(val('--at') || 0); await frameAt(T0);
@@ -246,7 +251,7 @@ async function main() {
     // with the camera frozen, a frame that barely changes means the content itself is standing still
     const y0 = Math.round(330 * scale), y1 = Math.round(1390 * scale);
     const calm = [], ident = [];
-    const keyT = (ms, opts) => page.evaluate(([t, g, o]) => window.__frame(t, g, o), [ms, groupAt(groups, ms), opts]).then(() => page.screenshot({ type: 'png' })).then(decodeGray);
+    const keyT = (ms, opts) => page.evaluate(([t, g, o]) => window.__frame(t, g, o), [ms, groupAt(groups, ms), opts]).then(() => page.evaluate(() => TRIG.pending)).then(() => page.screenshot({ type: 'png' })).then(decodeGray);
     const holdFrom = total - 1500;
     for (let ms = 600; ms < holdFrom; ms += 200) {
       const a = await keyT(ms - 400, {}), b = await keyT(ms, {});
@@ -324,6 +329,13 @@ async function main() {
     const secs = ((Date.now() - t0) / 1000) | 0;
     console.log(`\rwrote ${path.relative(process.cwd(), out)}  ${frames} frames @ ${fps} fps, ${sec.toFixed(1)} s, ${hasVoice ? 'voice' : 'silent'}${hasBed ? ' + bed' : ''}, ${secs}s to render`);
     fs.writeFileSync(path.join(dir, 'reel.render-time.txt'), `${preview ? 'preview' : 'full'} ${sec.toFixed(1)} s reel in ${secs} s\n`);
+  }
+  if (spec.coverAt != null) {            // an X-ray reel's cover is one of its own frames, without the caption band
+    await frameAt(spec.coverAt, { bar: false });
+    const full = path.join(dir, 'cover.jpg'), grid = path.join(dir, 'cover-grid.jpg');
+    await page.screenshot({ path: full, type: 'jpeg', quality: 93 });
+    if (!preview) spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', full, '-vf', 'crop=1080:1440:0:240', '-q:v', '2', grid]);
+    const miss = await page.evaluate(() => TRIG.missing || 0); if (miss) issues.push(`film: ${miss} frame(s) did not load`);
   }
   await page.close();
   await makeCover();

@@ -359,7 +359,7 @@
   function prog(i, T, freeze) {
     if (freeze) return 0;
     const S = state.S[i], E = state.E[i];
-    if (state.meta.voiceless && state.S.length === 1) return 0.5 - 0.5 * Math.cos(2 * Math.PI * clamp((T - S) / (E - S)));
+    if ((state.meta.voiceless || state.meta.loop) && state.S.length === 1) return 0.5 - 0.5 * Math.cos(2 * Math.PI * clamp((T - S) / (E - S)));
     return clamp((T - S + 300) / (E - S + 600));
   }
   function pose(i, T, freeze) {
