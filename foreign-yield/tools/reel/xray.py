@@ -7,13 +7,13 @@ phrase of voice.txt, every place on screen is worked out here. The film is drawn
 """
 import json, math, os, re, sys
 
-ACTS = {"row": {"names", "ask"}, "pair": {"same", "deed", "none"}, "bill": {"add", "take", "bar", "price"}, "house": {"red", "gap", "deed", "rooms", "key", "rent", "shield", "lift", "tear", "lose"},
+ACTS = {"row": {"names", "ask"}, "pair": {"same", "deed", "none", "both"}, "bill": {"add", "take", "bar", "price"}, "house": {"red", "gap", "deed", "rooms", "key", "rent", "shield", "lift", "tear", "lose"},
         "vault": {"in", "close", "years", "open", "again"}, "term": {"years", "cut", "out", "again"}, "country": {"zone", "all", "pin"}}
 SOUND = {"add": "land", "take": "lift", "bar": "slice", "price": "line-draw", "red": "zone", "gap": "line-draw", "deed": "land", "none": "land", "same": "lock", "rooms": "verdict-row", "key": "lock", "rent": "tick", "shield": "lift", "lift": "lift",
          "cut": "slice", "out": "tick", "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock"}
 # where a name sits beside the part it belongs to: dx, dy, side
 SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid")}
-LEAVES = {"dome": "lift", "deed": "tear"}                   # a name goes with the part it belongs to
+LEAVES = {"dome": "lift", "deed": "tear", "gap": "deed"}                   # a name goes with the part it belongs to
 CALM = 3.2                                                  # longest stretch, in seconds, with nothing new on screen
 ms = lambda s: round(s * 1000)
 plain = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("’", "'")).split()
@@ -110,7 +110,7 @@ class Story:
             for a in x.get("acts", []):
                 do = a.get("do")
                 if do not in ACTS[kind]: s.bad.append(f"shot {k + 1}: \"{kind}\" can't do \"{do}\" (it can {', '.join(sorted(ACTS[kind]))})"); continue
-                t = s.time(a, k); b = {"do": do, "at": round(t, 3)}
+                t = s.start[k] if do == "both" else s.time(a, k); b = {"do": do, "at": round(t, 3)}
                 if do in ("add", "take"):
                     if not a.get("percent"): s.bad.append(f"shot {k + 1}: \"{do}\" needs its percent of the price"); continue
                     b["blocks"] = round(a["percent"] / s.pct, 4); lo, sums = sums, sums + a["percent"]; seg = f"seg{f['case']}.{len(adds)}"
@@ -142,9 +142,10 @@ class Story:
                     if not note and n not in s.src: s.src.append(n)
                     if len(n) > 46: s.bad.append(f"shot {k + 1}: the source line \"{n}\" is {len(n)} letters and would be cut off; 46 fit")
                     rows.append({"n": None if note else s.src.index(n) + 1, "text": n})
-                if rows: s.R.append(dict(sources=rows, at=ms(min(a0 + 1.3, a1 - 1)), out=ms(out), **({"y": 1290} if len(rows) > 1 else {})))
+                if rows: s.R.append(dict(sources=rows, at=ms(min(a0 + 1.3, a1 - 1)), out=ms(out), **({"y": 1278} if len(rows) > 1 else {})))
             if k: s.cue(a0 + .1, "camera-move")
             film.append(f)
+        s.film_last = film[-1] if film else {"acts": []}
         if not s.bad: s.closing(home, cases, sh, ask)
         s.film = {"end": s.end, "pct": s.pct, "cases": len(cases) if home == "row" else 0, "shots": film}
         s.calm(CALM + (.5 if guess else 0))
@@ -196,7 +197,7 @@ class Story:
             if "label" in i:
                 on = i.get("on", ""); t = s.time(i, k)
                 if on not in SPOT: s.bad.append(f"shot {k + 1}: a label can sit on {', '.join(SPOT)}, not on \"{on}\""); continue
-                dx, dy, side = SPOT[on]; gone = min([a["at"] + .2 for a in f["acts"] if a["do"] == LEAVES.get(on)], default=out); s.label(t, min(out, gone), i["label"], f"{on}{f['case']}" if kind == "bill" else f"{k}.{on}", dx=dx, dy=dy, side=side, maxY=1225 if x.get("source") and not isinstance(x["source"], str) and len(x["source"]) > 1 else 1270, **({"red": True} if i.get("red") else {}), **({"sub": i["sub"]} if i.get("sub") else {}))
+                dx, dy, side = SPOT[on]; gone = min([a["at"] + .2 for a in f["acts"] if a["do"] == LEAVES.get(on) and a["at"] > t], default=out); s.label(t, min(out, gone), i["label"], f"{on}{f['case']}" if kind == "bill" else f"{k}.{on}", dx=dx, dy=dy, side=side, maxY=1225 if x.get("source") and not isinstance(x["source"], str) and len(x["source"]) > 1 else 1270, **({"red": True} if i.get("red") else {}), **({"sub": i["sub"]} if i.get("sub") else {}))
 
     def closing(s, home, cases, sh, ask):
         d, last, e = s.d, len(sh) - 1, s.end
@@ -213,7 +214,7 @@ class Story:
             named = plain(" ".join(b.get(q, "") for b in d["buyers"] for q in ("endName", "endIs")))
             if not all(b.get("endName") for b in d["buyers"]): s.bad.append("both buyers need \"endName\" (and \"endIs\" if it helps): in the last shot the two houses are the two answers to the question")
             else: s.bad += [f"the viewer is asked to comment \"{w}\", but neither house is called that at the end (endName, endIs)" for w in re.findall(r"\*([^*]+)\*", ask["comment"]) if not all(any(n.startswith(q) for n in named) for q in plain(w))]
-            for b, track, red in ((d["buyers"][0], "upper", False), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
+            for b, track, red in ((d["buyers"][0], "upper", any(a["do"] == "both" for a in s.film_last["acts"])), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
         H = [h for h in s.H if h["text"]]; hook = d.get("hook", ""); lines = hook.split("\n")
         if len(lines) > 2 or any(len(l.replace("*", "")) > 23 for l in lines) or not hook: s.bad.append("\"hook\" is two lines of at most 23 characters, the words that matter in *stars*")
         s.H.insert(0, dict(text=hook, at=0, out=ms(s.stop[0] - .12), present=True, ulAt=ms(min(s.stop[0] - 1.2, 4.6)))); s.head(e - .55, None, hook, ulAt=99000)

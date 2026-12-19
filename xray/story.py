@@ -158,12 +158,15 @@ def build_pair():
     A, B = S["A"], S["B"] = Group("A").put((0, 0, UP)), Group("B")
     S["hB"], S["hA"] = a_house("Bh", B), a_house("Ah", A); S["plotA"], S["plotB"], S["plotBm"] = plot("plotA", A, True), plot("plotB", B, False).put(size=1.003), plot("plotBm", B, True)      # never two walls in exactly the same place: they hide each other
     S["deedA"], S["gapB"] = make("deedA", A, lambda d: deed(d, (0, 0, 0), 4.0)), make("gapB", B, lambda d: gap(d, (0, 0, 0), 4.0)); S["gapB"].put(GAPP, 1, TURN)
+    if act(len(SHOTS) - 1, "both"): S["plotAr"], S["gapA"] = plot("plotAr", A, False).put(size=1.003), make("gapA", A, lambda d: gap(d, (0, 0, 0), 4.0)).put(GAPP, 1, TURN)
 def update_pair(t, home, win, reset, tr):
     for h in (S["hA"], S["hB"]): layers(h, home)
     S["plotA"].gain = home; d, n = when(0, "deed"), when(0, "none"); late = t > SHOTS[0]["to"]      # it opens on the answer, asks, then answers
     first = 1 - on(t, .25, .5, io); have, lost = (1 if late else max(first, on(t, d, .3))), (1 if late else max(first, on(t, n, .35)))
     S["deedA"].gain = home * have; S["deedA"].put((GAPP[0], GAPP[1], GAPP[2] + (0 if late or t < d - 1 else (1 - on(t, d, .7)) * 5)), 1, TURN)
     S["plotB"].gain, S["plotBm"].gain, S["gapB"].gain = home * lost, home * (1 - lost), home * (1 if late else max(first, on(t, n + .15, .3)))
+    if "plotAr" in S:                                        # the last question is between two things the second buyer can have: neither house is owned
+        m = (1 - reset) if late else 0; S["plotA"].gain *= 1 - m; S["deedA"].gain *= 1 - m; S["plotAr"].gain = S["gapA"].gain = home * m
     q = 1 + .04 * sum(math.exp(-((t - a["at"]) / .16) ** 2) for a in SHOTS[0]["acts"] if a["do"] == "same"); S["A"].put((0, 0, UP), q); S["B"].put(size=q)      # "the same house", "the same street"
     tr.update(upper=(-9, -10, UP - 3.2), lower=(-9, -10, -3.2))
 
@@ -197,7 +200,7 @@ class House:
         layers(s.h, f * (1 - .72 * lose)); s.h["shell"].gain *= 1 - .35 * look; s.h["garden"].gain *= 1 - .45 * look
         bad = 1 if s.red0 else max(on(t, when(k, "red"), .35), lose); s.mine.gain = f * (1 - bad)
         if s.red: s.red.gain = f * bad * (1 - .65 * look)
-        if s.gap: a = when(k, "gap"); s.gap.gain = span(t, a, end, .3, .5) * f; s.gap.put(size=1 + .05 * math.sin((t - a) * 5))
+        if s.gap: a, b = when(k, "gap"), when(k, "deed"); s.gap.gain = span(t, a, min(end, b + .75 if b > a else end), .3, .5) * f; s.gap.put(size=1 + .05 * math.sin((t - a) * 5))
         if s.halves:
             a, b = min(when(k, "deed"), when(k, "tear") - 1.2), when(k, "tear"); torn, gone = on(t, b + .55, .6), io((t - b - 1.4) / 1.2)
             for i, g in enumerate(s.halves):
@@ -233,7 +236,8 @@ class Term:
     """A title and its years: one tick a year. They fill, get cut short, run out, or start again as a second ring."""
     POSE = ((0, 0, .2), 47, 16, 9), ((0, 0, 0), 42, 9, 8)
     def __init__(s, k, o):
-        s.k = k; V = s.root = Group(f"t{k}").put(o, 1, math.radians(13)); s.n = act(k, "years")["n"]; s.m = (act(k, "again") or {}).get("n") or s.n; s.deed = make(f"t{k}deed", V, lambda d: deed(d, (0, 0, 0), 3.5, .04)); s.ticks = [[], []]
+        s.k = k; V = s.root = Group(f"t{k}").put(o, 1, math.radians(13)); s.n = act(k, "years")["n"]; s.m = (act(k, "again") or {}).get("n") or s.n; s.POSE = (((0, 0, .9), 60, 16, 9), ((0, 0, .7), 56, 9, 8)) if act(k, "again") else Term.POSE      # two rings need more room under the headline
+        s.deed = make(f"t{k}deed", V, lambda d: deed(d, (0, 0, 0), 3.5, .04)); s.ticks = [[], []]
         s.rings = [make(f"t{k}ring{i}", V, lambda d: d.ring((0, 0, 0), r, .022, line(INK, .5, .3), "y", 96)) for i, r in enumerate((3.72, 4.98))]
         for r in range(2 if act(k, "again") else 1):
             for i in range(s.m if r else s.n):                       # a year takes the same room in both rings
@@ -268,14 +272,14 @@ class Country:
         for a in SHOTS[k]["acts"]:
             if a["do"] != "pin": continue
             def pin(d):
-                tri = [(math.sin(q) * 1.15, 0, 5.4 + math.cos(q) * 1.15) for q in (0, 2 * math.pi / 3, 4 * math.pi / 3)]; d.path([(0, 0, 0), (0, 0, 4.7)], .05, line(INK, 1, .2)); d.mesh(tri, [(0, 1, 2)], xray(LAND, .95, 0, 1, .1)); d.path(tri, .10, line(INK, 1, .1), True); d.ball((0, -.1, 5.4), .22, line(RED, 1, .1))
+                tri = [(math.sin(q) * 1.0, 0, 3.1 + math.cos(q) * 1.0) for q in (0, 2 * math.pi / 3, 4 * math.pi / 3)]; d.path([(0, 0, 0), (0, 0, 2.5)], .05, line(INK, 1, .2)); d.mesh(tri, [(0, 1, 2)], xray(LAND, .95, 0, 1, .1)); d.path(tri, .10, line(INK, 1, .1), True); d.ball((0, -.1, 3.1), .20, line(RED, 1, .1))
             x, y = m["pins"][a["place"]]; s.pins.append((make(f"{n}pin{len(s.pins)}", R, pin).put((x, y, .3)), a["at"], (x, y)))
     def update(s, t, f, tr):
         k = s.k; s.others.gain = .6 * f; s.grid.gain = s.inner.gain = f
         for g, a in ((s.zone, when(k, "zone")), (s.all, when(k, "all"))):
             if g: r = 1.9 * on(t, a, 1.4); g.gain = f if r > .01 else 0; g.put(size=(1, 1, max(.001, r)))
         for j, (g, a, (x, y)) in enumerate(s.pins):
-            q = on(t, a, .5); g.gain = f * on(t, a, .25); g.put((x, y, .3 + (1 - q) * 6)); tr[f"{k}.pin{j}"] = (s.o[0] + x, s.o[1] + y, s.o[2] + 6.6)
+            q = on(t, a, .5); g.gain = f * on(t, a, .25); g.put((x, y, .3 + (1 - q) * 6)); tr[f"{k}.pin{j}"] = (s.o[0] + x, s.o[1] + y, s.o[2] + 4.2)
         tr[f"{k}.country"] = (s.o[0], s.o[1], s.o[2] + 2)
 
 KINDS = {"house": House, "vault": Vault, "term": Term, "country": Country}
