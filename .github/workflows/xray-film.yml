@@ -56,7 +56,7 @@ jobs:
           sudo apt-get install -y -qq xvfb libegl1 libgl1 libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libsm6 > /dev/null
           pip install -q pillow shapely
           curl -fsSL --retry 5 --retry-all-errors -o countries.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
-          python3 xray/strip.py countries.geojson strip.json && python3 xray/shapes.py countries.geojson shapes.json
+          python3 xray/strip.py countries.geojson strip.json
       - name: Draw
         run: |
           xvfb-run -a "$HOME/.cache/okuma-blender/blender-$VER-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python xray/film.py -- ${{ matrix.film }} out ${{ matrix.first }} ${{ matrix.step }} ${{ matrix.percent }} ${{ matrix.samples }} "${{ matrix.pick }}" | grep -v "^Fra:\|Saved\|^$\| Time:"
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.film }}-${{ matrix.first }}
+          name: ${{ matrix.film }}-${{ matrix.first }}x${{ matrix.percent }}
           path: out
           retention-days: 7
           compression-level: 0

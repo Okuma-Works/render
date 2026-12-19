@@ -3,7 +3,7 @@ import json, math, random
 from kit import *
 
 M = 60.0                                                    # one map unit (100 km) is 60 m of the model
-UP = 19.5                                                   # the buyer with the title stands above the other
+UP = 18.6                                                   # the buyer with the title stands above the other
 GAPP, TURN = (-6.6, -11.2, 3.6), math.radians(26)           # where a title hangs, in house metres
 END = 56.6
 S, MAP = {}, None
@@ -75,10 +75,10 @@ def layers(h, gain, only=None):
 def cams():
     X, Y = S["there"]; g = (GAPP[0], GAPP[1], GAPP[2])
     c = [(-.8, (0, -2, 11.0), 121, 31, 20), (0, (0, -2, 11.0), 119, 31.5, 20), (4.6, (0, -2, 10.6), 112, 35, 20), (6.3, (0, -2, 8.6), 110, 37, 20),
-         (8.3, (150, 120, 0), 3300, 26, 44), (10.6, (330, 260, 0), 4350, 20, 47), (13.5, (330, 300, 0), 4300, 14, 46), (15.7, (140, 120, 0), 2600, 24, 34), (17.2, (40, 30, 20), 1050, 30, 27),
-         (18.9, (0, -2, 1.6), 74, 33, 17), (20.9, (-2.5, -5, 2.6), 46, 29, 13), (22.2, (g[0], g[1], g[2] + .1), 27, 20, 8), (24.6, (g[0] + .3, g[1], g[2] + .1), 29, 12, 8), (27.4, (g[0], g[1], g[2] + .1), 31, 17, 7),
-         (29.3, (.2, -3.4, 1.8), 62, 31, 17), (32.2, (.4, -3.0, 2.2), 56, 39, 18), (34.6, (.6, -3.2, 2.4), 60, 46, 19),
-         (36.1, (20, 8, 0), 640, 30, 34), (38.4, (X * .62, Y * .62, 0), 840, 22, 38), (40.2, (X, Y, 12), 520, 24, 30), (41.7, (X, Y - 8, 10), 250, 27, 18), (44.2, (X, Y - 8, 14), 236, 31, 16), (46.3, (X - 2, Y - 14, 12), 205, 33, 14), (48.6, (X - 1, Y - 12, 10), 225, 37, 15),
+         (8.4, (150, 60, 0), 4300, 24, 46), (10.8, (230, 90, 0), 5600, 17, 49), (13.6, (230, 100, 0), 5450, 10, 47), (15.8, (120, 60, 0), 3000, 20, 34), (17.3, (30, 20, 30), 1150, 28, 25),
+         (19.0, (-1.4, -3, 2.4), 84, 33, 17), (20.9, (-3.6, -6, 3.2), 60, 29, 13), (22.4, (g[0] - .9, g[1], g[2] + .5), 37, 18, 8), (24.8, (g[0], g[1], g[2] + .5), 34, 12, 8), (27.4, (g[0], g[1], g[2] + .5), 35, 17, 7),
+         (29.3, (0, -3.4, 2.8), 68, 31, 17), (32.2, (.2, -3.0, 2.8), 64, 37, 18), (34.6, (.6, -3.2, 2.8), 66, 43, 19),
+         (36.1, (20, 8, 0), 640, 30, 34), (38.4, (X * .62, Y * .62, 0), 840, 22, 38), (40.2, (X, Y, 12), 520, 24, 30), (41.7, (X - 3, Y - 8, 16), 232, 27, 18), (44.2, (X - 3, Y - 8, 19), 222, 31, 16), (46.3, (X - 6, Y - 14, 16), 196, 33, 14), (48.6, (X - 3, Y - 12, 17), 214, 37, 15),
          (49.7, (X * .4, Y * .4, 0), 560, 34, 24), (50.9, (0, -2, 11.2), 126, 30, 20), (END + .1, (0, -2, 11.0), 121, 31, 20)]
     return Path(c)
 CAM = None
@@ -102,8 +102,8 @@ def update(t):
     S["gapB"].gain = max(span(t, 5.65, 8.0, .3, .5), span(t, 18.0, 22.3, .5, .5), span(t, 28.5, 30.2, .5, .5), back)
     S["gapB"].put(size=1 + .05 * math.sin(t * 5) * (1 if 18.5 < t < 22 else 0))
     for k, g in enumerate(S["rooms"]):
-        a = 31.2 + .28 * k; g.gain = span(t, a, 35.2, .22, .5) * (.62 + .38 * math.exp(-6 * max(0, t - a)))
-    S["key"].gain = span(t, 30.0, 32.0, .3, .5); q = on(t, 30.05, .9); S["key"].put((-4.2 + .2 * q, -11.5, 2.4 + .6 * q), 1.5, math.radians(34)); S["key"].pivot.rotation_euler = (math.radians(95) * io((t - 30.55) / .5), 0, math.radians(34))
+        a = 31.2 + .28 * k; g.gain = span(t, a, 35.2, .22, .5) * (.8 + .6 * math.exp(-5 * max(0, t - a)))
+    S["key"].gain = span(t, 30.0, 32.0, .3, .5); q = on(t, 30.05, .9); S["key"].put((-3.2 + .2 * q, -13.5, 1.9 + .6 * q), 1.7, math.radians(34)); S["key"].pivot.rotation_euler = (math.radians(95) * io((t - 30.55) / .5), 0, math.radians(34))
     for i, g in enumerate(S["coins"]):
         a = 32.85 + i * .14; k = io((t - a) / .95); src = [(1, -4.2, 4.6), (4.2, -4.2, 1.6), (-3.8, -4.2, 4.8), (-3.8, -4.2, 1.4)][i % 4]; dst = (7.0, -8.6, .05 + .2 * i)
         g.gain = span(t, a, 35.5, .15, .4); g.put((mix(src[0], dst[0], k), mix(src[1], dst[1], k), mix(src[2], dst[2], k) + 3.4 * math.sin(math.pi * k)), .95); g.pivot.rotation_euler = ((1 - k) * 5, (1 - k) * 2, 0)
@@ -115,7 +115,7 @@ def update(t):
     for i, g in enumerate(S["ticks"]): a = 24.55 + i * .9 / 50; g.gain = span(t, a, 28.7, .12, .5) * mix(1, .35, on(t, 26.3 + i * .004, .4))
     for i, g in enumerate(S["ticks2"]): g.gain = span(t, 27.0 + i * .014, 28.9, .15, .5)
     # ---- Mexico
-    w = max(span(t, 7.1, 18.6, .7, 1.0), span(t, 35.3, 50.3, .7, .9) * (1 - .86 * span(t, 41.0, 49.6, .9, .8)))
+    w = max(span(t, 7.1, 18.6, .7, 1.0), span(t, 35.3, 50.3, .7, .9) * (1 - .97 * span(t, 40.6, 49.7, .9, .6)))
     for k in ("others", "inner", "grid", "shore"): Group.all[k].gain = w
     rise = mix(0, 1.5, on(t, 8.15, 1.5)); riseb = mix(0, 1.5, on(t, 11.45, 1.1))
     if t > 30: rise = riseb = .30
@@ -142,5 +142,5 @@ def update(t):
     S["dome"].red = 0
     tgt, dist, az, el = CAM.at(t)
     far_ = {"top": (-9, -10, UP - 3.2), "bottom": (-9, -10, -3.2), "pin": (0, 0, 276), "vallarta": (0, 0, 0), "token": (X * k, Y * k, z + 30), "dome": tuple(S["C"].pivot.location[i] + 3 * v for i, v in enumerate((0, -1.5, 10.6))),
-            "north": tuple((MAP["north"][i] - MAP["vallarta"][i]) * M for i in (0, 1)) + (riseb * M,), "cancun": tuple((MAP["cancun"][i] - MAP["vallarta"][i]) * M for i in (0, 1)) + (rise * M,), "coins": (7.0, -8.6, 3.0), "keyp": (-2, -11.5, 3.4)}
+            "north": tuple((MAP["north"][i] - MAP["vallarta"][i]) * M for i in (0, 1)) + (riseb * M,), "cancun": tuple((MAP["cancun"][i] - MAP["vallarta"][i]) * M for i in (0, 1)) + (rise * M,), "coins": (7.0, -8.6, 3.0), "keyp": (-1, -13.5, 3.6)}
     return (tgt, dist, az + .5 * math.sin(t * .9), el), far_

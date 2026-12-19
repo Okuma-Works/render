@@ -16,6 +16,7 @@ r, c = scene.render, scene.cycles if hasattr(scene, "cycles") else None
 r.engine = "CYCLES"; c = scene.cycles
 c.device, c.samples, c.use_adaptive_sampling, c.use_denoising = "CPU", int(samples), False, False
 c.max_bounces, c.transparent_max_bounces = 0, 128
+c.min_transparent_bounces = 128                            # no random cut-offs: every layer is counted, so nothing is grainy
 r.film_transparent = True; r.filter_size = 1.35; r.use_persistent_data = True
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, int(pct)
 scene.view_settings.view_transform = "Standard"

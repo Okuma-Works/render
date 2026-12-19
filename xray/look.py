@@ -9,7 +9,7 @@ for film, fs in films.items():
         part = fs[s:s + 24]; w, h = 360, 640; im = Image.new("RGB", (6 * (w + 6), ((len(part) + 5) // 6) * (h + 6)), "#1c1c1c")
         for i, f in enumerate(part):
             a = Image.open(f).convert("RGBA"); p = Image.new("RGBA", a.size, "#EEEBE3"); p.alpha_composite(a); p = p.convert("RGB")
-            if len(fs) <= 12: p.save(f"{sys.argv[2]}/{film}-{os.path.basename(f)[:-5]}.jpg", quality=92)
+            if a.width == 1080 and len(fs) < 40: p.save(f"{sys.argv[2]}/{film}-{os.path.basename(f)[:-5]}.jpg", quality=92)
             q = p.resize((w, h), Image.LANCZOS); d = ImageDraw.Draw(q); n = int(os.path.basename(f)[:-5]); d.text((8, 8), f"{n / 30:.2f}s", fill="#C8401E"); d.line([(0, h * 1396 / 1920), (w, h * 1396 / 1920)], fill="#C8401E")
             im.paste(q, ((i % 6) * (w + 6), (i // 6) * (h + 6)))
         im.save(f"{sys.argv[2]}/{film}-sheet{s // 24}.jpg", quality=86)

@@ -8,7 +8,7 @@ BX, BY, BZ = 2.3, 1.9, 1.2                                  # one block
 TOP = 4 * BZ                                                # the price: five by five, four high
 TW = (8.9, -2.6)                                            # where the tower of taxes stands
 NAMES = ["cabos", "lisbon", "sydney", "usa"]
-AT = [(-9.6, 0, 0), (9.6, 0, 0), (-9.6, 0, -21.5), (9.6, 0, -21.5)]
+AT = [(-9.4, 0, 0), (9.4, 0, 0), (-9.4, 0, -21.0), (9.4, 0, -21.0)]
 # (from second, seconds it takes, blocks after it). Portugal 7.5% and 0.8%; Sydney 9% + duty 3.74 + fee 2.03
 GROW = [[(11.35, .75, 3.0)], [(16.0, 1.0, 7.5), (17.75, .4, 8.3)], [(21.7, 1.0, 9.0), (23.75, .6, 12.74), (25.45, .6, 14.77)], []]
 S = {}
@@ -33,13 +33,13 @@ def cottage(name, parent):
     d.done(); return g
 
 def build():
-    shapes = json.load(open("shapes.json"))
     S["u"] = [Group("U%d" % i) for i in range(4)]
     S["floor"], S["slots"], S["pal"], S["base"], S["house"], S["tower"] = [], [], [], [], [], []
     for i, n in enumerate(NAMES):
         u = S["u"][i].put(AT[i])
-        g = Group("floor" + n, u); d = Pen(g); d.slab(shapes[n], -.5, .35, xray(LAND, .75, 0, 1), line(INK, .75), .035)
-        for ring in shapes[n]: d.path([(x, y, -.5) for x, y in ring], .018, line(DEEP, .6), True)
+        g = Group("floor" + n, u); d = Pen(g); x0, y0, x1, y1 = -9.6, -6.6, 10.8, 6.0                  # a survey pad, ticked every block
+        d.mesh([(x0, y0, -.06), (x1, y0, -.06), (x1, y1, -.06), (x0, y1, -.06)], [(0, 1, 2, 3)], xray(LAND, .7, 0, 1)); d.path([(x0, y0, -.05), (x1, y0, -.05), (x1, y1, -.05), (x0, y1, -.05)], .03, line(INK, .7), True)
+        for k in range(1, 9): d.path([(x0 + k * BX, y0, -.04), (x0 + k * BX, y0 + .5, -.04)], .02, line(INK, .6)); d.path([(x0 + k * BX, y1, -.04), (x0 + k * BX, y1 - .5, -.04)], .02, line(INK, .4))
         d.done(); S["floor"].append(g)
         if i == 0:
             p = Group("pal0", u); d = Pen(p); palm(d, -8.3, -4.5, 0, 6.4, .7, 4); palm(d, -7.6, 2.5, 0, 5.0, -.5, 5); d.done()
@@ -74,7 +74,12 @@ def build():
         g = pk.clone(f"held{j}", S["u"][3]); S["held"].append((g, ((c - 2) * BX, (r - 2) * BY, l * BZ)))
     S["old"] = cottage("old", S["u"][2]); S["old"].put((0, .5, TOP + .05), .98)
     S["bar"] = Group("bar", S["u"][2]); d = Pen(S["bar"])
-    for a, b in (((-5.4, -5.6, TOP + .3), (5.4, -5.6, TOP + 7.2)), ((5.4, -5.6, TOP + .3), (-5.4, -5.6, TOP + 7.2))): d.path([a, b], .13, line(RED, 1, .2))
+    for a, b in (((-5.2, -.5, TOP + .2), (5.2, -.5, TOP + 6.6)), ((5.2, -.5, TOP + .2), (-5.2, -.5, TOP + 6.6))): d.path([a, b], .13, line(RED, 1, .2))
+    d.done()
+    S["holes"] = Group("holes", S["u"][3]); d = Pen(S["holes"])       # where the fifteen were
+    for c, r, l in mine:
+        x, z = (c - 2) * BX, l * BZ; y = -2.5 * BY + .06; a, b = BX / 2 - .1, BZ - .1
+        for p0, p1 in (((x - a, z + .1), (x + a, z + .1)), ((x + a, z + .1), (x + a, z + b)), ((x + a, z + b), (x - a, z + b)), ((x - a, z + b), (x - a, z + .1))): d.dash((p0[0], y, p0[1]), (p1[0], y, p1[1]), 4 if p0[1] == p1[1] else 3, .035, line(RED, 1, .2))
     d.done()
     S["price"] = Group("price", S["u"][3]); d = Pen(S["price"]); x, y = 2.5 * BX + .12, 2.5 * BY + .12; d.box((-x, -y, 0), (x, y, TOP + .1), None, line(RED, 1, .2), .075); d.done()
 
@@ -93,10 +98,10 @@ def arrival(i, j):
 
 def cams():
     def at(i, dist, az, el, dx=.6, z=8.6): return ((AT[i][0] + dx, -1, AT[i][2] + z), dist, az, el)
-    all_ = (0.3, 0, -2.6)
-    k = [(-.5, all_, 127, 17, 13), (0, all_, 126, 17, 13), (3.0, all_, 122, 20, 13), (6.2, all_, 120, 23, 13), (8.3, *at(0, 79, 24, 13)), (11.0, *at(0, 73, 27, 12)), (12.9, *at(0, 71, 30, 12)),
+    all_ = (0.8, 0, -1.3)
+    k = [(-.5, all_, 136, 15, 13), (0, all_, 136, 15, 13), (3.0, all_, 133, 18, 13), (6.2, all_, 131, 21, 13), (8.3, *at(0, 79, 24, 13)), (11.0, *at(0, 73, 27, 12)), (12.9, *at(0, 71, 30, 12)),
          (14.3, *at(1, 78, 22, 13)), (18.3, *at(1, 72, 28, 12)), (20.2, *at(1, 72, 30, 12)), (21.6, *at(2, 78, 20, 13)), (25.5, *at(2, 72, 25, 12)), (28.6, *at(2, 70, 28, 12)), (30.6, *at(2, 62, 24, 11, -.3, 8.0)), (34.6, *at(2, 60, 29, 11, -.2, 8.0)),
-         (36.2, *at(3, 78, 18, 13)), (40.5, *at(3, 70, 24, 13)), (44.0, *at(3, 71, 29, 14)), (46.6, *at(3, 66, 31, 14, 0, 7.6)), (49.9, *at(3, 72, 33, 12)), (51.6, all_, 121, 25, 13), (54.5, all_, 124, 20, 13), (END + .1, all_, 127, 17, 13)]
+         (36.2, *at(3, 78, 18, 13)), (40.5, *at(3, 70, 24, 13)), (44.0, *at(3, 71, 29, 14)), (46.6, *at(3, 66, 31, 14, 0, 7.6)), (49.9, *at(3, 72, 33, 12)), (51.6, all_, 132, 21, 13), (54.5, all_, 134, 18, 13), (END + .1, all_, 136, 15, 13)]
     return Path(k)
 CAM = None
 
@@ -107,7 +112,7 @@ def update(t):
     edges = [(7.3, 13.5), (13.5, 20.9), (20.9, 35.4), (35.4, 50.6)]
     reset = io((t - (END - .75)) / .6)                      # the towers empty, and the first frame is back
     for i in range(4):
-        f = max(wide, span(t, *edges[i], .7, .7)); f = mix(.09, 1, f)
+        f = max(wide, span(t, *edges[i], .7, .7)); f = mix(0, 1, f)
         S["floor"][i].gain = S["pal"][i].gain = S["base"][i].gain = f
         pop = 1 + .05 * sum(math.exp(-((t - a) / .16) ** 2) for a in [2.75 + .42 * i])     # the same house, one, two, three, four
         S["base"][i].put(size=pop)
@@ -120,16 +125,16 @@ def update(t):
             g.gain = f * (1 if t > a - .22 else 0) * clamp((t - a + .22) / .1) * (1 - reset)
             g.put((TW[0], TW[1], j * BZ + (1 - q) * 5 + reset * 2), (1, 1, max(.02, h if t > a else min(1, (GROW[i][-1][2] - j)))))
     # Sydney: an existing home instead, and it is barred
-    o = span(t, 30.1, 35.0, .5, .5); S["old"].gain = o * mix(.09, 1, span(t, *edges[2], .7, .7))
+    o = span(t, 30.1, 35.0, .5, .5); S["old"].gain = o * mix(0, 1, span(t, *edges[2], .7, .7))
     for g in S["house"][2].values(): g.gain *= 1 - o
     S["bar"].gain = span(t, 31.65, 35.0, .1, .4); S["bar"].drawn = clamp((t - 31.65) / .35, .001, 1)
     # the United States: the blocks come out of the price itself
-    f = mix(.09, 1, max(wide, span(t, *edges[3], .7, .7)))
+    f = mix(0, 1, max(wide, span(t, *edges[3], .7, .7)))
     for j, (g, (x, y, z)) in enumerate(S["held"]):
         a = 40.85 + j * .085; k = io((t - a) / .75) * (1 - reset); g.gain = f; g.red = on(t, a - .15, .3) * (1 - reset)
         g.put((mix(x, TW[0], k), mix(y, TW[1], k) - 3.0 * math.sin(math.pi * k), mix(z, j * BZ, k) + 2.0 * math.sin(math.pi * k)))
     S["price"].gain = span(t, 45.75, 47.6, .15, .5) * (.65 + .35 * math.cos((t - 45.9) * 9))
-    S["price"].drawn = 1
+    S["holes"].gain = span(t, 41.9, END - .7, .8, .4) * max(wide, span(t, *edges[3], .7, .7))
     tgt, dist, az, el = CAM.at(t)
     tr = {}
     for i in range(4):

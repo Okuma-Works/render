@@ -22,7 +22,7 @@ def rgb(h):
 
 # ---------- materials ----------
 _m, _near, _far = {}, [], []
-CUT = 400.0                                                 # metres covered by the cut channel, centred on 0
+CUT = 8000.0                                                 # metres covered by the cut channel, centred on 0
 
 def xray(color, fill=.05, rim=.8, power=2.2, fade=1.0):
     key = (color, fill, rim, power, fade)
