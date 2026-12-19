@@ -186,7 +186,7 @@ async function main() {
   const pad = n => String(n).padStart(2, '0');
   const series = spec.series ? String(spec.series).toUpperCase() : null;
   const head = series ? `${series} · EP ${pad(spec.episode || 1)}${spec.place ? ' · ' + String(spec.place).toUpperCase() : ''}` : (spec.station || '');
-  const meta = { head: voiceless ? (spec.head || spec.station || '') : head, sheet: voiceless ? false : (spec.sheet != null ? !!spec.sheet : !series), voiceless };
+  const meta = { head: voiceless ? (spec.head || spec.station || '') : head, sheet: voiceless ? false : (spec.sheet != null ? !!spec.sheet : !series), voiceless, loop: !!spec.loop };
 
   const capWords = applyDisplay(words, spec.display);
   const groups = spec.captions === false ? [] : captionGroups(capWords);

@@ -49,6 +49,7 @@
    "$75,000"
   ]
  ],
+ "loop": true,
  "scenes": [
   {
    "type": "xray",

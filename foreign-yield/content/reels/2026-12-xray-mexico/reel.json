@@ -22,6 +22,7 @@
    "50 years"
   ]
  ],
+ "loop": true,
  "scenes": [
   {
    "type": "xray",
