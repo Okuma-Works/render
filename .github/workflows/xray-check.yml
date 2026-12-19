@@ -1,0 +1,27 @@
+# Looks for single wrong frames in films already drawn. xray/check.json: [{film, run, patch, percent, total}]
+name: xray-check
+on:
+  push:
+    branches: [xray-stills]
+    paths: ["xray/check.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q pillow numpy
+          python3 - <<'PY'
+          import json, os, subprocess
+          for j in json.load(open("xray/check.json")):
+              d = "f-" + j["film"] + str(j["run"]); os.makedirs(d, exist_ok=True)
+              for r in [x for x in (j["run"], j.get("patch")) if x]:
+                  subprocess.run(["gh", "run", "download", str(r), "-R", os.environ["GITHUB_REPOSITORY"], "-p", f"{j['film']}-*x{j.get('percent', 100)}", "-D", "p"], check=True)
+                  subprocess.run(f"find p -name '*.webp' -exec mv -f {{}} {d}/ \\; ; rm -rf p", shell=True, check=True)
+              print("==", j, flush=True); subprocess.run(["python3", "xray/check.py", d, str(j["total"]), "--show"])
+          PY
