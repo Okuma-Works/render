@@ -51,12 +51,12 @@ if SHOT == "hook":
 elif SHOT == "house":
     frame("FOREIGN INVESTMENT LAW ART. 12")
     words([("THE RENT ", CREAM), ("IS YOURS", RED)], 316, 112)
-    tag("THE LAND IS NOT", W / 2, 1700, RED, 32, "ms")
+    tag("THE TITLE IS NOT", W / 2, 1700, RED, 32, "ms")
 elif SHOT == "strip":
     frame("CONSTITUTION ART. 27")
     words([("50 KM ", RED), ("FROM THE BEACH", CREAM)], 316, 104)
     words([("100", RED), (" KM", RED)], A["border"][1] - 88, 84, A["border"][0] - 70, "l"); tag("FROM THE BORDER", A["border"][0] - 68, A["border"][1] - 50, SOFT, 22)
-    tag("A FOREIGNER CAN HOLD TITLE HERE", W / 2, 1600, CREAM, 26, "ms"); tag("INSIDE THE RED STRIP: NEVER DIRECTLY", W / 2, 1650, RED, 26, "ms")
+    tag("INLAND: YOU CAN HOLD TITLE, WITH A PERMIT", W / 2, 1600, CREAM, 26, "ms"); tag("IN THE RED STRIP: NEVER DIRECTLY", W / 2, 1650, RED, 26, "ms")
     tag("STRIP DRAWN FROM THE COASTLINE, INDICATIVE", W / 2, 1712, SOFT, 18, "ms")
 elif SHOT == "vault":
     frame("FOREIGN INVESTMENT LAW ART. 11-13")

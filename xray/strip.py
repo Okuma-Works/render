@@ -13,7 +13,7 @@ def laea(x, y, z=None):
     return X, Y
 c = {f["properties"]["ADM0_A3"]: shape(f["geometry"]) for f in json.load(open(sys.argv[1], encoding="utf-8"))["features"] if f["properties"]["ADM0_A3"] in ("MEX", "USA", "GTM", "BLZ")}
 from shapely.geometry import box
-near = box(-125, 10, -80, 40)
+near = box(-150, 0, -50, 62)
 c = {k: transform(laea, g.intersection(near)).buffer(0) for k, g in c.items()}
 mex = c["MEX"]
 others = unary_union([g for k, g in c.items() if k != "MEX"])

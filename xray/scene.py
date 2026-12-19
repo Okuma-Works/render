@@ -233,7 +233,7 @@ if SHOT == "hook":
     a, b = Pen((0, 0, 11.6)), Pen((0, 0, -10.4))
     house(a, True); house(b, False); a.done(); b.done()
     for z, mine in ((11.6, True), (-10.4, False)):                                   # the title, and the gap where it should be
-        e = Pen((-6.9, -10.6, z + 2.6), 1.15, math.radians(24))
+        e = Pen((-6.3, -10.9, z + 3.3), 1.6, math.radians(26))
         if mine: deed(e, (0, 0, 0), 2.5, xray(CREAM, .50, .4, 1.5, 1.05), line("#7A4A1E", 1, .9)); e.path([(-1.25, 0, -1.7), (1.25, 0, -1.7), (1.25, 0, 1.7), (-1.25, 0, 1.7)], .035, line(CREAM, 1, 1.8), True)
         else:
             c = [(-1.25, -1.69), (1.25, -1.69), (1.25, 1.69), (-1.25, 1.69)]
@@ -269,8 +269,8 @@ elif SHOT == "strip":
     for i in range(-30, 31):
         g.path([(i * 2, -60, -.02), (i * 2, 60, -.02)], .010, line(BLUE, .22)); g.path([(-60, i * 2, -.02), (60, i * 2, -.02)], .010, line(BLUE, .22))
     g.done()
-    camera((.6, -.4, 0), 78, -14, 42, lens=69)
-    mark("coast", (-3.1, -4.6, 1.5)); mark("border", (-2.0, 6.5, 1.5)); mark("inland", (-1.0, 0.2, .35))
+    camera((1.3, -1.6, 0), 78, 27, 47, lens=58)
+    mark("coast", (-3.1, -4.6, 1.5)); mark("border", (3.2, 7.6, 1.5)); mark("inland", (-1.0, 0.2, .35))
 elif SHOT == "vault":
     d = Pen()
     steel, rim, thin = xray(PALE, .035, .60, 1.9, 1.0), line(PALE, .85, 1.0), line(BLUE, .6)
@@ -299,7 +299,7 @@ elif SHOT == "vault":
     k.ring((0, 0, 0), .62, .13, km, "y"); k.ring((0, 0, 0), .62, .02, kl, "y"); k.path([(.72, 0, 0), (3.0, 0, 0)], .11, km)
     for x, h in ((2.25, .5), (2.5, .36), (2.75, .56)): k.soft((x - .09, -.08, -h), (x + .09, .08, 0), km, .03)
     k.ring((.95, 0, 0), .05, .14, km, "y", 24); k.done(); d.done()
-    camera((1.75, 0, -.6), 37, -14, 9, lens=56)
+    camera((1.0, 0, -.75), 34, -14, 9, lens=56)
     mark("deed", (0, 1.3, 1.6)); mark("key", (.6, -4.2, -5.2))
 elif SHOT == "whatif":
     # one block = US$5,000. Portugal 7.5% + 0.8%; Los Cabos 3%; Sydney 9% + duty + application fee; US 15% withheld at sale
