@@ -4,17 +4,17 @@ Works on the film before any type is laid on it, in blocks, so a small part that
 import os, sys
 import numpy as np
 from PIL import Image
-d, n = sys.argv[1], int(sys.argv[2]); W, H, B = 270, 480, 15
+d, n = sys.argv[1], int(sys.argv[2]); W, H, B, LIMIT = 270, 480, 15, 2.2
+bl = lambda a: a.reshape(H // B, B, W // B, B, 3).mean((1, 3))      # the colour of each block: lines that only move leave it nearly as it was
 def small(f):
     try: a = Image.open(os.path.join(d, f"{f:05d}.webp")).convert("RGBA").resize((W, H), Image.BOX)
     except Exception: return None
-    w = Image.new("RGBA", a.size, "#EEEBE3"); w.alpha_composite(a); return np.asarray(w.convert("RGB"), np.float32)
-bl = lambda a: a.mean(2).reshape(H // B, B, W // B, B).mean((1, 3))
+    w = Image.new("RGBA", a.size, "#EEEBE3"); w.alpha_composite(a); return bl(np.asarray(w.convert("RGB"), np.float32))
 A = [small(f) for f in range(min(n, 2))]; bad = {f for f, a in enumerate(A) if a is None}; score = np.zeros(n)
 for f in range(1, n - 1):
     A.append(small(f + 1)); a, b, c = A[f - 1:f + 2]; A[f - 1] = None if f > 1 else A[f - 1]
     if c is None: bad.add(f + 1)
-    if a is not None and b is not None and c is not None: score[f] = float((bl(np.abs(b - (a + c) / 2)) - .75 * bl(np.abs(c - a))).max())      # motion: large step, small offset. A blink: the reverse
-missing = len(bad); wrong = [f for f in range(1, n - 1) if score[f] > 1.6 and score[f] >= score[max(1, f - 1):f + 2].max()]
-if "--show" in sys.argv: print(" ".join(f"{f}:{score[f]:.2f}" for f in np.argsort(-score)[:60]), file=sys.stderr)
+    if a is not None and b is not None and c is not None: score[f] = float((np.abs(b - (a + c) / 2) - .75 * np.abs(c - a)).mean(2).max())      # motion: large step, small offset. A blink: the reverse
+missing = len(bad); wrong = [f for f in range(1, n - 1) if score[f] > LIMIT and score[f] >= score[max(1, f - 1):f + 2].max()]
+if "--show" in sys.argv: print(" ".join(f"{f}:{score[f]:.2f}" for f in np.argsort(-score)[:110]), file=sys.stderr)
 print(",".join(map(str, sorted(bad | set(wrong))))); print(f"{missing} missing, {len(wrong)} out of line: " + " ".join(f"{f}({score[f]:.1f})" for f in wrong[:40]), file=sys.stderr)
