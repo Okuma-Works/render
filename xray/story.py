@@ -3,7 +3,7 @@
 film.json: {end, pct, cases, lands, shots: [{set, from, to, case, acts: [{do, at, ...}]}]}, times in seconds.
 Sets  row      the same house in 2 to 4 places, each on its price (25 to 100 blocks) with an empty tower beside it. Opens and closes.
       bill     one of those houses close up.   acts: add {blocks}, take {blocks} (they come out of the price), bar {old}, price
-      pair     two houses, one above the other. acts: deed (the top one has the title), none (the other has not). Opens and closes.
+      pair     two houses, one above the other. acts: same (both pulse), deed (the top one has the title), none (the other has not). Opens and closes.
       house    one house close up.             acts: red, gap, deed, rooms, key, rent, shield, lift, tear, lose
       vault    the bank.                       acts: in, close, years {n}, open, again
       country  a country's outline.            acts: zone, all, pin
@@ -163,6 +163,7 @@ def update_pair(t, home, win, reset, tr):
     first = 1 - on(t, .25, .5, io); have, lost = (1 if late else max(first, on(t, d, .3))), (1 if late else max(first, on(t, n, .35)))
     S["deedA"].gain = home * have; S["deedA"].put((GAPP[0], GAPP[1], GAPP[2] + (0 if late or t < d - 1 else (1 - on(t, d, .7)) * 5)), 1, TURN)
     S["plotB"].gain, S["plotBm"].gain, S["gapB"].gain = home * lost, home * (1 - lost), home * (1 if late else max(first, on(t, n + .15, .3)))
+    q = 1 + .04 * sum(math.exp(-((t - a["at"]) / .16) ** 2) for a in SHOTS[0]["acts"] if a["do"] == "same"); S["A"].put((0, 0, UP), q); S["B"].put(size=q)      # "the same house", "the same street"
     tr.update(upper=(-9, -10, UP - 3.2), lower=(-9, -10, -3.2))
 
 # ---------- close-ups ----------
