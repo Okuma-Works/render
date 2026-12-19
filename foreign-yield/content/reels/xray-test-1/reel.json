@@ -1,0 +1,691 @@
+{
+ "title": "What if you bought the same US$500,000 house in four countries?",
+ "station": "WHAT IF? 01 · US$500,000",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+ "bedVolume": 0.16,
+ "tail": 2211,
+ "coverAt": 6157,
+ "display": [
+  [
+   "five hundred thousand dollars",
+   "$500,000"
+  ],
+  [
+   "three percent",
+   "3%"
+  ],
+  [
+   "fifteen thousand",
+   "$15,000"
+  ],
+  [
+   "seven and a half percent",
+   "7.5%"
+  ],
+  [
+   "Forty-one thousand five hundred",
+   "$41,500"
+  ],
+  [
+   "Nine percent",
+   "9%"
+  ],
+  [
+   "seventy-four thousand",
+   "$74,000"
+  ],
+  [
+   "twenty twenty-nine",
+   "2029"
+  ],
+  [
+   "fifteen percent",
+   "15%"
+  ],
+  [
+   "seventy-five thousand dollars",
+   "$75,000"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Same $500,000 house.\n*Four different bills.*",
+      "at": 0,
+      "out": 6787,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": null,
+      "at": 7157,
+      "out": 12528,
+      "kicker": "1 · LOS CABOS, MEXICO"
+     },
+     {
+      "text": null,
+      "at": 12898,
+      "out": 20306,
+      "kicker": "2 · PORTUGAL"
+     },
+     {
+      "text": "Not tax resident?",
+      "at": 13809,
+      "out": 15696,
+      "top": 366
+     },
+     {
+      "text": null,
+      "at": 20676,
+      "out": 34676,
+      "kicker": "3 · SYDNEY, NEW BUILD"
+     },
+     {
+      "text": "Existing homes:\n*generally banned*",
+      "at": [
+       30290,
+       31105
+      ],
+      "out": 34676,
+      "top": 366
+     },
+     {
+      "text": null,
+      "at": 35046,
+      "out": 50158,
+      "kicker": "4 · UNITED STATES"
+     },
+     {
+      "text": "So where's the\n*United States?*",
+      "at": [
+       35216,
+       36031
+      ],
+      "out": 36955,
+      "top": 366
+     },
+     {
+      "text": "Its number comes\n*when you sell*",
+      "at": [
+       37105,
+       38068
+      ],
+      "out": 39029,
+      "top": 366
+     },
+     {
+      "text": "The buyer holds\nback *15%*",
+      "at": [
+       39179,
+       40439
+      ],
+      "out": 43659,
+      "top": 366
+     },
+     {
+      "text": "Not of your profit.\n*Of the price.*",
+      "at": [
+       43809,
+       45661
+      ],
+      "out": 46770,
+      "top": 366
+     },
+     {
+      "text": "The biggest number\nwas *at the exit*",
+      "at": [
+       50698,
+       51920
+      ],
+      "out": 53029
+     },
+     {
+      "text": "Which bill would you rather get?",
+      "at": 53179,
+      "out": 56500
+     },
+     {
+      "text": "Comment *1, 2, 3 or 4*",
+      "at": 54179,
+      "out": 56500,
+      "top": 412
+     },
+     {
+      "text": "Same $500,000 house.\n*Four different bills.*",
+      "at": 56550,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "$15,000",
+      "at": 11550,
+      "out": 12528,
+      "top": 446,
+      "size": 160,
+      "lead": "*3%* purchase tax: about",
+      "leadAt": 9031
+     },
+     {
+      "text": "$41,500",
+      "at": 18698,
+      "out": 20306,
+      "top": 446,
+      "size": 160,
+      "lead": "*7.5%* flat + *0.8%* stamp duty",
+      "leadAt": 15846
+     },
+     {
+      "text": "$73,900",
+      "at": 26920,
+      "out": 30140,
+      "top": 446,
+      "size": 160,
+      "lead": "All three together: about",
+      "leadAt": 25720
+     },
+     {
+      "text": "$75,000",
+      "at": 48587,
+      "out": 50158,
+      "top": 446,
+      "size": 160,
+      "lead": "Sell at what you paid:",
+      "leadAt": 46920
+     }
+    ],
+    "labels": [
+     {
+      "text": "1 LOS CABOS",
+      "track": "pod0",
+      "at": 2364,
+      "out": 6787,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1388
+     },
+     {
+      "text": "2 PORTUGAL",
+      "track": "pod1",
+      "at": 2784,
+      "out": 6787,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1388
+     },
+     {
+      "text": "3 SYDNEY",
+      "track": "pod2",
+      "at": 3204,
+      "out": 6787,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1388
+     },
+     {
+      "text": "4 UNITED STATES",
+      "track": "pod3",
+      "at": 3624,
+      "out": 6787,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1388
+     },
+     {
+      "text": "?",
+      "track": "cap0",
+      "at": 5698,
+      "out": 6787,
+      "dx": 0,
+      "dy": 72,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap1",
+      "at": 5858,
+      "out": 6787,
+      "dx": 0,
+      "dy": 72,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap2",
+      "at": 6018,
+      "out": 6787,
+      "dx": 0,
+      "dy": 72,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap3",
+      "at": 6178,
+      "out": 6787,
+      "dx": 0,
+      "dy": 72,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "9%",
+      "track": "seg2.0",
+      "at": 22374,
+      "out": 34676,
+      "dx": -52,
+      "side": "left",
+      "red": true,
+      "sub": "FOR BEING FOREIGN"
+     },
+     {
+      "text": "DUTY",
+      "track": "seg2.1",
+      "at": 24263,
+      "out": 26670,
+      "dx": -52,
+      "side": "left",
+      "red": true
+     },
+     {
+      "text": "FEE TO ASK",
+      "track": "seg2.2",
+      "at": 25707,
+      "out": 26670,
+      "dx": -52,
+      "side": "left",
+      "red": true
+     },
+     {
+      "text": "$15,000",
+      "track": "top0",
+      "at": 51178,
+      "out": 56500,
+      "dx": 0,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": "soft",
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": false
+     },
+     {
+      "text": "$41,500",
+      "track": "top1",
+      "at": 51278,
+      "out": 56500,
+      "dx": 0,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": "soft",
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "$73,900",
+      "track": "top2",
+      "at": 51378,
+      "out": 56500,
+      "dx": 0,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": "soft",
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "$75,000",
+      "track": "top3",
+      "at": 51478,
+      "out": 56500,
+      "dx": 0,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": "soft",
+      "red": true,
+      "size": 52,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "1 LOS CABOS",
+      "track": "pod0",
+      "at": 51178,
+      "out": 56600,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1288,
+      "quiet": true
+     },
+     {
+      "text": "2 PORTUGAL",
+      "track": "pod1",
+      "at": 51178,
+      "out": 56600,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1288,
+      "quiet": true
+     },
+     {
+      "text": "3 SYDNEY",
+      "track": "pod2",
+      "at": 51178,
+      "out": 56600,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1288,
+      "quiet": true
+     },
+     {
+      "text": "4 UNITED STATES",
+      "track": "pod3",
+      "at": 51178,
+      "out": 56600,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1288,
+      "quiet": true
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "UNTIL MID-2029",
+      "at": 33624,
+      "out": 34676,
+      "left": 129,
+      "top": 1110,
+      "size": 52
+     },
+     {
+      "text": "SOLD",
+      "at": 39185,
+      "out": 50158,
+      "left": 273,
+      "top": 860,
+      "size": 92
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "LEY DE HACIENDA, LOS CABOS, ART. 35"
+       }
+      ],
+      "at": 8207,
+      "out": 12528
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "IMT CODE ART. 17 N.º 10 · STAMP DUTY 1.1"
+       },
+       {
+        "n": null,
+        "text": "BUYER NOT TAX RESIDENT IN PORTUGAL"
+       }
+      ],
+      "at": 13948,
+      "out": 20306,
+      "y": 1290
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "REVENUE NSW 2026/27 · FIRB FEE SCHEDULE"
+       },
+       {
+        "n": 4,
+        "text": "BUDGET PAPER NO. 2, 2026-27"
+       }
+      ],
+      "at": 21726,
+      "out": 34676,
+      "y": 1290
+     },
+     {
+      "sources": [
+       {
+        "n": 5,
+        "text": "26 U.S.C. 1445 · IRS, FIRPTA WITHHOLDING"
+       },
+       {
+        "n": null,
+        "text": "HELD BACK AT THE SALE, NOT THE FINAL TAX"
+       }
+      ],
+      "at": 36096,
+      "out": 50158,
+      "y": 1290
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 53279,
+     "out": 56500
+    },
+    "cues": [
+     {
+      "t": 2364,
+      "event": "tick"
+     },
+     {
+      "t": 2784,
+      "event": "tick"
+     },
+     {
+      "t": 3204,
+      "event": "tick"
+     },
+     {
+      "t": 3624,
+      "event": "tick"
+     },
+     {
+      "t": 5698,
+      "event": "lock"
+     },
+     {
+      "t": 7007,
+      "event": "camera-move"
+     },
+     {
+      "t": 10142,
+      "event": "land"
+     },
+     {
+      "t": 10192,
+      "event": "land"
+     },
+     {
+      "t": 10492,
+      "event": "land"
+     },
+     {
+      "t": 10792,
+      "event": "land"
+     },
+     {
+      "t": 12748,
+      "event": "camera-move"
+     },
+     {
+      "t": 16142,
+      "event": "land"
+     },
+     {
+      "t": 16192,
+      "event": "land"
+     },
+     {
+      "t": 16492,
+      "event": "land"
+     },
+     {
+      "t": 16792,
+      "event": "land"
+     },
+     {
+      "t": 17092,
+      "event": "land"
+     },
+     {
+      "t": 17513,
+      "event": "land"
+     },
+     {
+      "t": 17563,
+      "event": "land"
+     },
+     {
+      "t": 20526,
+      "event": "camera-move"
+     },
+     {
+      "t": 21624,
+      "event": "land"
+     },
+     {
+      "t": 21674,
+      "event": "land"
+     },
+     {
+      "t": 21974,
+      "event": "land"
+     },
+     {
+      "t": 22274,
+      "event": "land"
+     },
+     {
+      "t": 22574,
+      "event": "land"
+     },
+     {
+      "t": 23513,
+      "event": "land"
+     },
+     {
+      "t": 23563,
+      "event": "land"
+     },
+     {
+      "t": 23863,
+      "event": "land"
+     },
+     {
+      "t": 24163,
+      "event": "land"
+     },
+     {
+      "t": 24463,
+      "event": "land"
+     },
+     {
+      "t": 24957,
+      "event": "land"
+     },
+     {
+      "t": 25007,
+      "event": "land"
+     },
+     {
+      "t": 25307,
+      "event": "land"
+     },
+     {
+      "t": 25607,
+      "event": "land"
+     },
+     {
+      "t": 31105,
+      "event": "slice"
+     },
+     {
+      "t": 34896,
+      "event": "camera-move"
+     },
+     {
+      "t": 40439,
+      "event": "lift"
+     },
+     {
+      "t": 40488,
+      "event": "land"
+     },
+     {
+      "t": 40788,
+      "event": "land"
+     },
+     {
+      "t": 41088,
+      "event": "land"
+     },
+     {
+      "t": 41388,
+      "event": "land"
+     },
+     {
+      "t": 45661,
+      "event": "line-draw"
+     },
+     {
+      "t": 50378,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}

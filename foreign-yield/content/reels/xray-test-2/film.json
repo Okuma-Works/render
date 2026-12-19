@@ -1,0 +1,148 @@
+{
+ "end": 58.0,
+ "pct": 1,
+ "cases": 0,
+ "shots": [
+  {
+   "set": "pair",
+   "from": 0.0,
+   "to": 6.463,
+   "acts": [
+    {
+     "do": "same",
+     "at": 2.735
+    },
+    {
+     "do": "same",
+     "at": 3.624
+    },
+    {
+     "do": "deed",
+     "at": 4.661
+    },
+    {
+     "do": "none",
+     "at": 5.55
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 6.463,
+   "to": 18.241,
+   "acts": [
+    {
+     "do": "zone",
+     "at": 7.698
+    },
+    {
+     "do": "pin",
+     "at": 8.624,
+     "place": "Tulum",
+     "lonlat": [
+      -87.46,
+      20.21
+     ]
+    }
+   ],
+   "country": "MEX",
+   "zone": {
+    "coast_km": 50,
+    "border_km": 100
+   }
+  },
+  {
+   "set": "house",
+   "from": 18.241,
+   "to": 21.5,
+   "acts": [
+    {
+     "do": "gap",
+     "at": 19.327
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "vault",
+   "from": 21.5,
+   "to": 27.796,
+   "acts": [
+    {
+     "do": "in",
+     "at": 21.92
+    },
+    {
+     "do": "close",
+     "at": 23.031
+    },
+    {
+     "do": "years",
+     "at": 24.439,
+     "n": 50
+    },
+    {
+     "do": "open",
+     "at": 25.994
+    },
+    {
+     "do": "again",
+     "at": 26.92
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 27.796,
+   "to": 34.833,
+   "acts": [
+    {
+     "do": "key",
+     "at": 30.142
+    },
+    {
+     "do": "rooms",
+     "at": 31.179
+    },
+    {
+     "do": "rent",
+     "at": 32.883
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "house",
+   "from": 34.833,
+   "to": 49.056,
+   "acts": [
+    {
+     "do": "deed",
+     "at": 39.624
+    },
+    {
+     "do": "shield",
+     "at": 42.883
+    },
+    {
+     "do": "lift",
+     "at": 44.661
+    },
+    {
+     "do": "tear",
+     "at": 46.29
+    },
+    {
+     "do": "lose",
+     "at": 47.439
+    }
+   ]
+  },
+  {
+   "set": "pair",
+   "from": 49.056,
+   "to": 58.0,
+   "acts": []
+  }
+ ]
+}

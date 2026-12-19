@@ -1,0 +1,449 @@
+{
+ "title": "Two buyers, one title",
+ "station": "X-RAY 01 Â· MEXICO",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+ "bedVolume": 0.16,
+ "tail": 2741,
+ "coverAt": 5713,
+ "display": [
+  [
+   "Fifty kilometres",
+   "50 km"
+  ],
+  [
+   "a hundred",
+   "100 km"
+  ],
+  [
+   "fifty years",
+   "50 years"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Same beach house.\nOne gets *no title.*",
+      "at": 0,
+      "out": 6343,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": "The constitution\ndraws *a strip*",
+      "at": [
+       6883,
+       8031
+      ],
+      "out": 9548
+     },
+     {
+      "text": "Inside it, a foreigner\ncan't own *directly*",
+      "at": [
+       13513,
+       15253
+      ],
+      "out": 18121
+     },
+     {
+      "text": "So who holds\n*the title?*",
+      "at": 18661,
+      "out": 21380
+     },
+     {
+      "text": "The bank\nholds *the title*",
+      "at": 21920,
+      "out": 24622
+     },
+     {
+      "text": "What *stays with you*",
+      "at": 28216,
+      "out": 34713
+     },
+     {
+      "text": "Move it inland,\n*past the strip*",
+      "at": 35253,
+      "out": 38437
+     },
+     {
+      "text": "You can hold *title*\nhere, with a permit",
+      "at": 38587,
+      "out": 41437
+     },
+     {
+      "text": "On *one promise*",
+      "at": 41587,
+      "out": 43659
+     },
+     {
+      "text": "Never ask them\nto *protect it*",
+      "at": [
+       43809,
+       44957
+      ],
+      "out": 46140
+     },
+     {
+      "text": "Break it, and\nMexico *takes it*",
+      "at": [
+       46290,
+       47772
+      ],
+      "out": 48936
+     },
+     {
+      "text": "The beach,\nor *the title?*",
+      "at": [
+       50068,
+       51957
+      ],
+      "out": 53918
+     },
+     {
+      "text": "Which one would you take?",
+      "at": 54068,
+      "out": 57400
+     },
+     {
+      "text": "Comment *beach* or *title*",
+      "at": 55068,
+      "out": 57400,
+      "top": 412
+     },
+     {
+      "text": "Same beach house.\nOne gets *no title.*",
+      "at": 57450,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "50",
+      "at": 9698,
+      "out": 12214,
+      "top": 372,
+      "size": 160,
+      "unit": " km",
+      "small": [
+       {
+        "text": "from the beach",
+        "at": 10298
+       }
+      ]
+     },
+     {
+      "text": "100",
+      "at": 12364,
+      "out": 13363,
+      "top": 372,
+      "size": 160,
+      "unit": " km",
+      "small": [
+       {
+        "text": "from the borders",
+        "at": 12964
+       }
+      ]
+     },
+     {
+      "text": "50",
+      "at": 24772,
+      "out": 27676,
+      "top": 372,
+      "size": 160,
+      "unit": " years",
+      "small": [
+       {
+        "text": "the longest the trust can run",
+        "at": 25372
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "MEXICAN BUYER",
+      "track": "upper",
+      "at": 200,
+      "out": 4661,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "MEXICAN BUYER",
+      "track": "upper",
+      "at": 4661,
+      "out": 6343,
+      "sub": "HOLDS THE TITLE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "FOREIGN BUYER",
+      "track": "lower",
+      "at": 200,
+      "out": 5550,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "FOREIGN BUYER",
+      "track": "lower",
+      "at": 5550,
+      "out": 6343,
+      "sub": "NO TITLE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "TULUM",
+      "track": "1.pin0",
+      "at": 8974,
+      "out": 18121,
+      "dx": 34,
+      "dy": -30
+     },
+     {
+      "text": "NO TITLE HERE",
+      "track": "2.gap",
+      "at": 19772,
+      "out": 21380,
+      "dx": 0,
+      "dy": -44,
+      "side": "mid",
+      "red": true
+     },
+     {
+      "text": "YOUR OWN GOVERNMENT",
+      "track": "5.dome",
+      "at": 42883,
+      "out": 48936,
+      "dx": 0,
+      "dy": -46,
+      "side": "mid"
+     },
+     {
+      "text": "THE TITLE",
+      "track": "upper",
+      "at": 49956,
+      "out": 57400,
+      "sub": "ONE PROMISE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false,
+      "maxY": 1288
+     },
+     {
+      "text": "THE BEACH",
+      "track": "lower",
+      "at": 49956,
+      "out": 57400,
+      "sub": "NO TITLE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "UNDER NO\nCIRCUMSTANCES",
+      "at": 16587,
+      "out": 18121,
+      "left": 129,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "CONSTITUTION ART. 27"
+       },
+       {
+        "n": null,
+        "text": "STRIP DRAWN FROM THE COASTLINE, INDICATIVE"
+       }
+      ],
+      "at": 7763,
+      "out": 18121,
+      "y": 1290
+     },
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "CONSTITUTION ART. 27"
+       }
+      ],
+      "at": 19541,
+      "out": 21380
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "FOREIGN INVESTMENT LAW ART. 11 TO 13"
+       }
+      ],
+      "at": 22800,
+      "out": 27676
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "FOREIGN INVESTMENT LAW ART. 11 TO 13"
+       }
+      ],
+      "at": 29096,
+      "out": 34713
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "FOREIGN INVESTMENT LAW ART. 10 A"
+       }
+      ],
+      "at": 36133,
+      "out": 48936
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 54168,
+     "out": 57400
+    },
+    "cues": [
+     {
+      "t": 2735,
+      "event": "lock"
+     },
+     {
+      "t": 3624,
+      "event": "lock"
+     },
+     {
+      "t": 4661,
+      "event": "land"
+     },
+     {
+      "t": 5550,
+      "event": "land"
+     },
+     {
+      "t": 6563,
+      "event": "camera-move"
+     },
+     {
+      "t": 7698,
+      "event": "zone"
+     },
+     {
+      "t": 8624,
+      "event": "lock"
+     },
+     {
+      "t": 18341,
+      "event": "camera-move"
+     },
+     {
+      "t": 19327,
+      "event": "line-draw"
+     },
+     {
+      "t": 21600,
+      "event": "camera-move"
+     },
+     {
+      "t": 21920,
+      "event": "land"
+     },
+     {
+      "t": 23031,
+      "event": "lock"
+     },
+     {
+      "t": 24438,
+      "event": "lock"
+     },
+     {
+      "t": 25994,
+      "event": "lock"
+     },
+     {
+      "t": 26920,
+      "event": "tick"
+     },
+     {
+      "t": 27896,
+      "event": "camera-move"
+     },
+     {
+      "t": 30142,
+      "event": "lock"
+     },
+     {
+      "t": 31179,
+      "event": "verdict-row"
+     },
+     {
+      "t": 32883,
+      "event": "tick"
+     },
+     {
+      "t": 34933,
+      "event": "camera-move"
+     },
+     {
+      "t": 39624,
+      "event": "land"
+     },
+     {
+      "t": 42883,
+      "event": "lift"
+     },
+     {
+      "t": 44661,
+      "event": "lift"
+     },
+     {
+      "t": 46290,
+      "event": "slice"
+     },
+     {
+      "t": 47439,
+      "event": "zone"
+     },
+     {
+      "t": 49156,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}

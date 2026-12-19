@@ -1,0 +1,182 @@
+# An X-ray reel from its shot list, start to finish: draw the film on many machines, look for frames that came out wrong and
+# draw those again, lay the type over it, publish the release "<tag>" (the same files and done.txt as foreign-yield.yml).
+# The producer pushes foreign-yield/xray-queue/<id>.json {tag, folder, percent?, every?} with film.json and reel.json in the
+# folder. A film is kept as the release "film-<hash>", so a change to the type alone does not draw it again. Silent; no secrets.
+name: xray-reel
+on:
+  push:
+    branches: [main, xray-stills]
+    paths: ["foreign-yield/xray-queue/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xray-reel-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  VER: "5.2.3"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.p.outputs.tag }}
+      folder: ${{ steps.p.outputs.folder }}
+      film: ${{ steps.p.outputs.film }}
+      draw: ${{ steps.p.outputs.draw }}
+      percent: ${{ steps.p.outputs.percent }}
+      every: ${{ steps.p.outputs.every }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import glob, hashlib, json, re, subprocess, sys
+          has = lambda t: subprocess.run(["gh", "release", "view", t], capture_output=True).returncode == 0
+          for f in sorted(glob.glob("foreign-yield/xray-queue/*.json")):
+              j = json.load(open(f))
+              if not (re.fullmatch(r"fy-[a-z0-9-]{3,80}", j["tag"]) and re.fullmatch(r"content/reels/[a-z0-9-]+", j["folder"])): sys.exit(f"bad queue file {f}")
+              if has(j["tag"]): continue
+              pct, ev = int(j.get("percent", 100)), int(j.get("every", 1)); h = hashlib.sha256(open(f"foreign-yield/{j['folder']}/film.json", "rb").read() + b"".join(open(f"xray/{n}", "rb").read() for n in ("kit.py", "story.py", "film.py", "lands.py")) + f"{pct}/{ev}".encode()).hexdigest()[:12]
+              film = "film-" + h; n = 18
+              print(f"tag={j['tag']}\nfolder={j['folder']}\nfilm={film}\ndraw={'no' if has(film) else 'yes'}\npercent={pct}\nevery={ev}")
+              print("matrix=" + json.dumps({"include": [{"first": k * ev, "step": n * ev} for k in range(n)]})); break        # one reel a run; a second one waits for the next push
+          PY
+          cat "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    if: needs.plan.outputs.draw == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/okuma-blender
+          key: blender-5.2.3-linux-x64
+      - name: Draw
+        run: bash xray/draw.sh "foreign-yield/${{ needs.plan.outputs.folder }}/film.json" ${{ matrix.first }} ${{ matrix.step }} ${{ needs.plan.outputs.percent }} -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.first }}
+          path: out
+          retention-days: 2
+          compression-level: 0
+  check:
+    needs: [plan, draw]
+    if: always() && needs.plan.outputs.draw == 'yes' && needs.draw.result != 'cancelled'     # a machine that died is redrawn with the wrong frames
+    runs-on: ubuntu-24.04
+    outputs:
+      again: ${{ steps.c.outputs.again }}
+      matrix: ${{ steps.c.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+      - id: c
+        run: |
+          pip install -q pillow numpy; mkdir f; find parts -type f -exec mv {} f/ \;
+          bad=$(python3 xray/check.py f "$(python3 -c 'import json;print(json.load(open("f/film.json"))["frames"])')" ${{ needs.plan.outputs.every }})
+          python3 - "$bad" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          b = [x for x in sys.argv[1].split(",") if x]
+          if len(b) > 400: sys.exit(f"{len(b)} frames are missing or wrong: the film itself is broken")
+          n = min(6, max(1, len(b) // 4)); print("again=" + ("yes" if b else "no")); print("matrix=" + json.dumps({"include": [{"k": k, "pick": ",".join(b[k::n])} for k in range(n)]}))
+          PY
+  again:
+    needs: [plan, check]
+    if: needs.check.outputs.again == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.check.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/okuma-blender
+          key: blender-5.2.3-linux-x64
+      - run: bash xray/draw.sh "foreign-yield/${{ needs.plan.outputs.folder }}/film.json" 1 1 ${{ needs.plan.outputs.percent }} "${{ matrix.pick }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fix-${{ matrix.k }}
+          path: out
+          retention-days: 2
+          compression-level: 0
+  pack:
+    needs: [plan, check, again]
+    if: always() && needs.check.result == 'success' && needs.again.result != 'failure'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+      - uses: actions/download-artifact@v4
+        if: needs.check.outputs.again == 'yes'
+        with:
+          pattern: fix-*
+          path: fix
+      - env:
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir film; find parts -type f -exec mv -f {} film/ \; ; [ -d fix ] && find fix -name '*.webp' -exec mv -f {} film/ \;
+          ls film | wc -l; tar cf film.tar film; split -b 1800m film.tar film.tar.
+          gh release create "${{ needs.plan.outputs.film }}" film.tar.* --prerelease --title "${{ needs.plan.outputs.film }}" --notes "Drawn frames of a reel in the making; deleted after a week."
+          gh release list --limit 200 --json tagName,createdAt -q '.[]|select(.tagName|startswith("film-"))|select((.createdAt|fromdateiso8601) < (now-604800))|.tagName' | while read -r t; do gh release delete "$t" --yes --cleanup-tag || true; done
+  lay:
+    needs: [plan, pack]
+    if: always() && needs.plan.outputs.tag != '' && (needs.pack.result == 'success' || needs.plan.outputs.draw == 'no')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: foreign-yield
+    env:
+      R: ${{ needs.plan.outputs.folder }}
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm init -y > /dev/null && npm install --silent playwright@1.60 && npx playwright install --with-deps chromium > /dev/null
+          echo "PLAYWRIGHT=$PWD/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Lay the type over the film
+        run: |
+          gh release download "${{ needs.plan.outputs.film }}" -D t && cat t/film.tar.* | tar xf - -C "$R" && rm -rf t
+          python3 - "$R" ${{ needs.plan.outputs.every }} <<'PY'
+          import json, sys
+          p = sys.argv[1] + "/reel.json"; s = json.load(open(p, encoding="utf-8")); s["scenes"][0]["data"]["film"]["every"] = int(sys.argv[2]); json.dump(s, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+          mkdir out; node tools/reel/build.js "$R/reel.json" --sheet 30 > build.log 2>&1 || true
+          cp "$R"/{reel.mp4,cover.jpg,cover-grid.jpg,contact-sheet.png,reel.cues.json} out/ 2>/dev/null || true
+          cat "$R/reel.lint.txt" > out/check.txt 2>/dev/null || true
+          grep -i -E "issue|anchor|not found|error" build.log | grep -v "bed not found" >> out/check.txt || true
+          [ -s out/cover-grid.jpg ] || cp out/cover.jpg out/cover-grid.jpg
+          if [ -s out/reel.mp4 ] && [ -s out/cover.jpg ]; then echo ok > out/done.txt; else echo failed > out/done.txt; tail -c 1500 build.log >> out/check.txt; fi
+          [ -s out/check.txt ] || echo clean > out/check.txt; tr '\r' '\n' < build.log | tail -5; ls -la out
+          gh release create "$TAG" out/* --title "$TAG" --notes "Silent render of a post that is about to be published."
+          [ "$(cat out/done.txt)" = ok ]
+  tell:                                                     # the producer stops waiting at once
+    needs: [plan, draw, check, again, pack, lay]
+    if: always() && needs.plan.outputs.tag != '' && needs.lay.result != 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 && exit 0
+          echo failed > done.txt; echo "The film was not finished: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > check.txt
+          gh release create "$TAG" done.txt check.txt --title "$TAG" --notes "Failed"
