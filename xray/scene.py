@@ -17,6 +17,7 @@ def rgb(h):
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c] + [1]
 
+AMBER = "#F0A35A"
 BLUE, PALE, CREAM, RED, DEEP, SEA = "#5F86B4", "#B9D3EE", "#FFE9C4", "#FF5A2E", "#2B4468", "#3E8FB0"
 _m = {}
 def xray(color, fill=.05, rim=.8, power=2.2, strength=1.0):
@@ -141,11 +142,11 @@ def deed(d, c, w, mat_fill, mat_line, tilt=.0, seal=RED):
     for r in (.10, .075): d.ring((s[0], s[1] - .03 * w, s[2]), r * w, .009 * w, line(seal, .95, 1.4))
     d.ball((s[0], s[1] - .03 * w, s[2]), .045 * w, xray(seal, .35, .6, 1.5, 1.4))
 
-def house(d, owned=True, plot=True, full=True):
+def house(d, owned=True, plot=True, full=True, pool=True):
     """A two-storey beach villa, 12 x 8 m, on an 18 x 14 m plot. The sea is on the -y side."""
-    glass, wall = xray(PALE, .025, .12, 2), xray(BLUE, .07, .25, 2)
-    slab, edge, thin = xray(PALE, .13, .4, 2), line(PALE, .95, 1.1), line(BLUE, .8)
-    bone, soft = xray(PALE, .12, .85, 1.5, 1.1), xray(BLUE, .06, .85, 1.7)
+    glass, wall = xray(PALE, .006, .05, 2), xray(BLUE, .016, .10, 2)
+    slab, edge, thin = xray(BLUE, .055, .16, 2), line(PALE, .80, .95), line(BLUE, .50)
+    bone, soft = xray(PALE, .05, .62, 1.7, 1.0), xray(AMBER, .10, .85, 1.6, .95)
     water, power = line(SEA, .95, 1.5), line(CREAM, .95, 1.5)
     X, Y = 6, 4
     d.box((-X, -Y, -.3), (X, Y, 0), slab, edge, .03)                                 # ground slab
@@ -173,7 +174,7 @@ def house(d, owned=True, plot=True, full=True):
         d.path([(x, -Y - 1.1, 3.3), (x, -Y - 1.1, 4.2)], .010, thin)
     d.path([(-X - .3, -Y - 1.1, 4.2), (X + .3, -Y - 1.1, 4.2)], .028, edge)
     for i in range(14):                                                              # stairs
-        d.box((-1.4 + i * .26, 2.2, i * .22), (-1.14 + i * .26, 3.5, i * .22 + .2), xray(PALE, .05, .3, 2), thin, .010)
+        d.box((-1.4 + i * .26, 2.2, i * .22), (-1.14 + i * .26, 3.5, i * .22 + .2), xray(BLUE, .03, .2, 2), thin, .010)
     d.soft((3.2, -2.9, .15), (5.4, -2.0, .55), soft); d.soft((3.2, -2.1, .5), (5.4, -1.8, 1.1), soft)          # sofa
     d.soft((3.8, -3.6, .35), (4.9, -3.15, .45), soft, .05)
     d.soft((-5.3, .2, .0), (-2.5, 1.1, .95), soft, .06); d.soft((-5.6, 2.9, .0), (-2.4, 3.6, 2.2), soft, .06)  # kitchen
@@ -191,18 +192,18 @@ def house(d, owned=True, plot=True, full=True):
         d.path([(5.7 if z < 3 else 2.2, -1, z), (xs[0], -1, z)], .018, power)
         for x in xs:
             d.path([(x, -1, z), (x, -1, z - .55)], .010, power); d.ball((x, -1, z - .66), .13, xray(CREAM, .85, .15, 1, 3.2))
-    d.box((-4.6, -Y - 5.1, -1.5), (3.2, -Y - 2.2, -.12), xray(SEA, .05, .1, 2), line(SEA, .9, 1.1), .025)                # pool
-    d.sheet(-4.6, -Y - 5.1, 3.2, -Y - 2.2, lambda x, y: -.28 + .05 * math.sin(2.1 * x + 1.3 * y) * math.sin(2.7 * y - x), xray(SEA, .18, .9, 1.6, 1.2), 60, 26)
+    if pool: d.box((-4.6, -Y - 5.1, -1.5), (3.2, -Y - 2.2, -.12), xray(SEA, .05, .1, 2), line(SEA, .9, 1.1), .025)                # pool
+    if pool: d.sheet(-4.6, -Y - 5.1, 3.2, -Y - 2.2, lambda x, y: -.28 + .05 * math.sin(2.1 * x + 1.3 * y) * math.sin(2.7 * y - x), xray(SEA, .18, .9, 1.6, 1.2), 60, 26)
     if not full: return
     palm(d, 7.2, -5.6, 0, 6.4, 1.0, 1); palm(d, -7.6, -4.2, 0, 5.2, -.9, 2); palm(d, 7.6, 1.5, 0, 7.4, .7, 3)
     if not plot: return
     # the land underneath: this is what the title is about
     col = CREAM if owned else RED
     G = (-9, -10, 9, 6)
-    d.sheet(*G, lambda x, y: -.12 + .04 * math.sin(x * 1.2) * math.cos(y), xray(CREAM if owned else DEEP, .10 if owned else .16, .25, 2, 1.0))
+    d.sheet(*G, lambda x, y: -.12 + .04 * math.sin(x * 1.2) * math.cos(y), xray(CREAM if owned else DEEP, .035 if owned else .10, .10, 2, 1.0))
     for k, z in enumerate((-1.3, -2.3, -3.4)):
-        d.sheet(*G, lambda x, y, z=z, k=k: z + .22 * math.sin(.55 * x + k * 2) * math.cos(.5 * y + k), xray(col if owned else DEEP, .16 - .02 * k if owned else .12, .9, 1.8, 1.15 if owned else .6))
-    d.box((G[0], G[1], -4.2), (G[2], G[3], -.1), xray(col, .05 if owned else .012, 0, 1), line(col, .95, 1.5 if owned else 1.2), .055 if owned else .035)
+        d.sheet(*G, lambda x, y, z=z, k=k: z + .22 * math.sin(.55 * x + k * 2) * math.cos(.5 * y + k), xray(col if owned else DEEP, .075 if owned else .07, .30 if owned else .5, 2.2, 1.0 if owned else .6))
+    d.box((G[0], G[1], -4.2), (G[2], G[3], -.1), xray(col, .035 if owned else .010, 0, 1), line(col, .95, 1.3 if owned else 1.1), .05 if owned else .035)
     if not owned:                                                                    # hatching: not yours
         t = -24
         while t < 20:
@@ -231,11 +232,20 @@ def mark(name, co): anchors[name] = Vector(co)
 if SHOT == "hook":
     a, b = Pen((0, 0, 11.6)), Pen((0, 0, -10.4))
     house(a, True); house(b, False); a.done(); b.done()
-    camera((0, -2, 0), 200, 33, 21, ortho=47)
-    mark("top", (0, -2, 11.6 - 4.2)); mark("bottom", (0, -2, -10.4 - 4.2))
+    for z, mine in ((11.6, True), (-10.4, False)):                                   # the title, and the gap where it should be
+        e = Pen((-6.9, -10.6, z + 2.6), 1.15, math.radians(24))
+        if mine: deed(e, (0, 0, 0), 2.5, xray(CREAM, .50, .4, 1.5, 1.05), line("#7A4A1E", 1, .9)); e.path([(-1.25, 0, -1.7), (1.25, 0, -1.7), (1.25, 0, 1.7), (-1.25, 0, 1.7)], .035, line(CREAM, 1, 1.8), True)
+        else:
+            c = [(-1.25, -1.69), (1.25, -1.69), (1.25, 1.69), (-1.25, 1.69)]
+            for (x0, z0), (x1, z1) in zip(c, c[1:] + c[:1]):
+                n = 7 if x0 != x1 else 9
+                for i in range(n): e.path([(x0 + (x1 - x0) * (i + q) / n, 0, z0 + (z1 - z0) * (i + q) / n) for q in (.15, .75)], .045, line(RED, 1, 1.7))
+        e.done()
+    camera((0, -2, 4.3), 200, 33, 21, ortho=53)
+    mark("top", (-9, -10, 11.6 - 4.2)); mark("bottom", (-9, -10, -10.4 - 4.2))
 elif SHOT == "house":
     d = Pen(); house(d, False); d.done()
-    camera((.2, -2.0, 1.0), 44, 36, 17, lens=62, fstop=.35)
+    camera((.2, -2.6, 1.9), 52, 38, 19, lens=58, fstop=.5)
     mark("plot", (9, -10, -2.4))
 elif SHOT == "strip":
     data = json.load(open("strip.json"))
@@ -263,8 +273,8 @@ elif SHOT == "strip":
     mark("coast", (-3.1, -4.6, 1.5)); mark("border", (-2.0, 6.5, 1.5)); mark("inland", (-1.0, 0.2, .35))
 elif SHOT == "vault":
     d = Pen()
-    steel, rim, thin = xray(PALE, .05, .85, 1.7, 1.1), line(PALE, .95, 1.2), line(BLUE, .8)
-    d.lathe([(3.1, 0), (3.1, 5.2)], (0, 0, 0), "y", xray(BLUE, .05, .6, 1.8)); d.lathe([(3.5, -.1), (3.5, .7)], (0, 0, 0), "y", steel)
+    steel, rim, thin = xray(PALE, .035, .60, 1.9, 1.0), line(PALE, .85, 1.0), line(BLUE, .6)
+    d.lathe([(3.1, 0), (3.1, 5.2)], (0, 0, 0), "y", xray(BLUE, .02, .35, 2)); d.lathe([(3.5, -.1), (3.5, .7)], (0, 0, 0), "y", steel)
     for y in (0, .7, 1.8, 2.9, 4.0, 5.2): d.ring((0, y, 0), 3.1, .022, thin)
     for rr in (3.1, 3.3, 3.5): d.ring((0, -.1, 0), rr, .03, rim)
     d.lathe([(0.01, 5.2), (3.1, 5.2)], (0, 0, 0), "y", xray(DEEP, .35, 0, 1, .9))
@@ -274,8 +284,8 @@ elif SHOT == "vault":
         for j in range(5):
             x, z = -1.9 + j * .76, -1.9 + k * .76
             d.box((x, 5.0, z), (x + .68, 5.18, z + .68), xray(BLUE, .10, .2, 2), thin, .010); d.ball((x + .34, 4.97, z + .34), .05, steel)
-    deed(d, (0, 1.3, .12), 2.35, xray(CREAM, .42, .5, 1.4, 1.15), line(CREAM, 1, 1.9), .05)
-    e = Pen((3.55, -.1, 0), 1, math.radians(-112))                                   # the door, swung open
+    deed(d, (0, 1.3, .12), 2.35, xray(CREAM, .42, .5, 1.4, 1.15), line("#7A4A1E", 1, .9), .05)
+    e = Pen((3.55, -.1, 0), 1, math.radians(-128))                                   # the door, swung open
     e.lathe([(.01, 0), (2.95, 0), (3.05, .12), (3.05, .75), (2.75, .85), (2.75, 1.15), (.01, 1.15)], (3.1, 0, 0), "y", steel)
     for y, rr in ((0, 2.95), (.12, 3.05), (.75, 3.05), (1.15, 2.75), (1.15, 1.9), (0, 1.5)): e.ring((3.1, y, 0), rr, .026, rim)
     for k in range(12):
@@ -284,28 +294,28 @@ elif SHOT == "vault":
     for k in range(5):
         a = 2 * math.pi * k / 5; e.path([(3.1, -.5, 0), (3.1 + 1.15 * math.cos(a), -.5, 1.15 * math.sin(a))], .07, steel)
     e.ring((3.1, -.5, 0), 1.15, .08, steel); e.ball((3.1, -.5, 0), .26, steel); e.done()
-    k = Pen((-1.0, -4.2, -4.55), 1.25, math.radians(18))                              # your key, outside
+    k = Pen((.4, -4.2, -5.0), 1.45, math.radians(18))                              # your key, outside
     km, kl = xray(CREAM, .22, .9, 1.3, 1.3), line(CREAM, 1, 1.7)
     k.ring((0, 0, 0), .62, .13, km, "y"); k.ring((0, 0, 0), .62, .02, kl, "y"); k.path([(.72, 0, 0), (3.0, 0, 0)], .11, km)
     for x, h in ((2.25, .5), (2.5, .36), (2.75, .56)): k.soft((x - .09, -.08, -h), (x + .09, .08, 0), km, .03)
     k.ring((.95, 0, 0), .05, .14, km, "y", 24); k.done(); d.done()
-    camera((.35, 0, -.75), 30, -15, 9, lens=56)
+    camera((1.75, 0, -.6), 37, -14, 9, lens=56)
     mark("deed", (0, 1.3, 1.6)); mark("key", (.6, -4.2, -5.2))
 elif SHOT == "whatif":
     # one block = US$5,000. Portugal 7.5% + 0.8%; Los Cabos 3%; Sydney 9% + duty + application fee; US 15% withheld at sale
     rows = [("cabos", 3.0, PALE), ("lisbon", 8.3, PALE), ("sydney", 14.78, PALE), ("usa", 15.0, RED)]
     for i, (name, n, col) in enumerate(rows):
-        z = 10.2 - i * 7.6
-        d = Pen((-5.6, 0, z), .40, math.radians(-8)); house(d, True, plot=False, full=False); palm(d, 7.4, -3, -.3, 6.2, .9, i); palm(d, -7.2, -1.5, -.3, 5.0, -.8, i + 9); d.done()
+        z = 10.2 - i * 6.9
+        d = Pen((-5.6, 0, z), .40, math.radians(-8)); house(d, True, plot=False, full=False, pool=False); palm(d, 7.4, -3, -.3, 6.2, .9, i); palm(d, -7.2, -1.5, -.3, 5.0, -.8, i + 9); d.done()
         b = Pen((0, 0, z))
         b.path([(-9.4, -2.6, -.16), (9.6, -2.6, -.16)], .014, line(BLUE, .7))
         c = CREAM if col == PALE else RED
         for k in range(15):
             x = -.7 + k * .66; part = max(0, min(1, n - k))
             b.box((x, -1.4, 0), (x + .5, -.5, 1.5), xray(DEEP, .10, .1, 2), line(BLUE, .45), .010)
-            if part > .02: b.box((x, -1.4, 0), (x + .5 * part, -.5, 1.5), xray(c, .62, .2, 1, 1.25), line(c, 1, 1.9), .022)
+            if part > .02: b.box((x, -1.4, 0), (x + .5 * part, -.5, 1.5), xray(c, .30, .25, 1.4, 1.0), line(c, 1, 1.5), .022)
         b.done(); mark(name, (-.7, -1.4, z + 1.5)); mark(name + "_h", (-9.2, -2.6, z - .16))
-    camera((0, 0, -1.6), 200, 10, 12, ortho=35.5)
+    camera((0, 0, 2.7), 200, 9, 11, ortho=38.5)
 
 # ---------- render ----------
 w = bpy.data.worlds.new("w"); scene.world = w; w.use_nodes = True

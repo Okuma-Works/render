@@ -17,7 +17,7 @@ rad = np.sqrt(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H * .52) / (H * .56)) ** 
 t = np.clip(1 - rad, 0, 1)[..., None] ** 1.3
 ground = np.array([7, 12, 21], np.float32) / 255 * (1 - t) + np.array([24, 40, 66], np.float32) / 255 * t
 hot = np.clip(raw - .35, 0, 1) / .65
-glow = .55 * blur(hot, 6) + .50 * blur(hot, 22) + .45 * blur(raw, 70)
+glow = .40 * blur(hot, 5) + .30 * blur(hot, 20) + .22 * blur(raw, 70)
 img = 1 - (1 - ground) * (1 - np.clip(raw * 1.06, 0, 1)) * (1 - np.clip(glow, 0, 1))
 top = np.clip(1 - yy / 420, 0, 1)[..., None] * .55                       # keeps the headline readable
 img *= 1 - top
@@ -47,11 +47,11 @@ def frame(src): tag(src, 84, 206, SOFT, 20); tag("@FOREIGNYIELD", W - 84, 206, S
 if SHOT == "hook":
     frame("CONSTITUTION ART. 27")
     words([("ONLY ONE ", CREAM), ("GETS THE TITLE", RED)], 316, 104)
-    tag("MEXICAN BUYER", 84, A["top"][1] + 66, CREAM, 28); tag("FOREIGN BUYER", 84, A["bottom"][1] + 66, RED, 28)
+    tag("MEXICAN BUYER", 84, A["top"][1] + 112, CREAM, 28); tag("FOREIGN BUYER", 84, A["bottom"][1] + 112, RED, 28)
 elif SHOT == "house":
     frame("FOREIGN INVESTMENT LAW ART. 12")
     words([("THE RENT ", CREAM), ("IS YOURS", RED)], 316, 112)
-    tag("THE LAND IS NOT", W / 2, 1640, RED, 32, "ms")
+    tag("THE LAND IS NOT", W / 2, 1700, RED, 32, "ms")
 elif SHOT == "strip":
     frame("CONSTITUTION ART. 27")
     words([("50 KM ", RED), ("FROM THE BEACH", CREAM)], 316, 104)
@@ -61,7 +61,7 @@ elif SHOT == "strip":
 elif SHOT == "vault":
     frame("FOREIGN INVESTMENT LAW ART. 11-13")
     words([("THE BANK ", RED), ("HOLDS THE TITLE", CREAM)], 316, 104)
-    words([("50", CREAM)], 1660, 190, 96, "l"); tag("YEARS AT MOST,", 300, 1612, SOFT, 24); tag("THEN YOU CAN ASK AGAIN", 300, 1652, SOFT, 24)
+    words([("50", CREAM)], 1690, 190, 96, "l"); tag("YEARS AT MOST,", 300, 1642, SOFT, 24); tag("THEN YOU CAN ASK AGAIN", 300, 1682, SOFT, 24)
 elif SHOT == "whatif":
     frame("ONE BLOCK = US$5,000")
     words([("SAME ", CREAM), ("$500,000", RED), (" HOUSE", CREAM)], 316, 108)
