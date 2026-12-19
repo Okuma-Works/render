@@ -46,7 +46,7 @@
       "text": "Lease of immovable\nproperty: *30 years max*",
       "at": [
        9720,
-       11840
+       10680
       ],
       "out": 12580
      },
@@ -62,7 +62,7 @@
       "text": "Renewed? At most\n*30 years from then*",
       "at": [
        16560,
-       20320
+       18840
       ],
       "out": 20980
      },
@@ -133,7 +133,7 @@
      },
      {
       "text": "3",
-      "at": 40160,
+      "at": 39120,
       "out": 41460,
       "top": 446,
       "size": 160,
@@ -143,7 +143,7 @@
       "small": [
        {
         "text": "enforceable, not registered",
-        "at": 40760
+        "at": 39720
        }
       ]
      }
