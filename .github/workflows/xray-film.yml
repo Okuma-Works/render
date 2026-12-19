@@ -1,0 +1,91 @@
+# Draws the X-ray films in Blender on the runners (no graphics card), many machines side by side. xray/job.json says what:
+# {film, percent, samples, every, jobs, pick}. No audio and no secrets here.
+name: xray-film
+on:
+  push:
+    branches: [xray-stills]
+    paths: ["xray/job.json"]
+permissions:
+  contents: read
+concurrency:
+  group: xray-film-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          m = []
+          for j in json.load(open("xray/job.json")):
+              n = int(j.get("jobs", 1)); e = int(j.get("every", 1)); pick = j.get("pick") or []
+              for k in range(n):
+                  m.append({"film": j["film"], "first": k * e, "step": n * e, "percent": j["percent"], "samples": j["samples"], "pick": ",".join(map(str, pick[k::n])) or "-"})
+          print("matrix=" + json.dumps({"include": m}))
+          PY
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      VER: "5.2.3"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/okuma-blender
+          key: blender-5.2.3-linux-x64
+      - name: Tools
+        run: |
+          D="$HOME/.cache/okuma-blender"; mkdir -p "$D" out
+          if [ ! -x "$D/blender-$VER-linux-x64/blender" ]; then
+            curl -fsSL --retry 5 --retry-all-errors -o "$D/b.tar.xz" "https://download.blender.org/release/Blender5.2/blender-$VER-linux-x64.tar.xz"
+            tar -xJf "$D/b.tar.xz" -C "$D" && rm "$D/b.tar.xz"
+          fi
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq xvfb libegl1 libgl1 libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libsm6 > /dev/null
+          pip install -q pillow shapely
+          curl -fsSL --retry 5 --retry-all-errors -o countries.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+          python3 xray/strip.py countries.geojson strip.json && python3 xray/shapes.py countries.geojson shapes.json
+      - name: Draw
+        run: |
+          xvfb-run -a "$HOME/.cache/okuma-blender/blender-$VER-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python xray/film.py -- ${{ matrix.film }} out ${{ matrix.first }} ${{ matrix.step }} ${{ matrix.percent }} ${{ matrix.samples }} "${{ matrix.pick }}" | grep -v "^Fra:\|Saved\|^$\| Time:"
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          for f in glob.glob("out/*.png"): Image.open(f).save(f[:-3] + "webp", quality=88, alpha_quality=92, method=4); os.remove(f)
+          PY
+          du -sh out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.film }}-${{ matrix.first }}
+          path: out
+          retention-days: 7
+          compression-level: 0
+  look:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: |
+          pip install -q pillow; python3 xray/look.py parts out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: look
+          path: out
+          retention-days: 7

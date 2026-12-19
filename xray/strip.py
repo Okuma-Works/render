@@ -29,5 +29,8 @@ def polys(g, tol, least):
         if p.geom_type == "Polygon" and p.area > least:
             out.append([[[round(x / 100, 4), round(y / 100, 4)] for x, y in r.coords[:-1]] for r in [p.exterior, *[i for i in p.interiors if i.length > 60]]])
     return out
-json.dump({"strip": polys(strip, 2, 400), "inner": polys(inner, 2, 400), "others": polys(others, 6, 2000)}, open(sys.argv[2], "w"))
+bord = mex.intersection(border.buffer(100)); shore = mex.intersection(coast.buffer(50)).difference(bord)
+place = lambda lon, lat: [round(v[0] / 100, 4) for v in laea([lon], [lat])]
+json.dump({"coast": polys(shore, 2, 400), "border": polys(bord, 2, 400), "vallarta": place(-105.245, 20.6771), "inland": place(-102.55, 21.35), "cancun": place(-86.83, 21.17), "north": place(-106.4, 30.9),
+           "strip": polys(strip, 2, 400), "inner": polys(inner, 2, 400), "others": polys(others, 6, 2000)}, open(sys.argv[2], "w"))
 print("strip share of Mexico: %.0f%%" % (100 * strip.area / mex.area))
