@@ -64,7 +64,7 @@
       const sg = svgBox(root, 'left:0;top:0;z-index:2', 1080, 1920);
       (d.labels || []).forEach(L => {
         const col = L.red ? RED : INK, big = L.size || 28;
-        const b = el(root, 'abs mono', `left:0;top:0;z-index:3;white-space:nowrap;color:${col};font-size:${big}px;font-weight:600;line-height:1.12;${L.plate === false ? '' : `background:${PAPER};border:2.5px solid ${col};padding:9px 12px 8px;`}${L.figure ? 'font-family:var(--display);font-stretch:100%;letter-spacing:-.02em;font-weight:620;text-transform:none;' : ''}`,
+        const b = el(root, 'abs mono', `left:0;top:0;z-index:3;white-space:nowrap;color:${col};font-size:${big}px;font-weight:600;line-height:1.12;${L.plate === false ? '' : L.plate === 'soft' ? `background:rgba(238,235,227,.9);padding:2px 8px 0;` : `background:${PAPER};border:2.5px solid ${col};padding:9px 12px 8px;`}${L.figure ? 'font-family:var(--display);font-stretch:100%;letter-spacing:-.02em;font-weight:620;text-transform:none;' : ''}`,
           `<div>${L.text}</div>` + (L.sub ? `<div style="font-size:${Math.round(big * 0.86)}px;font-weight:500;opacity:.85">${L.sub}</div>` : ''));
         b.setAttribute('data-lint', '');
         const ld = L.leader === false ? null : sv(sg, 'path', { stroke: col, 'stroke-width': 2.5, fill: 'none' }), dot = ld && sv(sg, 'circle', { r: 5, fill: col });
@@ -97,19 +97,15 @@
         if (r.size) rl.tx.style.fontSize = r.size + 'px';
         R.push(t => { const g = gone(t, r.out); wrap.style.opacity = g; plate.style.opacity = 0.93 * p(t, r.at, 300) * g; rl.render(t, r.at); });
       });
-      // ---- the ask, in the last seconds
+      // ---- who is asking: the mark and the follow line, where the sources were. The question itself is a headline
       if (d.end) {
-        const E = d.end, y = E.y || 1196, box = el(root, 'abs', `left:-40px;top:${y}px;width:1160px;height:${1390 - y}px;background:${PAPER};z-index:4`);
+        const E = d.end, y = 1292, box = el(root, 'abs', `left:-40px;top:${y}px;width:1160px;height:${1388 - y}px;background:${PAPER};z-index:4`);
         const rule = line(root, { x: 80, y: y + 2, w: 840, h: 3 }); rule.rule.style.zIndex = 5; rule.dot.style.zIndex = 5;
-        const m = svgBox(root, `left:80px;top:${y + 26}px;z-index:5`, 112, 112); m.setAttribute('viewBox', '0 0 100 100'); m.setAttribute('data-logo-late', '');
-        sv(m, 'path', { d: 'M50 9 L92 83 L8 83 Z', fill: 'none', stroke: INK, 'stroke-width': 7 }); sv(m, 'circle', { cx: 50, cy: 58, r: 7.5, fill: RED });
-        const a = typeBlock(root, { markup: E.cta, left: 216, top: y + 22, size: 70, lh: 1.02, cls: 'lead', fitW: 700, maxSize: 70, at: E.at + 160, voice: V, underline: false, z: 5 });
-        const b = typeBlock(root, { markup: E.follow, left: 216, top: y + 104, size: 42, lh: 1.06, cls: 'body', css: 'font-weight:560;color:#45596B', fitW: 700, maxSize: 42, at: E.at + 520, voice: V, underline: false, z: 5 });
+        const m = svgBox(root, `left:80px;top:${y + 18}px;z-index:5`, 66, 66); m.setAttribute('viewBox', '0 0 100 100');
+        sv(m, 'path', { d: 'M50 9 L92 83 L8 83 Z', fill: 'none', stroke: INK, 'stroke-width': 8 }); sv(m, 'circle', { cx: 50, cy: 58, r: 8.5, fill: RED });
+        const b = typeBlock(root, { markup: E.follow, left: 166, top: y + 30, size: 46, lh: 1.04, cls: 'lead', fitW: 754, maxSize: 46, at: E.at + 260, voice: V, underline: false, z: 5 });
         cues.push({ t: E.at, event: 'line-draw' });
-        R.push(t => {
-          const q = p(t, E.at, 380, 'inOut'), out = E.out ? gone(t, E.out) : 1; box.style.opacity = q * out; rule.set(q); rule.rule.style.opacity = out; m.style.opacity = p(t, E.at + 140, 300) * out;
-          a.render(t); b.render(t); a.box.style.opacity = b.box.style.opacity = out;
-        });
+        R.push(t => { const q = p(t, E.at, 380, 'inOut'), out = gone(t, E.out); box.style.opacity = q * out; rule.set(q); rule.rule.style.opacity = out; m.style.opacity = p(t, E.at + 140, 300) * out; b.render(t); b.box.style.opacity = out; });
       }
       return { cues: cues.sort((a, b) => a.t - b.t), render(t) { TRIG.pending = TRIG.film(filmFrame(t)); R.forEach(f => f(t)); } };
     },

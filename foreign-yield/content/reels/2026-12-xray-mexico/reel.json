@@ -6,7 +6,7 @@
  "status": "pilot, not scheduled. Facts: research/mexico.md",
  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
  "bedVolume": 0.16,
- "tail": 1300,
+ "tail": 1960,
  "coverAt": 6600,
  "display": [
   [
@@ -35,7 +35,8 @@
       "at": 0,
       "out": 6950,
       "present": true,
-      "ulAt": 5850
+      "ulAt": 5850,
+      "size": 112
      },
      {
       "text": "The constitution\ndraws *a strip*",
@@ -118,12 +119,21 @@
       "out": 54000
      },
      {
-      "text": "Which one\nwould *you take?*",
-      "at": [
-       54100,
-       54600
-      ],
-      "out": null
+      "text": "Which one would you take?",
+      "at": 54100,
+      "out": 56600
+     },
+     {
+      "text": "Comment *beach* or *title*",
+      "at": 54900,
+      "out": 56600,
+      "top": 420
+     },
+     {
+      "text": "Same beach house.\nOne gets *no title.*",
+      "at": 56650,
+      "out": null,
+      "ulAt": 99000
      }
     ],
     "figures": [
@@ -230,12 +240,13 @@
       "dy": -40
      },
      {
-      "text": "WHERE THE TITLE SHOULD BE",
+      "text": "NO TITLE HERE",
       "track": "gap",
       "at": 19500,
       "out": 21900,
-      "dx": -20,
-      "dy": -40,
+      "dx": 0,
+      "dy": -44,
+      "side": "mid",
       "red": true
      },
      {
@@ -257,21 +268,22 @@
       "leader": false
      },
      {
-      "text": "A  THE BEACH",
+      "text": "THE BEACH",
       "track": "bottom",
       "at": 50200,
-      "out": null,
+      "out": 56600,
       "sub": "NO TITLE",
       "dx": 26,
       "dy": 76,
       "leader": false,
-      "red": true
+      "red": true,
+      "maxY": 1288
      },
      {
-      "text": "B  THE TITLE",
+      "text": "THE TITLE",
       "track": "top",
       "at": 52150,
-      "out": null,
+      "out": 56600,
       "sub": "ONE PROMISE",
       "dx": 26,
       "dy": 76,
@@ -362,9 +374,9 @@
      }
     ],
     "end": {
-     "cta": "Comment A or B",
      "follow": "Follow @foreignyield before you buy",
-     "at": 53600
+     "at": 53600,
+     "out": 56600
     },
     "cues": [
      {
