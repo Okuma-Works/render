@@ -101,7 +101,7 @@ def update(t):
     S["hB"]["shell"].gain *= 1 - .35 * look; S["hB"]["garden"].gain *= 1 - .45 * look
     taken = max(on(t, 5.5, .35), 1 - on(t, .25, .5, io)) if t < 40 else 1      # frame one is the last frame: the answer, then the question
     S["plotB"].gain, S["plotBm"].gain = hb * taken * (1 - .65 * look), hb * (1 - taken)
-    S["gapB"].gain = max(1 - on(t, .25, .5, io), span(t, 5.65, 8.0, .3, .5), span(t, 18.0, 22.3, .5, .5), span(t, 28.5, 30.2, .5, .5), back)
+    S["gapB"].gain = max(1 - on(t, .25, .5, io), span(t, 5.65, 8.0, .3, .5), span(t, 18.0, 22.3, .5, .5), back)
     S["gapB"].put(size=1 + .05 * math.sin(t * 5) * (1 if 18.5 < t < 22 else 0))
     for k, g in enumerate(S["rooms"]):
         a = 31.2 + .28 * k; g.gain = span(t, a, 35.2, .22, .5) * (.8 + .6 * math.exp(-5 * max(0, t - a)))
