@@ -88,9 +88,9 @@
        30450,
        31750
       ],
-      "out": 35300,
+      "out": 34850,
       "kicker": "SYDNEY",
-      "kickerOut": 35300
+      "kickerOut": 34950
      },
      {
       "text": "So where's the\n*United States?*",
@@ -321,8 +321,8 @@
      {
       "text": "FEE TO ASK",
       "track": "s2",
-      "at": 25900,
-      "out": 30000,
+      "at": 25750,
+      "out": 26950,
       "dx": -52,
       "side": "left",
       "red": true
@@ -457,7 +457,7 @@
      {
       "text": "UNTIL MID-2029",
       "at": 33450,
-      "out": 35300,
+      "out": 34900,
       "left": 196,
       "top": 1130,
       "size": 52
@@ -515,7 +515,7 @@
        }
       ],
       "at": 31200,
-      "out": 35300
+      "out": 34950
      },
      {
       "sources": [
