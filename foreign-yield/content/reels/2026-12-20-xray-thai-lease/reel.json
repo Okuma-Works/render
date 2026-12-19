@@ -142,7 +142,7 @@
       "leadAt": 38400,
       "small": [
        {
-        "text": "enforceable, not registered",
+        "text": "enforceable",
         "at": 39720
        }
       ]
@@ -231,7 +231,7 @@
       "dx": 26,
       "dy": 76,
       "leader": false,
-      "red": true,
+      "red": false,
       "maxY": 1288
      },
      {

@@ -110,7 +110,7 @@ class Story:
             for a in x.get("acts", []):
                 do = a.get("do")
                 if do not in ACTS[kind]: s.bad.append(f"shot {k + 1}: \"{kind}\" can't do \"{do}\" (it can {', '.join(sorted(ACTS[kind]))})"); continue
-                t = s.start[k] if do == "both" else s.time(a, k); b = {"do": do, "at": round(t, 3)}
+                t = s.start[k] if do == "both" else s.time(a, k); b = {"do": do, "at": round(t, 3), **({"paper": True} if do == "both" and a.get("paper") else {})}
                 if do in ("add", "take"):
                     if not a.get("percent"): s.bad.append(f"shot {k + 1}: \"{do}\" needs its percent of the price"); continue
                     b["blocks"] = round(a["percent"] / s.pct, 4); lo, sums = sums, sums + a["percent"]; seg = f"seg{f['case']}.{len(adds)}"
@@ -180,6 +180,7 @@ class Story:
                 g = dict(text=i["figure"], at=ms(t), out=ms(end), top=top, size=160)
                 if i.get("unit"): g["unit"] = " " + i["unit"].strip()
                 if i.get("lead"): g.update(lead=re.sub(r"\*([^*\n]+)\*([.,:;?!]+)", r"*\1\2*", i["lead"]), leadAt=ms(s.time({"say": i["leadSay"]}, k) if i.get("leadSay") else max(a0 + .5, t - 1.2)))
+                if kind == "term" and i.get("lead") and len(i.get("small", "")) > 16: s.bad.append(f"shot {k + 1}: \"{i['small']}\" runs into the ring; under a figure with a \"lead\" the small line has at most 16 characters here")
                 if i.get("small"): g["small"] = [dict(text=i["small"], at=ms(t + .6))]
                 s.F.append(g); n_ = re.sub(r"[^\d.]", "", i["figure"])
                 if kind == "bill" and sums and n_:
@@ -214,7 +215,7 @@ class Story:
             named = plain(" ".join(b.get(q, "") for b in d["buyers"] for q in ("endName", "endIs")))
             if not all(b.get("endName") for b in d["buyers"]): s.bad.append("both buyers need \"endName\" (and \"endIs\" if it helps): in the last shot the two houses are the two answers to the question")
             else: s.bad += [f"the viewer is asked to comment \"{w}\", but neither house is called that at the end (endName, endIs)" for w in re.findall(r"\*([^*]+)\*", ask["comment"]) if not all(any(n.startswith(q) for n in named) for q in plain(w))]
-            for b, track, red in ((d["buyers"][0], "upper", any(a["do"] == "both" for a in s.film_last["acts"])), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
+            for b, track, red in ((d["buyers"][0], "upper", any(a["do"] == "both" and not a.get("paper") for a in s.film_last["acts"])), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
         H = [h for h in s.H if h["text"]]; hook = d.get("hook", ""); lines = hook.split("\n")
         if len(lines) > 2 or any(len(l.replace("*", "")) > 23 for l in lines) or not hook: s.bad.append("\"hook\" is two lines of at most 23 characters, the words that matter in *stars*")
         s.H.insert(0, dict(text=hook, at=0, out=ms(s.stop[0] - .12), present=True, ulAt=ms(min(s.stop[0] - 1.2, 4.6)))); s.head(e - .55, None, hook, ulAt=99000)
