@@ -17,7 +17,7 @@ r.engine = "CYCLES"; c = scene.cycles
 c.device, c.samples, c.use_adaptive_sampling, c.use_denoising = "CPU", int(samples), False, False
 c.max_bounces, c.transparent_max_bounces = 0, 128
 c.min_transparent_bounces = 128                            # no random cut-offs: every layer is counted, so nothing is grainy
-r.film_transparent = True; r.filter_size = 1.35; r.use_persistent_data = True
+r.film_transparent = True; r.filter_size = 1.35; r.use_persistent_data = False      # kept data went stale on some runners: a part lost its colour, or was gone for one frame
 r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, int(pct)
 scene.view_settings.view_transform = "Standard"
 r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.color_depth, r.image_settings.compression = "PNG", "RGBA", "8", 5
