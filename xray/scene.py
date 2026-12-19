@@ -269,7 +269,7 @@ elif SHOT == "strip":
     for i in range(-30, 31):
         g.path([(i * 2, -60, -.02), (i * 2, 60, -.02)], .010, line(BLUE, .22)); g.path([(-60, i * 2, -.02), (60, i * 2, -.02)], .010, line(BLUE, .22))
     g.done()
-    camera((1.3, -1.6, 0), 78, 27, 47, lens=58)
+    camera((1.9, 1.0, 0), 80, 27, 47, lens=56)
     mark("coast", (-3.1, -4.6, 1.5)); mark("border", (3.2, 7.6, 1.5)); mark("inland", (-1.0, 0.2, .35))
 elif SHOT == "vault":
     d = Pen()
