@@ -18,7 +18,7 @@ BX, BY, BZ, TW, CAP = 2.3, 1.9, 1.2, (8.9, -2.6), 15
 L = 4 // PCT; TOP = L * BZ                                  # 1% a block: a hundred blocks; 2%: fifty; 4%: twenty-five
 AT = {0: [], 2: [(0, 0, 0), (0, 0, -21.0)], 3: [(-9.4, 0, 0), (9.4, 0, 0), (0, 0, -21.0)], 4: [(-9.4, 0, 0), (9.4, 0, 0), (-9.4, 0, -21.0), (9.4, 0, -21.0)]}[N]
 UP = 18.6; GAPP, TURN = (-6.6, -11.2, 3.6), math.radians(26)
-PLACES = [(46, 0, 0), (46, 0, -46)]                         # where the close-ups stand, in turn, so the camera always glides a little
+PLACES = [(44, 0, 0), (76, 0, 0)]                           # where the close-ups stand, in turn: side by side, so nothing crosses the headline and no cut is empty
 S = {"shot": {}}
 
 def act(k, do): return next((a for a in SHOTS[k]["acts"] if a["do"] == do), None)
@@ -190,7 +190,7 @@ class House:
             for q in range(18): b = 2 * math.pi * q / 18; d.path([(r * math.cos(a) * math.cos(b), -1.5 + r * math.cos(a) * math.sin(b), -.1 + r * math.sin(a) * .92) for a in arc(16)], .03, line(DEEP, .75))
             for q in range(6): a = q * math.pi / 2 / 6; d.ring((0, -1.5, -.1 + r * math.sin(a) * .92), r * math.cos(a), .03, line(DEEP, .75), "z", 72)
         s.dome = make(n + "dome", R, dome) if has("shield") else None
-        if s.dome or s.halves: s.POSE = ((-1.6, -3.6, 4.2), 84, 28, 17), ((-1.2, -3.4, 4.0), 79, 36, 16)
+        if s.dome or s.halves or s.gap: s.POSE = ((-1.6, -3.6, 4.2), 84, 28, 17), ((-1.2, -3.4, 4.0), 79, 36, 16)
     def update(s, t, f, tr):
         k = s.k; end = SHOTS[k]["to"] + .9; lose = on(t, when(k, "lose"), .6); look = on(t, min(when(k, "rooms"), when(k, "rent")) - .4, .6)
         layers(s.h, f * (1 - .72 * lose)); s.h["shell"].gain *= 1 - .35 * look; s.h["garden"].gain *= 1 - .45 * look
@@ -207,7 +207,7 @@ class House:
         for i, g in enumerate(s.coins):
             a = when(k, "rent") + i * .14; q = io((t - a) / .95); p = [(1, -4.2, 4.6), (4.2, -4.2, 1.6), (-3.8, -4.2, 4.8), (-3.8, -4.2, 1.4)][i % 4]; e = (6.6, -8.4, .1 + .26 * i)
             g.gain = span(t, a, end, .15, .4) * f; g.put((mix(p[0], e[0], q), mix(p[1], e[1], q), mix(p[2], e[2], q) + 3.2 * math.sin(math.pi * q)), mix(1.75, 1.35, q)); g.pivot.rotation_euler = (math.radians(78) * (1 - q ** 4), 0, math.radians(38) + (1 - q) * 2.6)
-        if s.dome: a, b = when(k, "shield"), when(k, "lift"); q = io((t - b) / 1.4); s.dome.gain = span(t, a, min(end, b + 1.5), .5, .9) * f; s.dome.put((0, 0, 9 * q), 1 + .12 * q)
+        if s.dome: a, b = when(k, "shield"), when(k, "lift"); q = io((t - b) / 1.4); s.dome.gain = span(t, a, min(end, b + 1.1), .5, .8) * f; s.dome.put((0, 0, 6 * q), 1 + .06 * q)
         o = s.root.pivot.location; at = lambda x, y, z: (o[0] + x, o[1] + y, o[2] + z)
         tr.update({f"{k}.gap": at(GAPP[0], GAPP[1], GAPP[2] + 2.7), f"{k}.deed": at(GAPP[0], GAPP[1], GAPP[2] + 4.1), f"{k}.dome": at(0, -1.5, 10.6), f"{k}.coins": at(7.0, -8.6, 3.0), f"{k}.key": at(-1, -13.5, 3.6), f"{k}.land": at(-9, -10, -3.2), f"{k}.roof": at(-1.5, 0, 6.5)})
 

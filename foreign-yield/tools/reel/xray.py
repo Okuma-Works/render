@@ -13,6 +13,7 @@ SOUND = {"add": "land", "take": "lift", "bar": "slice", "price": "line-draw", "r
          "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock"}
 # where a name sits beside the part it belongs to: dx, dy, side
 SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left")}
+LEAVES = {"dome": "lift", "deed": "tear"}                   # a name goes with the part it belongs to
 CALM = 3.2                                                  # longest stretch, in seconds, with nothing new on screen
 ms = lambda s: round(s * 1000)
 plain = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("’", "'")).split()
@@ -41,6 +42,7 @@ class Story:
     def __init__(s, folder, guess=False):
         s.folder, s.bad, s.W, s.least = folder, [], words(folder, guess), .6 if guess else .95; s.d = json.load(open(os.path.join(folder, "story.json"), encoding="utf-8"))
         s.H, s.F, s.L, s.ST, s.R, s.C, s.src = [], [], [], [], [], [], []
+        if re.search(r"[ÂÃ][\u0080-\u00bf]|â€", json.dumps(s.d, ensure_ascii=False)): s.bad.append("story.json holds broken characters (such as Â·); write it again as UTF-8")
         if s.d.get("shots"): s.build(guess)
         else: s.bad.append("story.json has no shots")
 
@@ -182,7 +184,7 @@ class Story:
             if "label" in i:
                 on = i.get("on", ""); t = s.time(i, k)
                 if on not in SPOT: s.bad.append(f"shot {k + 1}: a label can sit on {', '.join(SPOT)}, not on \"{on}\""); continue
-                dx, dy, side = SPOT[on]; s.label(t, out, i["label"], f"{on}{f['case']}" if kind == "bill" else f"{k}.{on}", dx=dx, dy=dy, side=side, **({"red": True} if i.get("red") else {}), **({"sub": i["sub"]} if i.get("sub") else {}))
+                dx, dy, side = SPOT[on]; gone = min([a["at"] + .2 for a in f["acts"] if a["do"] == LEAVES.get(on)], default=out); s.label(t, min(out, gone), i["label"], f"{on}{f['case']}" if kind == "bill" else f"{k}.{on}", dx=dx, dy=dy, side=side, **({"red": True} if i.get("red") else {}), **({"sub": i["sub"]} if i.get("sub") else {}))
 
     def closing(s, home, cases, sh, ask):
         d, last, e = s.d, len(sh) - 1, s.end

@@ -1,6 +1,6 @@
 {
  "title": "Two buyers, one title",
- "station": "X-RAY 01 Â· MEXICO",
+ "station": "X-RAY 01 · MEXICO",
  "sheet": false,
  "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
  "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
@@ -234,7 +234,7 @@
       "text": "YOUR OWN GOVERNMENT",
       "track": "5.dome",
       "at": 42883,
-      "out": 48936,
+      "out": 44861,
       "dx": 0,
       "dy": -46,
       "side": "mid"
