@@ -205,7 +205,7 @@
       "text": "REGISTERED",
       "track": "3.dome",
       "at": 21760,
-      "out": 28440,
+      "out": 25080,
       "dx": 0,
       "dy": -46,
       "side": "mid",
@@ -214,7 +214,7 @@
      {
       "text": "NOT REGISTERED",
       "track": "3.gap",
-      "at": 29900,
+      "at": 28240,
       "out": 29060,
       "dx": 0,
       "dy": -44,
@@ -370,20 +370,20 @@
       "event": "lift"
      },
      {
+      "t": 24880,
+      "event": "lift"
+     },
+     {
       "t": 26080,
       "event": "verdict-row"
      },
      {
       "t": 28240,
-      "event": "lift"
+      "event": "line-draw"
      },
      {
       "t": 29280,
       "event": "camera-move"
-     },
-     {
-      "t": 29800,
-      "event": "line-draw"
      },
      {
       "t": 30320,
