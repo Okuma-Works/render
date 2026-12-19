@@ -1,4 +1,4 @@
-# Lays the brand's type and captions over a film drawn by xray-film. xray/compose.json: [{reel, film, run, percent, every, preview, stills}]
+# Lays the brand's type and captions over a film drawn by xray-film. xray/compose.json: [{reel, film, run, patch, percent, every, preview, stills}]; patch is a second run whose frames win
 # Comes out silent: voice and music are added privately afterwards.
 name: xray-compose
 on:
@@ -35,6 +35,13 @@ jobs:
           run-id: ${{ matrix.run }}
           github-token: ${{ github.token }}
           path: parts
+      - uses: actions/download-artifact@v4
+        if: ${{ matrix.patch }}
+        with:
+          pattern: ${{ matrix.film }}-*x${{ matrix.percent }}
+          run-id: ${{ matrix.patch }}
+          github-token: ${{ github.token }}
+          path: patch
       - name: Tools
         working-directory: foreign-yield
         run: |
@@ -46,7 +53,7 @@ jobs:
         env:
           R: content/reels/${{ matrix.reel }}
         run: |
-          mkdir -p $R/film ../out; find ../parts -type f -exec mv -n {} $R/film/ \;
+          mkdir -p $R/film ../out; [ -d ../patch ] && find ../patch -type f -exec mv -n {} $R/film/ \; ; find ../parts -type f -exec mv -n {} $R/film/ \;
           ls $R/film | wc -l
           python3 - "$R" <<'PY'
           import json, sys
