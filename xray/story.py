@@ -166,7 +166,8 @@ def update_pair(t, home, win, reset, tr):
     S["deedA"].gain = home * have; S["deedA"].put((GAPP[0], GAPP[1], GAPP[2] + (0 if late or t < d - 1 else (1 - on(t, d, .7)) * 5)), 1, TURN)
     S["plotB"].gain, S["plotBm"].gain, S["gapB"].gain = home * lost, home * (1 - lost), home * (1 if late else max(first, on(t, n + .15, .3)))
     if "plotAr" in S:                                        # the last question is between two things the second buyer can have: neither house is owned
-        m = (1 - reset) if late else 0; S["plotA"].gain *= 1 - m; S["deedA"].gain *= 1 - m; S["plotAr"].gain = S["gapA"].gain = home * m
+        m = (1 - reset) if late else 0; paper = act(len(SHOTS) - 1, "both").get("paper"); S["plotA"].gain *= 1 - m; S["plotAr"].gain = home * m      # paper: nobody owns the land, but the upper one's paper counts (a registered lease)
+        S["deedA"].gain *= 1 if paper else 1 - m; S["gapA"].gain = 0 if paper else home * m
     q = 1 + .04 * sum(math.exp(-((t - a["at"]) / .16) ** 2) for a in SHOTS[0]["acts"] if a["do"] == "same"); S["A"].put((0, 0, UP), q); S["B"].put(size=q)      # "the same house", "the same street"
     tr.update(upper=(-9, -10, UP - 3.2), lower=(-9, -10, -3.2))
 
