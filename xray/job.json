@@ -1,3 +1,2 @@
-[{"film": "mexico", "percent": 50, "samples": 12, "jobs": 3, "pick": [0,255,330,480,570,600,670,780,915,960,1030,1090,1250,1290,1420,1460]},
- {"film": "whatif", "percent": 50, "samples": 12, "jobs": 3, "pick": [0,120,220,300,480,560,700,850,970,1060,1200,1260,1300,1400,1600]},
- {"film": "mexico", "percent": 100, "samples": 16, "jobs": 1, "pick": [195]}]
+[{"film": "mexico", "percent": 50, "samples": 12, "jobs": 5, "every": 3},
+ {"film": "whatif", "percent": 50, "samples": 12, "jobs": 5, "every": 3}]

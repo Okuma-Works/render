@@ -1,0 +1,62 @@
+# Lays the brand's type and captions over a film drawn by xray-film. xray/compose.json: [{reel, film, run, percent, every, preview, stills}]
+# Comes out silent: voice and music are added privately afterwards.
+name: xray-compose
+on:
+  push:
+    branches: [xray-stills]
+    paths: ["xray/compose.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "matrix={\"include\":$(python3 -c 'import json;print(json.dumps(json.load(open("xray/compose.json"))))')}" >> "$GITHUB_OUTPUT"
+  lay:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.film }}-*x${{ matrix.percent }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: parts
+      - name: Tools
+        working-directory: foreign-yield
+        run: |
+          sudo apt-get update -qq || true; sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm init -y > /dev/null && npm install --silent playwright@1.60 && npx playwright install --with-deps chromium > /dev/null
+          echo "PLAYWRIGHT=$PWD/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Lay the type over the film
+        working-directory: foreign-yield
+        env:
+          R: content/reels/${{ matrix.reel }}
+        run: |
+          mkdir -p $R/film ../out; find ../parts -type f -exec mv -n {} $R/film/ \;
+          ls $R/film | wc -l
+          python3 - "$R" <<'PY'
+          import json, sys
+          p = sys.argv[1] + "/reel.json"; s = json.load(open(p, encoding="utf-8")); s["scenes"][0]["data"]["film"]["every"] = ${{ matrix.every }}; json.dump(s, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+          if [ -n "${{ matrix.stills }}" ]; then node tools/reel/build.js $R/reel.json --still "${{ matrix.stills }}" 2>&1 | tee ../out/log.txt; cp $R/still-*.png ../out/
+          else node tools/reel/build.js $R/reel.json --sheet 24 ${{ matrix.preview && '--preview' || '' }} > ../out/log.txt 2>&1; cp $R/reel*.mp4 $R/cover*.jpg $R/contact-sheet.png $R/reel.cues.json $R/reel.timeline.json $R/reel.lint.txt ../out/ 2>/dev/null; tail -c 3000 ../out/log.txt | tr '\r' '\n' | tail -30; ls ../out/*.mp4; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel-${{ matrix.reel }}
+          path: out
+          retention-days: 14
