@@ -170,12 +170,15 @@ class Story:
                 if kind == "bill" and sums and n_:
                     want = price * sums / 100; f["figure"] = i["figure"]
                     if abs(float(n_) - want) > .012 * want: s.bad.append(f"shot {k + 1}: the tower shows {sums:g}% of the price, which is {want:,.0f}, but the figure says {i['figure']}")
+        swap = min([a["at"] - 1.4 for a in f["acts"] if a["do"] == "bar" and a["old"]], default=out)      # the tower leaves with the house it belonged to
+        out_ = out; out = min(out, swap)
         for a in adds:
             if a: s.label(a[0], fig - .25 if fig and a[4] > 12.5 and fig - .25 > a[0] + .9 else out, a[1], a[3], dx=-52, side="left", red=True, **({"sub": a[2]} if a[2] else {}))
+        out = out_
         for i in x.get("show", []):
             if "stamp" in i:
                 t = s.time(i, k); size = 92 if len(i["stamp"]) < 7 else 56 if "\n" in i["stamp"] else 52; w = max(map(len, i["stamp"].split("\n"))) * size * .80 + 70
-                s.ST.append(dict(text=i["stamp"], at=ms(t), out=ms(out), left=round(max(80, min(920 - w, 455 - w / 2))), top=860 if kind != "bill" or size > 60 else 1110, size=size))
+                s.ST.append(dict(text=i["stamp"], at=ms(t), out=ms(min(out, t + 2.4)), left=round(max(80, min(920 - w, 455 - w / 2))), top=860 if kind != "bill" or size > 60 else 1110, size=size))
             if "label" in i:
                 on = i.get("on", ""); t = s.time(i, k)
                 if on not in SPOT: s.bad.append(f"shot {k + 1}: a label can sit on {', '.join(SPOT)}, not on \"{on}\""); continue

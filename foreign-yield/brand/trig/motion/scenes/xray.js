@@ -24,7 +24,7 @@
       TRIG.film = async f => {
         const k = clamp(f, 0, d.film.frames - 1); if (k === shown) return; shown = k;
         img.src = `${d.film.base}/${String(k).padStart(5, '0')}.webp`;
-        try { await img.decode(); } catch (e) { TRIG.missing = (TRIG.missing || 0) + 1; }
+        try { await img.decode(); } catch (e) { if (shown === k && img.complete && !img.naturalWidth) TRIG.missing = (TRIG.missing || 0) + 1; }       // a frame overtaken by the next one is not missing
       };
       const fps = d.film.fps || 30, every = d.film.every || 1;
       const filmFrame = t => Math.floor(Math.max(0, t) / 1000 * fps / every + 1e-4) * every;
