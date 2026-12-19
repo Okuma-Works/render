@@ -1,0 +1,117 @@
+{
+ "end": 48.3,
+ "pct": 1,
+ "cases": 0,
+ "shots": [
+  {
+   "set": "pair",
+   "from": 0.0,
+   "to": 6.86,
+   "acts": [
+    {
+     "do": "same",
+     "at": 0.96
+    },
+    {
+     "do": "same",
+     "at": 2.88
+    },
+    {
+     "do": "deed",
+     "at": 5.08
+    },
+    {
+     "do": "none",
+     "at": 5.84
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 6.86,
+   "to": 12.7,
+   "acts": [
+    {
+     "do": "all",
+     "at": 8.88
+    }
+   ],
+   "country": "THA",
+   "zone": null
+  },
+  {
+   "set": "term",
+   "from": 12.7,
+   "to": 21.1,
+   "acts": [
+    {
+     "do": "years",
+     "at": 13.8,
+     "n": 50
+    },
+    {
+     "do": "cut",
+     "at": 15.24,
+     "n": 30
+    },
+    {
+     "do": "again",
+     "at": 17.88,
+     "n": 30
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 21.1,
+   "to": 29.18,
+   "acts": [
+    {
+     "do": "shield",
+     "at": 21.76
+    },
+    {
+     "do": "rooms",
+     "at": 26.08
+    },
+    {
+     "do": "lift",
+     "at": 28.24
+    },
+    {
+     "do": "gap",
+     "at": 29.8
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "term",
+   "from": 29.18,
+   "to": 41.58,
+   "acts": [
+    {
+     "do": "years",
+     "at": 30.32,
+     "n": 50
+    },
+    {
+     "do": "cut",
+     "at": 34.32,
+     "n": 3
+    }
+   ]
+  },
+  {
+   "set": "pair",
+   "from": 41.58,
+   "to": 48.3,
+   "acts": [
+    {
+     "do": "both",
+     "at": 41.58
+    }
+   ]
+  }
+ ]
+}
