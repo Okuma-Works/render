@@ -7,13 +7,13 @@ phrase of voice.txt, every place on screen is worked out here. The film is drawn
 """
 import json, math, os, re, sys
 
-ACTS = {"row": {"names", "ask"}, "pair": {"same", "deed", "none"}, "bill": {"add", "take", "bar", "price"}, "house": {"red", "gap", "deed", "rooms", "key", "rent", "shield", "lift", "tear", "lose"},
-        "vault": {"in", "close", "years", "open", "again"}, "country": {"zone", "all", "pin"}}
+ACTS = {"row": {"names", "ask"}, "pair": {"same", "deed", "none", "both"}, "bill": {"add", "take", "bar", "price"}, "house": {"red", "gap", "deed", "rooms", "key", "rent", "shield", "lift", "tear", "lose"},
+        "vault": {"in", "close", "years", "open", "again"}, "term": {"years", "cut", "out", "again"}, "country": {"zone", "all", "pin"}}
 SOUND = {"add": "land", "take": "lift", "bar": "slice", "price": "line-draw", "red": "zone", "gap": "line-draw", "deed": "land", "none": "land", "same": "lock", "rooms": "verdict-row", "key": "lock", "rent": "tick", "shield": "lift", "lift": "lift",
-         "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock"}
+         "cut": "slice", "out": "tick", "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock"}
 # where a name sits beside the part it belongs to: dx, dy, side
-SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left")}
-LEAVES = {"dome": "lift", "deed": "tear"}                   # a name goes with the part it belongs to
+SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid")}
+LEAVES = {"dome": "lift", "deed": "tear", "gap": "deed"}                   # a name goes with the part it belongs to
 CALM = 3.2                                                  # longest stretch, in seconds, with nothing new on screen
 ms = lambda s: round(s * 1000)
 plain = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("’", "'")).split()
@@ -60,7 +60,9 @@ class Story:
             return s.start[k] + .5
         return max((s.W[f[1] - 1][2] if key == "after" else s.W[f[0]][1] - .08) + item.get("plus", 0), 0)
 
-    def head(s, t0, t1, text, **k): s.H.append(dict(text=text, at=[ms(x) for x in t0] if isinstance(t0, list) else ms(t0), out=ms(t1) if t1 else None, **k))
+    def head(s, t0, t1, text, **k):
+        text = re.sub(r"\*([^*\n]+)\*([.,:;?!]+)", r"*\1\2*", text) if text else text      # a stop outside the stars would stand apart from its word
+        s.H.append(dict(text=text, at=[ms(x) for x in t0] if isinstance(t0, list) else ms(t0), out=ms(t1) if t1 else None, **k))
     def label(s, t0, t1, text, track, **k): s.L.append(dict(text=text, track=track, at=ms(t0), out=ms(t1) if t1 else None, **k))
     def cue(s, t, e): s.C.append({"t": ms(t), "event": e})
 
@@ -108,14 +110,14 @@ class Story:
             for a in x.get("acts", []):
                 do = a.get("do")
                 if do not in ACTS[kind]: s.bad.append(f"shot {k + 1}: \"{kind}\" can't do \"{do}\" (it can {', '.join(sorted(ACTS[kind]))})"); continue
-                t = s.time(a, k); b = {"do": do, "at": round(t, 3)}
+                t = s.start[k] if do == "both" else s.time(a, k); b = {"do": do, "at": round(t, 3)}
                 if do in ("add", "take"):
                     if not a.get("percent"): s.bad.append(f"shot {k + 1}: \"{do}\" needs its percent of the price"); continue
                     b["blocks"] = round(a["percent"] / s.pct, 4); lo, sums = sums, sums + a["percent"]; seg = f"seg{f['case']}.{len(adds)}"
                     if a.get("label"): adds.append((t + (.75 if do == "add" else 1.4), a["label"], a.get("sub"), seg, sums / s.pct))
                     else: adds.append(None)
                     for j in range(min(4, math.ceil(b["blocks"]))): s.cue(t + .05 + j * .3, "land" if do == "add" else "land")
-                if do == "years": b["n"] = int(a.get("n", 0)); s.bad += [] if 1 <= b["n"] <= 100 else [f"shot {k + 1}: \"years\" needs n, from 1 to 100"]
+                if do in ("years", "cut") or do == "again" and a.get("n"): b["n"] = int(a.get("n", 0)); s.bad += [] if 1 <= b["n"] <= 100 else [f"shot {k + 1}: \"{do}\" needs n, from 1 to 100"]
                 if do == "bar": b["old"] = bool(a.get("old"))
                 if do == "pin":
                     b["place"], b["lonlat"] = a.get("place", "?"), a.get("lonlat"); s.bad += [] if b["lonlat"] else [f"shot {k + 1}: a pin needs lonlat"]
@@ -127,6 +129,8 @@ class Story:
                 if do == "ask":
                     for j in range(len(cases)): s.label(t + .16 * j, out, "?", f"cap{j}", dx=0, dy=72, side="mid", leader=False, plate=False, red=True, size=72, figure=True)
                 f["acts"].append(b); s.cue(t, SOUND.get(do, "lock"))
+            if kind == "term" and not any(b["do"] == "years" for b in f["acts"]): s.bad.append(f"shot {k + 1}: \"term\" needs the act \"years\"")
+            if kind == "house": s.lively(k, f, film)
             if kind == "pair" and k == 0: s.buyers(f, out)
             s.show(x, k, kind, a0, out, f, adds, sums, price)
             if x.get("source") or kind not in ("row", "pair"):
@@ -136,13 +140,22 @@ class Story:
                 for n in ([src] if isinstance(src, str) else src)[:2]:
                     note = n.startswith("note:"); n = n[5:].strip() if note else n
                     if not note and n not in s.src: s.src.append(n)
+                    if len(n) > 46: s.bad.append(f"shot {k + 1}: the source line \"{n}\" is {len(n)} letters and would be cut off; 46 fit")
                     rows.append({"n": None if note else s.src.index(n) + 1, "text": n})
-                if rows: s.R.append(dict(sources=rows, at=ms(min(a0 + 1.3, a1 - 1)), out=ms(out), **({"y": 1290} if len(rows) > 1 else {})))
+                if rows: s.R.append(dict(sources=rows, at=ms(min(a0 + 1.3, a1 - 1)), out=ms(out), **({"y": 1278} if len(rows) > 1 else {})))
             if k: s.cue(a0 + .1, "camera-move")
             film.append(f)
+        s.film_last = film[-1] if film else {"acts": []}
         if not s.bad: s.closing(home, cases, sh, ask)
         s.film = {"end": s.end, "pct": s.pct, "cases": len(cases) if home == "row" else 0, "shots": film}
         s.calm(CALM + (.5 if guess else 0))
+
+    def lively(s, k, f, film):
+        """The same house again and again is a slide show: every house shot brings two things of its own."""
+        mine = {a["do"] for a in f["acts"]}; before = [x for x in film if x["set"] == "house"]
+        if before and len(mine) < 2: s.bad.append(f"shot {k + 1}: every \"house\" shot after the first needs at least two different acts; with fewer, use another set (\"term\" for years, \"vault\", \"country\") or join it to the shot before")
+        if len(before) >= 3: s.bad.append(f"shot {k + 1}: the fourth \"house\" shot; three are the most, so show this with another set")
+        if before and film[-1] is before[-1] and mine <= {a["do"] for a in before[-1]["acts"]}: s.bad.append(f"shot {k + 1} shows the house doing what shot {k} already showed")
 
     def buyers(s, f, out):
         at = {a["do"]: a["at"] for a in f["acts"]};
@@ -166,7 +179,7 @@ class Story:
                 fig = t; top = 446 if i.get("lead") or kick else 372
                 g = dict(text=i["figure"], at=ms(t), out=ms(end), top=top, size=160)
                 if i.get("unit"): g["unit"] = " " + i["unit"].strip()
-                if i.get("lead"): g.update(lead=i["lead"], leadAt=ms(s.time({"say": i["leadSay"]}, k) if i.get("leadSay") else max(a0 + .5, t - 1.2)))
+                if i.get("lead"): g.update(lead=re.sub(r"\*([^*\n]+)\*([.,:;?!]+)", r"*\1\2*", i["lead"]), leadAt=ms(s.time({"say": i["leadSay"]}, k) if i.get("leadSay") else max(a0 + .5, t - 1.2)))
                 if i.get("small"): g["small"] = [dict(text=i["small"], at=ms(t + .6))]
                 s.F.append(g); n_ = re.sub(r"[^\d.]", "", i["figure"])
                 if kind == "bill" and sums and n_:
@@ -184,7 +197,7 @@ class Story:
             if "label" in i:
                 on = i.get("on", ""); t = s.time(i, k)
                 if on not in SPOT: s.bad.append(f"shot {k + 1}: a label can sit on {', '.join(SPOT)}, not on \"{on}\""); continue
-                dx, dy, side = SPOT[on]; gone = min([a["at"] + .2 for a in f["acts"] if a["do"] == LEAVES.get(on)], default=out); s.label(t, min(out, gone), i["label"], f"{on}{f['case']}" if kind == "bill" else f"{k}.{on}", dx=dx, dy=dy, side=side, **({"red": True} if i.get("red") else {}), **({"sub": i["sub"]} if i.get("sub") else {}))
+                dx, dy, side = SPOT[on]; gone = min([a["at"] + .2 for a in f["acts"] if a["do"] == LEAVES.get(on) and a["at"] > t], default=out); s.label(t, min(out, gone), i["label"], f"{on}{f['case']}" if kind == "bill" else f"{k}.{on}", dx=dx, dy=dy, side=side, maxY=1225 if x.get("source") and not isinstance(x["source"], str) and len(x["source"]) > 1 else 1270, **({"red": True} if i.get("red") else {}), **({"sub": i["sub"]} if i.get("sub") else {}))
 
     def closing(s, home, cases, sh, ask):
         d, last, e = s.d, len(sh) - 1, s.end
@@ -198,7 +211,10 @@ class Story:
             for n, (c, v) in enumerate(sorted(figs.items())): big = num[c] == max(num.values()); s.label(s.start[-1] + .9 + .1 * n, e - .6, v, f"top{c}", dx=0, dy=-30, side="mid", leader=False, plate="soft", red=big, size=52 if big else 44, figure=True, quiet=n > 0)
             for j, c in enumerate(cases): s.label(s.start[-1] + .9, e - .5, f"{j + 1} {c['name']}", f"pod{j}", side="mid", leader=False, size=23, maxY=1288, quiet=True)
         else:
-            for b, track, red in ((d["buyers"][0], "upper", False), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
+            named = plain(" ".join(b.get(q, "") for b in d["buyers"] for q in ("endName", "endIs")))
+            if not all(b.get("endName") for b in d["buyers"]): s.bad.append("both buyers need \"endName\" (and \"endIs\" if it helps): in the last shot the two houses are the two answers to the question")
+            else: s.bad += [f"the viewer is asked to comment \"{w}\", but neither house is called that at the end (endName, endIs)" for w in re.findall(r"\*([^*]+)\*", ask["comment"]) if not all(any(n.startswith(q) for n in named) for q in plain(w))]
+            for b, track, red in ((d["buyers"][0], "upper", any(a["do"] == "both" for a in s.film_last["acts"])), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
         H = [h for h in s.H if h["text"]]; hook = d.get("hook", ""); lines = hook.split("\n")
         if len(lines) > 2 or any(len(l.replace("*", "")) > 23 for l in lines) or not hook: s.bad.append("\"hook\" is two lines of at most 23 characters, the words that matter in *stars*")
         s.H.insert(0, dict(text=hook, at=0, out=ms(s.stop[0] - .12), present=True, ulAt=ms(min(s.stop[0] - 1.2, 4.6)))); s.head(e - .55, None, hook, ulAt=99000)
