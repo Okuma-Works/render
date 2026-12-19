@@ -1,0 +1,679 @@
+{
+ "title": "What if you bought the same US$500,000 house in four countries?",
+ "station": "WHAT IF? 01 · US$500,000",
+ "sheet": false,
+ "status": "pilot, not scheduled. Facts: research/purchase-tax-500k.md",
+ "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+ "bedVolume": 0.16,
+ "tail": 1400,
+ "coverAt": 6900,
+ "display": [
+  [
+   "five hundred thousand dollars",
+   "$500,000"
+  ],
+  [
+   "three percent",
+   "3%"
+  ],
+  [
+   "fifteen thousand",
+   "$15,000"
+  ],
+  [
+   "seven and a half percent",
+   "7.5%"
+  ],
+  [
+   "Forty-one thousand five hundred",
+   "$41,500"
+  ],
+  [
+   "Nine percent",
+   "9%"
+  ],
+  [
+   "seventy-four thousand",
+   "$74,000"
+  ],
+  [
+   "twenty twenty-nine",
+   "2029"
+  ],
+  [
+   "fifteen percent",
+   "15%"
+  ],
+  [
+   "seventy-five thousand dollars",
+   "$75,000"
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Same $500,000 house.\n*Four different bills.*",
+      "at": 0,
+      "out": 7300,
+      "present": true,
+      "ulAt": 4700
+     },
+     {
+      "text": null,
+      "at": 7500,
+      "out": 13150,
+      "kicker": "1 · LOS CABOS, MEXICO"
+     },
+     {
+      "text": null,
+      "at": 13200,
+      "out": 20950,
+      "kicker": "2 · PORTUGAL"
+     },
+     {
+      "text": null,
+      "at": 21000,
+      "out": 30200,
+      "kicker": "3 · SYDNEY, NEW BUILD"
+     },
+     {
+      "text": "Existing homes:\n*generally banned*",
+      "at": [
+       30450,
+       31750
+      ],
+      "out": 35300,
+      "kicker": "SYDNEY",
+      "kickerOut": 35300
+     },
+     {
+      "text": "So where's the\n*United States?*",
+      "at": [
+       35700,
+       36200
+      ],
+      "out": 37150,
+      "kicker": "4 · UNITED STATES",
+      "kickerOut": 50600
+     },
+     {
+      "text": "Its number comes\n*when you sell*",
+      "at": [
+       37250,
+       38200
+      ],
+      "out": 40500,
+      "top": 366
+     },
+     {
+      "text": "The buyer holds\nback *15%*",
+      "at": [
+       40550,
+       41150
+      ],
+      "out": 43800,
+      "top": 366
+     },
+     {
+      "text": "Not of your profit.\n*Of the price.*",
+      "at": [
+       43950,
+       45750
+      ],
+      "out": 47100,
+      "top": 366
+     },
+     {
+      "text": "The biggest number\nwas *at the exit*",
+      "at": [
+       50800,
+       51700
+      ],
+      "out": 53150
+     },
+     {
+      "text": "Which bill would\nyou *rather get?*",
+      "at": [
+       53250,
+       53950
+      ],
+      "out": null
+     }
+    ],
+    "figures": [
+     {
+      "text": "$15,000",
+      "at": 11350,
+      "out": 13150,
+      "top": 446,
+      "size": 160,
+      "lead": "*3%* purchase tax: about",
+      "leadAt": 9250
+     },
+     {
+      "text": "$41,500",
+      "at": 18800,
+      "out": 20950,
+      "top": 446,
+      "size": 160,
+      "lead": "*7.5%* flat + *0.8%* stamp duty",
+      "leadAt": 15950
+     },
+     {
+      "text": "$73,900",
+      "at": 27200,
+      "out": 30200,
+      "top": 446,
+      "size": 160,
+      "lead": "All three together: about",
+      "leadAt": 26900
+     },
+     {
+      "text": "$75,000",
+      "at": 48550,
+      "out": 50600,
+      "top": 446,
+      "size": 160,
+      "lead": "Sell at what you paid:",
+      "leadAt": 47100
+     }
+    ],
+    "labels": [
+     {
+      "text": "1 LOS CABOS",
+      "track": "name0",
+      "at": 2750,
+      "out": 7200,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388
+     },
+     {
+      "text": "2 PORTUGAL",
+      "track": "name1",
+      "at": 3170,
+      "out": 7200,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388
+     },
+     {
+      "text": "3 SYDNEY",
+      "track": "name2",
+      "at": 3590,
+      "out": 7200,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388
+     },
+     {
+      "text": "4 UNITED STATES",
+      "track": "name3",
+      "at": 4010,
+      "out": 7200,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388
+     },
+     {
+      "text": "?",
+      "track": "cap0",
+      "at": 5900,
+      "out": 7250,
+      "dx": 0,
+      "dy": -34,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap1",
+      "at": 6060,
+      "out": 7250,
+      "dx": 0,
+      "dy": -34,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap2",
+      "at": 6220,
+      "out": 7250,
+      "dx": 0,
+      "dy": -34,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap3",
+      "at": 6380,
+      "out": 7250,
+      "dx": 0,
+      "dy": -34,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "ONE BLOCK = US$5,000",
+      "track": "base0",
+      "at": 900,
+      "out": 2700,
+      "dx": 20,
+      "dy": -76,
+      "side": "right"
+     },
+     {
+      "text": "9%",
+      "track": "s0",
+      "at": 22500,
+      "out": 30000,
+      "sub": "FOR BEING FOREIGN",
+      "dx": -52,
+      "side": "left",
+      "red": true
+     },
+     {
+      "text": "DUTY",
+      "track": "s1",
+      "at": 24000,
+      "out": 30000,
+      "dx": -52,
+      "side": "left",
+      "red": true
+     },
+     {
+      "text": "FEE TO ASK",
+      "track": "s2",
+      "at": 25900,
+      "out": 30000,
+      "dx": -52,
+      "side": "left",
+      "red": true
+     },
+     {
+      "text": "TO THE TAX OFFICE",
+      "track": "top3",
+      "at": 42300,
+      "out": 44000,
+      "dx": -60,
+      "dy": -10,
+      "side": "left",
+      "red": true
+     },
+     {
+      "text": "100 BLOCKS = THE PRICE",
+      "track": "price",
+      "at": 45800,
+      "out": 47200,
+      "dx": -40,
+      "dy": -40,
+      "side": "mid",
+      "red": true,
+      "leader": false
+     },
+     {
+      "text": "$15,000",
+      "track": "top0",
+      "at": 50950,
+      "out": null,
+      "dx": 14,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": false
+     },
+     {
+      "text": "$41,500",
+      "track": "top1",
+      "at": 51050,
+      "out": null,
+      "dx": 14,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "$73,900",
+      "track": "top2",
+      "at": 51150,
+      "out": null,
+      "dx": 14,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "$75,000",
+      "track": "top3",
+      "at": 51250,
+      "out": null,
+      "dx": 14,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 52,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "1 LOS CABOS",
+      "track": "name0",
+      "at": 50950,
+      "out": null,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388,
+      "quiet": true
+     },
+     {
+      "text": "2 PORTUGAL",
+      "track": "name1",
+      "at": 50950,
+      "out": null,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388,
+      "quiet": true
+     },
+     {
+      "text": "3 SYDNEY",
+      "track": "name2",
+      "at": 50950,
+      "out": null,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388,
+      "quiet": true
+     },
+     {
+      "text": "4 UNITED STATES",
+      "track": "name3",
+      "at": 50950,
+      "out": null,
+      "dx": 0,
+      "dy": 30,
+      "leader": false,
+      "plate": false,
+      "size": 24,
+      "maxY": 1388,
+      "quiet": true
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "UNTIL MID-2029",
+      "at": 33450,
+      "out": 35300,
+      "left": 196,
+      "top": 1130,
+      "size": 52
+     },
+     {
+      "text": "SOLD",
+      "at": 38620,
+      "out": 40600,
+      "left": 300,
+      "top": 860,
+      "size": 92
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "LEY DE HACIENDA, LOS CABOS, ART. 35"
+       }
+      ],
+      "at": 9300,
+      "out": 13150
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "IMT CODE ART. 17 N.º 10 · STAMP DUTY 1.1"
+       },
+       {
+        "n": null,
+        "text": "BUYER NOT TAX RESIDENT IN PORTUGAL"
+       }
+      ],
+      "at": 14000,
+      "out": 20950,
+      "y": 1290
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "REVENUE NSW 2026/27 · FIRB FEE SCHEDULE"
+       }
+      ],
+      "at": 21800,
+      "out": 30200
+     },
+     {
+      "sources": [
+       {
+        "n": 4,
+        "text": "BUDGET PAPER NO. 2, 2026-27"
+       }
+      ],
+      "at": 31200,
+      "out": 35300
+     },
+     {
+      "sources": [
+       {
+        "n": 5,
+        "text": "26 U.S.C. 1445 · IRS, FIRPTA WITHHOLDING"
+       },
+       {
+        "n": null,
+        "text": "HELD BACK AT THE SALE, NOT THE FINAL TAX"
+       }
+      ],
+      "at": 39600,
+      "out": 50600,
+      "y": 1290
+     }
+    ],
+    "end": {
+     "cta": "Comment 1, 2, 3 or 4",
+     "follow": "Follow @foreignyield before you buy",
+     "at": 53000,
+     "y": 1236
+    },
+    "cues": [
+     {
+      "t": 2750,
+      "event": "tick"
+     },
+     {
+      "t": 3170,
+      "event": "tick"
+     },
+     {
+      "t": 3590,
+      "event": "tick"
+     },
+     {
+      "t": 4010,
+      "event": "tick"
+     },
+     {
+      "t": 7400,
+      "event": "camera-move"
+     },
+     {
+      "t": 11400,
+      "event": "land"
+     },
+     {
+      "t": 11750,
+      "event": "land"
+     },
+     {
+      "t": 12050,
+      "event": "land"
+     },
+     {
+      "t": 13300,
+      "event": "camera-move"
+     },
+     {
+      "t": 16100,
+      "event": "land"
+     },
+     {
+      "t": 16400,
+      "event": "land"
+     },
+     {
+      "t": 16700,
+      "event": "land"
+     },
+     {
+      "t": 17000,
+      "event": "land"
+     },
+     {
+      "t": 17800,
+      "event": "land"
+     },
+     {
+      "t": 20900,
+      "event": "camera-move"
+     },
+     {
+      "t": 21800,
+      "event": "land"
+     },
+     {
+      "t": 22100,
+      "event": "land"
+     },
+     {
+      "t": 22400,
+      "event": "land"
+     },
+     {
+      "t": 22700,
+      "event": "land"
+     },
+     {
+      "t": 23900,
+      "event": "land"
+     },
+     {
+      "t": 24200,
+      "event": "land"
+     },
+     {
+      "t": 25600,
+      "event": "land"
+     },
+     {
+      "t": 25900,
+      "event": "land"
+     },
+     {
+      "t": 31700,
+      "event": "slice"
+     },
+     {
+      "t": 35400,
+      "event": "camera-move"
+     },
+     {
+      "t": 41000,
+      "event": "lift"
+     },
+     {
+      "t": 41600,
+      "event": "land"
+     },
+     {
+      "t": 41950,
+      "event": "land"
+     },
+     {
+      "t": 42300,
+      "event": "land"
+     },
+     {
+      "t": 45750,
+      "event": "line-draw"
+     },
+     {
+      "t": 50400,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}
