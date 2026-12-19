@@ -88,14 +88,14 @@ class Group:
     def flush(self):
         now = (round(self.gain, 4), round(self.red, 4), None if self.cut is None else round(self.cut, 3), round(self.drawn, 4))
         if now == self._last: return
-        first, self._last = self._last, now
+        self._last = now
         hide = self.gain < .004
         c = 1.0 if self.cut is None else max(0, min(1, self.cut / CUT + .5))
         for o in self.objs:
             o.hide_render = hide
             if hide: continue
             o.color = (c, self.red, 0, self.gain)
-            if o.type == "CURVE" and (first is None or first[3] != now[3]) and (self.drawn < 1 or o.data.bevel_factor_end < 1):
+            if o.type == "CURVE" and abs(o.data.bevel_factor_end - max(.0001, self.drawn)) > 1e-5:      # against what the curve has now: it is not touched while hidden
                 o.data.bevel_factor_end = max(.0001, self.drawn)
 
 def flush():
