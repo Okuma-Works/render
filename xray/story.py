@@ -155,7 +155,7 @@ def update_row(t, home, win, reset, tr):
 # ---------- the two buyers ----------
 def build_pair():
     A, B = S["A"], S["B"] = Group("A").put((0, 0, UP)), Group("B")
-    S["hB"], S["hA"] = a_house("Bh", B), a_house("Ah", A); S["plotA"], S["plotB"], S["plotBm"] = plot("plotA", A, True), plot("plotB", B, False), plot("plotBm", B, True)
+    S["hB"], S["hA"] = a_house("Bh", B), a_house("Ah", A); S["plotA"], S["plotB"], S["plotBm"] = plot("plotA", A, True), plot("plotB", B, False).put(size=1.003), plot("plotBm", B, True)      # never two walls in exactly the same place: they hide each other
     S["deedA"], S["gapB"] = make("deedA", A, lambda d: deed(d, (0, 0, 0), 4.0)), make("gapB", B, lambda d: gap(d, (0, 0, 0), 4.0)); S["gapB"].put(GAPP, 1, TURN)
 def update_pair(t, home, win, reset, tr):
     for h in (S["hA"], S["hB"]): layers(h, home)
@@ -171,7 +171,7 @@ class House:
     POSE = ((-1.4, -3.4, 2.8), 70, 30, 17), ((-.4, -3.2, 2.8), 65, 39, 18)
     def __init__(s, k, o):
         s.k = k; R = s.root = Group(f"h{k}").put(o); s.h = a_house(f"h{k}h", R); has = lambda *q: any(act(k, a) for a in q); n = f"h{k}."
-        s.red0 = SHOTS[k].get("ground") == "red"; s.mine, s.red = plot(n + "mine", R, True), plot(n + "red", R, False) if s.red0 or has("red", "lose") else None
+        s.red0 = SHOTS[k].get("ground") == "red"; s.mine, s.red = plot(n + "mine", R, True), plot(n + "red", R, False).put(size=1.003) if s.red0 or has("red", "lose") else None
         s.gap = make(n + "gap", R, lambda d: gap(d, (0, 0, 0), 4.0)).put(GAPP, 1, TURN) if has("gap") else None
         s.halves, s.crack = [], None
         if has("deed", "tear"):

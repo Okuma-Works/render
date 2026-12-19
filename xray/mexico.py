@@ -128,7 +128,7 @@ def update(t):
     # ---- the same house, moved inland
     k = io((t - 35.75) / 2.5); over = clamp((k - .30) / .10)                # k .35 is the strip's edge
     z = mix(M * .30 - 3.4 + 3.2 * 3, M * .12 - 3.4 + 3.2 * 3, io(over)) + 26 * math.sin(math.pi * k) * .6
-    S["T"].put((X * k, Y * k, z), 3.0)
+    S["T"].put((X * k, Y * k, z), 3.0 * (1 - .003 * io((t - 39.6) / .7)))      # a hair smaller before its copy takes over: two walls in the same place hide each other
     close = io((t - 40.4) / 1.1); tk = span(t, 35.5, 49.9, .4, .5)
     layers(S["hT"], tk * (1 - close)); S["pTr"].gain, S["pT"].gain = tk * (1 - over) * (1 - close), tk * over * (1 - close)
     S["C"].put((X, Y, M * .12 - 3.4 + 3.2 * 3), 3.0); cg = span(t, 40.4, 49.45, 1.1, .45); lost = on(t, 47.7, .5)
