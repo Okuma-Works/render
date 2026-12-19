@@ -38,7 +38,7 @@
       "ulAt": 3820
      },
      {
-      "text": "*Hak Milik*:\nthe freehold",
+      "text": "*Hak Milik:*\nthe freehold",
       "at": [
        6640,
        7160
@@ -99,7 +99,7 @@
       "out": 31250
      },
      {
-      "text": "On *state land*:",
+      "text": "On *state land:*",
       "at": 31400,
       "out": 32810
      },
@@ -175,7 +175,7 @@
       "top": 446,
       "size": 160,
       "unit": " years",
-      "lead": "An *extension*, up to",
+      "lead": "An *extension,* up to",
       "leadAt": 32960,
       "small": [
        {
@@ -244,6 +244,7 @@
       "dx": 0,
       "dy": -44,
       "side": "mid",
+      "maxY": 1270,
       "red": true
      },
      {
@@ -254,6 +255,7 @@
       "dx": 26,
       "dy": 62,
       "side": "right",
+      "maxY": 1225,
       "sub": "RIGHT TO USE"
      },
      {
@@ -263,7 +265,8 @@
       "out": 28500,
       "dx": 0,
       "dy": -70,
-      "side": "mid"
+      "side": "mid",
+      "maxY": 1225
      },
      {
       "text": "THE OWNER'S LAND",
@@ -273,14 +276,15 @@
       "dx": 26,
       "dy": 62,
       "side": "right",
+      "maxY": 1225,
       "red": true
      },
      {
-      "text": "INDONESIAN BUYER",
+      "text": "OWNER'S LAND",
       "track": "upper",
       "at": 45440,
       "out": 55000,
-      "sub": "HOLDS THE FREEHOLD",
+      "sub": "A NEW DEED",
       "dx": 26,
       "dy": 76,
       "leader": false,
@@ -288,11 +292,11 @@
       "maxY": 1288
      },
      {
-      "text": "FOREIGN BUYER",
+      "text": "STATE LAND",
       "track": "lower",
       "at": 45440,
       "out": 55000,
-      "sub": "NO FREEHOLD",
+      "sub": "AN EXTENSION",
       "dx": 26,
       "dy": 76,
       "leader": false,
@@ -367,8 +371,8 @@
         "text": "GOV. REG. 18/2021, ART. 52(1)"
        },
        {
-        "n": null,
-        "text": "EXTENSION ONLY IF THE ART. 55 CONDITIONS ARE MET"
+        "n": 6,
+        "text": "GOV. REG. 18/2021, ART. 55"
        }
       ],
       "at": 29920,
@@ -382,7 +386,7 @@
         "text": "GOV. REG. 18/2021, ART. 52(3)"
        },
        {
-        "n": 6,
+        "n": 7,
         "text": "GOV. REG. 18/2021, ART. 55(3)"
        }
       ],
@@ -458,8 +462,24 @@
       "event": "camera-move"
      },
      {
+      "t": 29040,
+      "event": "lock"
+     },
+     {
+      "t": 30480,
+      "event": "tick"
+     },
+     {
+      "t": 34720,
+      "event": "tick"
+     },
+     {
       "t": 37080,
       "event": "camera-move"
+     },
+     {
+      "t": 39440,
+      "event": "line-draw"
      },
      {
       "t": 42000,

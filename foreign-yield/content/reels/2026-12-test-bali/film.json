@@ -84,17 +84,35 @@
    "ground": "red"
   },
   {
-   "set": "house",
+   "set": "term",
    "from": 28.62,
    "to": 36.98,
-   "acts": [],
-   "ground": "red"
+   "acts": [
+    {
+     "do": "years",
+     "at": 29.04,
+     "n": 30
+    },
+    {
+     "do": "out",
+     "at": 30.48
+    },
+    {
+     "do": "again",
+     "at": 34.72,
+     "n": 20
+    }
+   ]
   },
   {
    "set": "house",
    "from": 36.98,
    "to": 44.54,
    "acts": [
+    {
+     "do": "gap",
+     "at": 39.44
+    },
     {
      "do": "deed",
      "at": 42.0

@@ -212,7 +212,7 @@ class Story:
         else:
             named = plain(" ".join(b.get(q, "") for b in d["buyers"] for q in ("endName", "endIs")))
             if not all(b.get("endName") for b in d["buyers"]): s.bad.append("both buyers need \"endName\" (and \"endIs\" if it helps): in the last shot the two houses are the two answers to the question")
-            else: s.bad += [f"the viewer is asked to comment \"{w}\", but neither house is called that at the end (endName, endIs)" for w in re.findall(r"\*([^*]+)\*", ask["comment"]) if not set(plain(w)) <= set(named)]
+            else: s.bad += [f"the viewer is asked to comment \"{w}\", but neither house is called that at the end (endName, endIs)" for w in re.findall(r"\*([^*]+)\*", ask["comment"]) if not all(any(n.startswith(q) for n in named) for q in plain(w))]
             for b, track, red in ((d["buyers"][0], "upper", False), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
         H = [h for h in s.H if h["text"]]; hook = d.get("hook", ""); lines = hook.split("\n")
         if len(lines) > 2 or any(len(l.replace("*", "")) > 23 for l in lines) or not hook: s.bad.append("\"hook\" is two lines of at most 23 characters, the words that matter in *stars*")
