@@ -5,7 +5,7 @@ from kit import *
 M = 60.0                                                    # one map unit (100 km) is 60 m of the model
 UP = 18.6                                                   # the buyer with the title stands above the other
 GAPP, TURN = (-6.6, -11.2, 3.6), math.radians(26)           # where a title hangs, in house metres
-END = 56.6
+END = 57.2
 S, MAP = {}, None
 
 def build():
@@ -24,9 +24,11 @@ def build():
     S["coins"] = []
     for i in range(12):
         if i == 0:
-            g = Group("coin0", S["B"]); d = Pen(g); d.lathe([(.01, -.09), (.52, -.09), (.52, .09), (.01, .09)], (0, 0, 0), "z", xray(LAND, .85, 0, 1, .3), 40)
-            for z in (-.09, .09): d.ring((0, 0, z), .52, .022, line(INK, .95, .3), "z", 40)
-            d.ring((0, 0, .095), .36, .014, line(INK, .8, .3), "z", 32); d.done()
+            g = Group("coin0", S["B"]); d = Pen(g); d.lathe([(.01, -.09), (.52, -.09), (.52, .09), (.01, .09)], (0, 0, 0), "z", xray(LAND, .96, 0, 1, .1), 40)
+            for z in (-.09, .09): d.ring((0, 0, z), .52, .034, line(INK, .95, .3), "z", 40)
+            for z in (-.11, .11):                               # a dollar sign on both faces
+                d.path([(.17, .13, z), (.08, .21, z), (-.08, .21, z), (-.17, .13, z), (-.13, .03, z), (.13, -.03, z), (.17, -.13, z), (.08, -.21, z), (-.08, -.21, z), (-.17, -.13, z)], .030, line(RED, 1, .1)); d.path([(0, .31, z), (0, -.31, z)], .024, line(RED, 1, .1))
+            d.done()
         else: g = S["coins"][0].clone("coin%d" % i, S["B"])
         S["coins"].append(g)
     S["key"] = key("key", S["B"])
@@ -74,12 +76,12 @@ def layers(h, gain, only=None):
 
 def cams():
     X, Y = S["there"]; g = (GAPP[0], GAPP[1], GAPP[2])
-    c = [(-.8, (-1.6, -3, 10.6), 120, 31, 20), (0, (-1.6, -3, 10.6), 119, 31.5, 20), (4.6, (-1.7, -3, 10.4), 114, 35, 20), (6.3, (-1.7, -3, 9.4), 112, 37, 20),
-         (8.4, (150, 60, 0), 4300, 24, 46), (10.8, (230, 90, 0), 5600, 17, 49), (13.6, (230, 100, 0), 5450, 10, 47), (15.8, (120, 60, 0), 3000, 20, 34), (17.3, (30, 20, 30), 1150, 28, 25),
-         (19.0, (-1.4, -3, 2.4), 84, 33, 17), (20.9, (-3.6, -6, 3.2), 67, 29, 13), (22.4, (g[0] - .9, g[1], g[2] + .5), 37, 18, 8), (24.8, (g[0], g[1], g[2] + .5), 34, 12, 8), (27.4, (g[0], g[1], g[2] + .5), 35, 17, 7),
+    c = [(-.8, (-1.6, -3, 10.2), 126, 31, 20), (0, (-1.6, -3, 10.2), 126, 31.2, 20), (4.6, (-1.7, -3, 10.2), 119, 35, 20), (6.3, (-1.7, -3, 9.4), 116, 37, 20),
+         (8.4, (150, 140, 0), 4400, 24, 46), (10.8, (230, 190, 0), 5700, 17, 49), (13.6, (230, 190, 0), 5500, 10, 47), (15.6, (200, 170, 0), 3900, 15, 42), (17.3, (170, 150, 0), 3300, 20, 38), (18.3, (10, 5, 10), 460, 29, 24),
+         (19.2, (-1.4, -3, 2.4), 84, 33, 17), (20.9, (-3.6, -6, 3.2), 67, 29, 13), (22.4, (g[0] - .9, g[1], g[2] + .5), 39, 18, 8), (24.8, (g[0], g[1], g[2] - .35), 42, 12, 8), (27.4, (g[0], g[1], g[2] - .35), 42.5, 17, 7),
          (29.3, (0, -3.4, 2.8), 68, 31, 17), (32.2, (.2, -3.0, 2.8), 64, 37, 18), (34.6, (.6, -3.2, 2.8), 66, 43, 19),
-         (36.1, (20, 8, 0), 640, 30, 34), (38.4, (X * .62, Y * .62, 0), 840, 22, 38), (40.2, (X, Y, 12), 520, 24, 30), (41.7, (X - 3, Y - 8, 16), 232, 27, 18), (44.2, (X - 3, Y - 8, 19), 222, 31, 16), (46.3, (X - 6, Y - 14, 16), 212, 33, 14), (48.6, (X - 3, Y - 12, 17), 214, 37, 15),
-         (49.7, (X * .4, Y * .4, 0), 560, 34, 24), (50.9, (-1.6, -3, 9.6), 124, 30, 20), (END + .1, (-1.6, -3, 9.2), 121, 31, 20)]
+         (36.1, (20, 8, 0), 640, 30, 34), (38.4, (X * .62, Y * .62, 0), 840, 22, 38), (40.2, (X, Y, 12), 520, 24, 30), (41.7, (X - 3, Y - 8, 14), 236, 27, 18), (44.2, (X - 1, Y - 8, 16), 238, 31, 16), (46.3, (X - 2, Y - 12, 14), 234, 33, 14), (48.8, (X - 1, Y - 10, 15), 232, 37, 15),
+         (49.7, (X * .4, Y * .4, 0), 560, 34, 24), (50.9, (-1.6, -3, 10.0), 140, 28, 20), (53.6, (-1.6, -3, 9.6), 143, 31, 20), (56.2, (-1.6, -3, 9.6), 141, 34, 20), (END + .1, (-1.6, -3, 10.2), 126, 31, 20)]
     return Path(c)
 CAM = None
 
@@ -90,23 +92,23 @@ def update(t):
     # ---- the two houses
     ab = 1 - on(t, 6.9, .7, io); back = on(t, 49.9, .7, io)
     layers(S["hA"], max(ab, back)); S["plotA"].gain = max(ab, back)
-    S["deedA"].gain = max(ab * on(t, 4.95, .3), back) if t > 4 else ab * (1 - on(t, 0.15, .6, io))
+    S["deedA"].gain = max(ab * on(t, 4.95, .3), back) if t > 4 else ab * (1 - on(t, .25, .5, io))
     S["deedA"].put(loc=(GAPP[0], GAPP[1], GAPP[2] + (1 - on(t, 4.95, .7)) * 5 * (1 if t > 4 else 0)))
-    bank = span(t, 21.6, 28.9, .7, .8); inland = span(t, 35.2, 49.9, .8, .7); far = span(t, 8.0, 18.3, .5, 1.0)
+    bank = span(t, 21.6, 28.9, .7, .8); inland = span(t, 35.1, 49.9, .6, .7); far = span(t, 8.0, 18.9, .5, .9)
     hb = (1 - bank) * (1 - inland) * (1 - far * .85)
     layers(S["hB"], hb)
     look = span(t, 28.6, 35.3, .6, .5)                      # what stays with you: the inside comes forward, the shell steps back
     S["hB"]["shell"].gain *= 1 - .35 * look; S["hB"]["garden"].gain *= 1 - .45 * look
-    taken = on(t, 5.5, .35) if t < 40 else 1
+    taken = max(on(t, 5.5, .35), 1 - on(t, .25, .5, io)) if t < 40 else 1      # frame one is the last frame: the answer, then the question
     S["plotB"].gain, S["plotBm"].gain = hb * taken * (1 - .65 * look), hb * (1 - taken)
-    S["gapB"].gain = max(span(t, 5.65, 8.0, .3, .5), span(t, 18.0, 22.3, .5, .5), span(t, 28.5, 30.2, .5, .5), back)
+    S["gapB"].gain = max(1 - on(t, .25, .5, io), span(t, 5.65, 8.0, .3, .5), span(t, 18.0, 22.3, .5, .5), span(t, 28.5, 30.2, .5, .5), back)
     S["gapB"].put(size=1 + .05 * math.sin(t * 5) * (1 if 18.5 < t < 22 else 0))
     for k, g in enumerate(S["rooms"]):
         a = 31.2 + .28 * k; g.gain = span(t, a, 35.2, .22, .5) * (.8 + .6 * math.exp(-5 * max(0, t - a)))
     S["key"].gain = span(t, 30.0, 32.0, .3, .5); q = on(t, 30.05, .9); S["key"].put((-3.2 + .2 * q, -13.5, 1.9 + .6 * q), 1.7, math.radians(34)); S["key"].pivot.rotation_euler = (math.radians(95) * io((t - 30.55) / .5), 0, math.radians(34))
     for i, g in enumerate(S["coins"]):
-        a = 32.85 + i * .14; k = io((t - a) / .95); src = [(1, -4.2, 4.6), (4.2, -4.2, 1.6), (-3.8, -4.2, 4.8), (-3.8, -4.2, 1.4)][i % 4]; dst = (7.0, -8.6, .05 + .2 * i)
-        g.gain = span(t, a, 35.5, .15, .4); g.put((mix(src[0], dst[0], k), mix(src[1], dst[1], k), mix(src[2], dst[2], k) + 3.4 * math.sin(math.pi * k)), .95); g.pivot.rotation_euler = ((1 - k) * 5, (1 - k) * 2, 0)
+        a = 32.85 + i * .14; k = io((t - a) / .95); src = [(1, -4.2, 4.6), (4.2, -4.2, 1.6), (-3.8, -4.2, 4.8), (-3.8, -4.2, 1.4)][i % 4]; dst = (6.6, -8.4, .1 + .26 * i)
+        g.gain = span(t, a, 35.5, .15, .4); g.put((mix(src[0], dst[0], k), mix(src[1], dst[1], k), mix(src[2], dst[2], k) + 3.2 * math.sin(math.pi * k)), mix(1.75, 1.35, k)); g.pivot.rotation_euler = (math.radians(78) * (1 - k ** 4), 0, math.radians(38) + (1 - k) * 2.6)
     # ---- the bank
     S["vault"].gain = bank; S["door"].gain = S["wheel"].gain = bank
     shut = io((t - 23.0) / 1.9) * (1 - io((t - 27.0) / 1.3)); S["door"].put((-3.1, -.75, 0), 1, math.radians(mix(-118, -30, shut)))
@@ -115,11 +117,11 @@ def update(t):
     for i, g in enumerate(S["ticks"]): a = 24.55 + i * .9 / 50; g.gain = span(t, a, 28.7, .12, .5) * mix(1, .35, on(t, 26.3 + i * .004, .4))
     for i, g in enumerate(S["ticks2"]): g.gain = span(t, 27.0 + i * .014, 28.9, .15, .5)
     # ---- Mexico
-    w = max(span(t, 7.1, 18.6, .7, 1.0), span(t, 35.3, 50.3, .7, .9) * (1 - .97 * span(t, 40.6, 49.7, .9, .6)))
+    w = max(span(t, 7.1, 18.35, .7, .75), span(t, 35.55, 41.5, .5, .9))
     for k in ("others", "inner", "grid", "shore"): Group.all[k].gain = w * (.6 if k == "others" else 1)
     rise = mix(0, 1.5, on(t, 8.15, 1.5)); riseb = mix(0, 1.5, on(t, 11.45, 1.1))
     if t > 30: rise = riseb = .30
-    else: k = 1 + .35 * math.exp(-5 * abs(t - 16.9)); rise, riseb = rise * k, riseb * k
+    else: k = 1 + .35 * math.exp(-5 * abs(t - 16.9)); k *= mix(1, .12, io((t - 17.2) / .7)); rise, riseb = rise * k, riseb * k
     for g, r in ((S["coast"], rise), (S["border"], riseb)): g.gain = w * (1 if r > .01 else 0); g.put(size=(1, 1, max(.001, r)))
     S["pin"].gain = span(t, 8.6, 17.6, .4, .6)
     S["pin"].put(size=1.0)
@@ -127,7 +129,7 @@ def update(t):
     k = io((t - 35.75) / 2.5); over = clamp((k - .30) / .10)                # k .35 is the strip's edge
     z = mix(M * .30 - 3.4 + 3.2 * 3, M * .12 - 3.4 + 3.2 * 3, io(over)) + 26 * math.sin(math.pi * k) * .6
     S["T"].put((X * k, Y * k, z), 3.0)
-    close = io((t - 40.4) / 1.1); tk = span(t, 35.4, 49.9, .4, .5)
+    close = io((t - 40.4) / 1.1); tk = span(t, 35.5, 49.9, .4, .5)
     layers(S["hT"], tk * (1 - close)); S["pTr"].gain, S["pT"].gain = tk * (1 - over) * (1 - close), tk * over * (1 - close)
     S["C"].put((X, Y, M * .12 - 3.4 + 3.2 * 3), 3.0); cg = span(t, 40.4, 49.9, 1.1, .6); lost = on(t, 47.7, .5)
     layers(S["hC"], cg * (1 - .72 * lost)); S["plotC"].gain, S["plotCr"].gain = cg * (1 - lost), cg * lost

@@ -32,7 +32,7 @@ for k, f in enumerate(frames):
     bpy.ops.render.render(write_still=True)
     print(f"frame {f} {time.time() - t0:.0f}s", flush=True)
 json.dump({"end": F.END, "frames": total}, open(os.path.join(out, "film.json"), "w"))
-for f in (range(0, total) if start == "0" and pick == "-" else frames):                       # where the labels go, every frame
+for f in (range(0, total) if start == "0" else frames):                       # where the labels go, every frame
     (tgt, dist, az, el), tr = F.update(f / 30); az, el, T = math.radians(az), math.radians(el), Vector(tgt)
     cam.location = T + dist * Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))); cam.rotation_euler = (T - cam.location).to_track_quat("-Z", "Y").to_euler()
     bpy.context.view_layer.update()

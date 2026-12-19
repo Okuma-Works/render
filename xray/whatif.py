@@ -3,7 +3,7 @@ what the country takes. Times are the voice's own (alignment.json), in seconds."
 import json, math
 from kit import *
 
-END = 56.3
+END = 57.0
 BX, BY, BZ = 2.3, 1.9, 1.2                                  # one block
 TOP = 4 * BZ                                                # the price: five by five, four high
 TW = (8.9, -2.6)                                            # where the tower of taxes stands
@@ -97,11 +97,11 @@ def arrival(i, j):
     return None
 
 def cams():
-    def at(i, dist, az, el, dx=.6, z=8.6): return ((AT[i][0] + dx, -1, AT[i][2] + z), dist, az, el)
-    all_ = (0.8, 0, -2.4)
-    k = [(-.5, all_, 142, 15, 13), (0, all_, 142, 15, 13), (3.0, all_, 139, 18, 13), (6.2, all_, 138, 21, 13), (8.3, *at(0, 79, 24, 13)), (11.0, *at(0, 73, 27, 12)), (12.9, *at(0, 71, 30, 12)),
+    def at(i, dist, az, el, dx=.6, z=8.6): return ((AT[i][0] + dx, -1, AT[i][2] + z - 1.5), dist + 3.5, az, el)
+    all_ = (0.8, 0, -3.4)
+    k = [(-.5, all_, 147, 15, 13), (0, all_, 147, 15, 13), (3.0, all_, 144, 18, 13), (6.2, all_, 143, 21, 13), (8.3, *at(0, 79, 24, 13)), (11.0, *at(0, 73, 27, 12)), (12.9, *at(0, 71, 30, 12)),
          (14.3, *at(1, 78, 22, 13)), (18.3, *at(1, 72, 28, 12)), (20.2, *at(1, 72, 30, 12)), (21.6, *at(2, 78, 20, 13)), (25.5, *at(2, 72, 25, 12)), (28.6, *at(2, 70, 28, 12)), (30.8, *at(2, 69, 24, 11, 0, 8.4)), (34.4, *at(2, 67, 30, 11, 0, 8.4)),
-         (36.2, *at(3, 78, 18, 13)), (40.5, *at(3, 70, 24, 13)), (44.0, *at(3, 71, 29, 14)), (46.6, *at(3, 66, 31, 14, 0, 7.6)), (49.9, *at(3, 72, 33, 12)), (51.6, all_, 139, 21, 13), (54.5, all_, 141, 18, 13), (END + .1, all_, 142, 15, 13)]
+         (36.2, *at(3, 78, 18, 13)), (40.5, *at(3, 70, 24, 13)), (44.0, *at(3, 71, 29, 14)), (46.6, *at(3, 66, 31, 14, 0, 7.6)), (49.9, *at(3, 72, 33, 12)), (51.7, all_, 147, 22, 13), (55.0, all_, 149, 18, 13), (END + .1, all_, 147, 15, 13)]
     return Path(k)
 CAM = None
 
@@ -109,7 +109,7 @@ def update(t):
     global CAM
     CAM = CAM or cams()
     wide = max(1 - on(t, 7.3, .9, io), on(t, 50.3, .9, io))
-    edges = [(7.3, 13.9), (13.1, 21.3), (20.5, 36.0), (34.9, 50.6)]
+    edges = [(7.3, 13.9), (13.1, 21.3), (20.5, 36.0), (34.9, 51.6)]
     reset = io((t - (END - .75)) / .6)                      # the towers empty, and the first frame is back
     for i in range(4):
         f = max(wide, span(t, *edges[i], .7, .7)); f = mix(0, 1, f)
@@ -117,7 +117,7 @@ def update(t):
         pop = 1 + .05 * sum(math.exp(-((t - a) / .16) ** 2) for a in [2.75 + .42 * i])     # the same house, one, two, three, four
         S["base"][i].put(size=pop)
         for g in S["house"][i].values(): g.gain = f
-        S["slots"][i].gain = f * (.55 + .45 * math.exp(-((t - 6.3 - .12 * i) / .3) ** 2))
+        S["slots"][i].gain = f * (mix(.6, .95, wide) + .3 * math.exp(-((t - 6.3 - .12 * i) / .3) ** 2))
         for j, g in enumerate(S["tower"][i]):
             a = arrival(i, j)
             if a is None: g.gain = 0; continue
@@ -126,7 +126,7 @@ def update(t):
             g.put((TW[0], TW[1], j * BZ + (1 - q) * 5 + reset * 2), (1, 1, max(.02, h if t > a else min(1, (GROW[i][-1][2] - j)))))
     # Sydney: an existing home instead, and it is barred
     o = span(t, 30.1, 35.0, .5, .5); S["old"].gain = o * mix(0, 1, span(t, *edges[2], .7, .7))
-    for g in [*S["house"][2].values(), *S["tower"][2], S["slots"][2]]: g.gain *= 1 - o * (1 if g not in S["tower"][2] else .85)
+    for g in [*S["house"][2].values(), *S["tower"][2], S["slots"][2]]: g.gain *= 1 - o * 1
     S["bar"].gain = span(t, 31.65, 35.0, .1, .4); S["bar"].drawn = clamp((t - 31.65) / .35, .001, 1)
     # the United States: the blocks come out of the price itself
     f = mix(0, 1, max(wide, span(t, *edges[3], .7, .7)))
@@ -141,6 +141,8 @@ def update(t):
         x, y, z = AT[i]; h = height(i, t) if i < 3 else 15 * io((t - 41.3) / 1.4)
         tr[f"top{i}"] = (x + TW[0], y + TW[1] - BY / 2, z + max(h, 0) * BZ); tr[f"cap{i}"] = (x + TW[0], y + TW[1], z + 15 * BZ); tr[f"name{i}"] = (x - 5.75, y - 4.75, z - .5); tr[f"foot{i}"] = (x + TW[0], y + TW[1] - BY / 2, z)
     for n, h in (("s0", 4.5), ("s1", 10.9), ("s2", 13.8)): tr[n] = (AT[2][0] + TW[0] - BX / 2, TW[1] - BY / 2, AT[2][2] + h * BZ)
+    tr["s3"] = (AT[3][0] + TW[0] - BX / 2, TW[1] - BY / 2, AT[3][2] + 10.5 * BZ)
+    for i in range(4): tr[f"pod{i}"] = (AT[i][0], -4.75, AT[i][2] + TOP * .42)
     tr["base0"] = (AT[0][0] - 4.5, -4.75, 4.2)
     tr["price"] = (AT[3][0], -4.75, AT[3][2] + TOP * .5); tr["old"] = (AT[2][0], -5.6, AT[2][2] + TOP + 7.6)
     return (tgt, dist, az + .4 * math.sin(t * .8), el), tr
