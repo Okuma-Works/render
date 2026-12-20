@@ -65,7 +65,7 @@
       "text": "But you can own\n*just the house.*",
       "at": [
        20320,
-       21520
+       20840
       ],
       "out": 22260
      },
@@ -90,7 +90,7 @@
       "out": 34730
      },
      {
-      "text": "would you build on land you can't own?",
+      "text": "Would you build on land you can't own?",
       "at": 34880,
       "out": 42300
      },
@@ -147,10 +147,10 @@
       "text": "2.5 METRES TALL",
       "track": "1.balloon",
       "at": 7520,
-      "out": 12180,
-      "dx": 64,
-      "dy": -30,
-      "side": "left",
+      "out": 9560,
+      "dx": 0,
+      "dy": 46,
+      "side": "mid",
       "maxY": 1270
      },
      {
@@ -167,7 +167,7 @@
      {
       "text": "HOUSE: YOURS",
       "track": "3.roof",
-      "at": 21520,
+      "at": 20840,
       "out": 22260,
       "dx": 0,
       "dy": -70,
@@ -235,7 +235,7 @@
        }
       ],
       "at": 27960,
-      "out": 42300,
+      "out": 34630,
       "y": 1278
      }
     ],
@@ -278,7 +278,7 @@
       "event": "lock"
      },
      {
-      "t": 21520,
+      "t": 20840,
       "event": "verdict-row"
      },
      {

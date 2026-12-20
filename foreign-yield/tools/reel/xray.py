@@ -14,8 +14,8 @@ SOUND = {"add": "land", "take": "lift", "bar": "slice", "price": "line-draw", "r
          "cut": "slice", "out": "tick", "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock",
          "fill": "lift", "one": "lock", "rise": "lift", "away": "lift", "bare": "line-draw", "pop": "stamp"}
 # where a name sits beside the part it belongs to: dx, dy, side
-SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid"), "balloon": (64, -30, "left")}
-LEAVES = {"dome": "lift", "deed": "tear", "gap": "deed"}                   # a name goes with the part it belongs to
+SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid"), "balloon": (0, 46, "mid")}
+LEAVES = {"balloon": "rise", "dome": "lift", "deed": "tear", "gap": "deed"}                   # a name goes with the part it belongs to
 LIMIT = 59.5                                                # seconds a reel may last
 PACE = 1.19                                                 # the voice (Michael, eleven_v4) against the times guessed from the words; measured on nine reels
 CALM = 3.2                                                  # longest stretch, in seconds, with nothing new on screen
@@ -147,7 +147,7 @@ class Story:
                     if not note and n not in s.src: s.src.append(n)
                     if len(n) > 46: s.bad.append(f"shot {k + 1}: the source line \"{n}\" is {len(n)} letters and would be cut off; 46 fit")
                     rows.append({"n": None if note else s.src.index(n) + 1, "text": n})
-                if rows: s.R.append(dict(sources=rows, at=ms(min(a0 + 1.3, a1 - 1)), out=ms(out), **({"y": 1278} if len(rows) > 1 else {})))
+                if rows: s.R.append(dict(sources=rows, at=ms(min(a0 + 1.3, a1 - 1)), out=ms(min(out, s.ask - .25) if last else out), **({"y": 1278} if len(rows) > 1 else {})))
             if k: s.cue(a0 + .1, "camera-move")
             film.append(f)
         s.film_last = film[-1] if film else {"acts": []}
