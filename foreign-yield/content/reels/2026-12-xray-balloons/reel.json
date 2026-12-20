@@ -1,0 +1,328 @@
+{
+ "title": "How many balloons does it take to lift a house?",
+ "station": "ODD QUESTION 01 · THAILAND",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+ "bedVolume": 0.16,
+ "tail": 2100,
+ "coverAt": 1950,
+ "display": [
+  [
+   "Three hundred",
+   "300"
+  ],
+  [
+   "two and a half metres",
+   "2.5 metres"
+  ],
+  [
+   "three kilometres",
+   "3 kilometres"
+  ],
+  [
+   "thirty years",
+   "30 years"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "How many balloons\nto *lift a house?*",
+      "at": 0,
+      "out": 2580,
+      "present": true,
+      "ulAt": 1500
+     },
+     {
+      "text": "Somebody\n*actually did it.*",
+      "at": 3120,
+      "out": 4650
+     },
+     {
+      "text": "Why would a property\npage *know that?*",
+      "at": 12720,
+      "out": 14890
+     },
+     {
+      "text": "Because of\n*Thailand.*",
+      "at": 15040,
+      "out": 16330
+     },
+     {
+      "text": "Foreigners generally\ncan't own *the land.*",
+      "at": 16480,
+      "out": 18660
+     },
+     {
+      "text": "But you can own\n*just the house.*",
+      "at": [
+       20320,
+       21520
+      ],
+      "out": 22260
+     },
+     {
+      "text": "And when\n*that right ends?*",
+      "at": 25520,
+      "out": 26540
+     },
+     {
+      "text": "You may take\n*your house away.*",
+      "at": 27920,
+      "out": 30410
+     },
+     {
+      "text": "Just put the land\nback *as it was.*",
+      "at": 30560,
+      "out": 32410
+     },
+     {
+      "text": "It doesn't\nsay *how.*",
+      "at": 32560,
+      "out": 34730
+     },
+     {
+      "text": "would you build on land you can't own?",
+      "at": 34880,
+      "out": 42300
+     },
+     {
+      "text": "Comment *yes,* *no* or *balloons*",
+      "at": 35880,
+      "out": 42300,
+      "top": 412
+     },
+     {
+      "text": "How many balloons\nto *lift a house?*",
+      "at": 42350,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "300",
+      "at": 4800,
+      "out": 9370,
+      "top": 372,
+      "size": 160,
+      "unit": " balloons"
+     },
+     {
+      "text": "3 km",
+      "at": 10800,
+      "out": 12180,
+      "top": 446,
+      "size": 160,
+      "lead": "And *up* it went:",
+      "leadAt": 9520
+     },
+     {
+      "text": "30",
+      "at": 23280,
+      "out": 25370,
+      "top": 446,
+      "size": 160,
+      "unit": " years",
+      "lead": "For up to",
+      "leadAt": 22920,
+      "small": [
+       {
+        "text": "or for life",
+        "at": 23880
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "2.5 METRES TALL",
+      "track": "1.balloon",
+      "at": 7520,
+      "out": 12180,
+      "dx": 64,
+      "dy": -30,
+      "side": "left",
+      "maxY": 1270
+     },
+     {
+      "text": "LAND: NOT YOURS",
+      "track": "3.land",
+      "at": 19320,
+      "out": 22260,
+      "dx": 26,
+      "dy": 62,
+      "side": "right",
+      "maxY": 1270,
+      "red": true
+     },
+     {
+      "text": "HOUSE: YOURS",
+      "track": "3.roof",
+      "at": 21520,
+      "out": 22260,
+      "dx": 0,
+      "dy": -70,
+      "side": "mid",
+      "maxY": 1270
+     }
+    ],
+    "chips": [],
+    "stamps": [],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "GUINNESS WORLD RECORDS, 2011"
+       }
+      ],
+      "at": 4000,
+      "out": 12180
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "LAND CODE S.86"
+       }
+      ],
+      "at": 13600,
+      "out": 18660
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "CIVIL AND COMMERCIAL CODE S.1410"
+       }
+      ],
+      "at": 20080,
+      "out": 22260
+     },
+     {
+      "sources": [
+       {
+        "n": 4,
+        "text": "CIVIL AND COMMERCIAL CODE S.1412"
+       },
+       {
+        "n": 5,
+        "text": "CIVIL AND COMMERCIAL CODE S.1403"
+       }
+      ],
+      "at": 23680,
+      "out": 26540,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 6,
+        "text": "CIVIL AND COMMERCIAL CODE S.1416"
+       },
+       {
+        "n": null,
+        "text": "THE LANDOWNER CAN OFFER TO BUY IT INSTEAD"
+       }
+      ],
+      "at": 27960,
+      "out": 42300,
+      "y": 1278
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 34980,
+     "out": 42300
+    },
+    "cues": [
+     {
+      "t": 2800,
+      "event": "camera-move"
+     },
+     {
+      "t": 4800,
+      "event": "lift"
+     },
+     {
+      "t": 6800,
+      "event": "lock"
+     },
+     {
+      "t": 9360,
+      "event": "lift"
+     },
+     {
+      "t": 12400,
+      "event": "camera-move"
+     },
+     {
+      "t": 16480,
+      "event": "zone"
+     },
+     {
+      "t": 18880,
+      "event": "camera-move"
+     },
+     {
+      "t": 20320,
+      "event": "lock"
+     },
+     {
+      "t": 21520,
+      "event": "verdict-row"
+     },
+     {
+      "t": 22480,
+      "event": "camera-move"
+     },
+     {
+      "t": 23280,
+      "event": "lock"
+     },
+     {
+      "t": 25520,
+      "event": "tick"
+     },
+     {
+      "t": 26760,
+      "event": "camera-move"
+     },
+     {
+      "t": 27080,
+      "event": "lift"
+     },
+     {
+      "t": 28360,
+      "event": "lift"
+     },
+     {
+      "t": 30560,
+      "event": "line-draw"
+     },
+     {
+      "t": 34320,
+      "event": "stamp"
+     },
+     {
+      "t": 37440,
+      "event": "lift"
+     },
+     {
+      "t": 39360,
+      "event": "lift"
+     }
+    ]
+   }
+  }
+ ]
+}

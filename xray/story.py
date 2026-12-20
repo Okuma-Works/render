@@ -225,12 +225,12 @@ def build_balloons():
 
 def balloon_state(t):
     """When each balloon came and went, and how high the house hangs."""
-    came, left, n, h, sway = -9.0, 1e9, 30, 2.6, 1.0; far = bare = 0.0; foot = 0.0; how = None
+    came, left, n, h = [(-9.0, 30)], 1e9, 30, 2.6; bare = foot = 0.0; how = None
     for a, do, m in S["ev"]:
         if a > t: break
         if do in ("go", "none"): left, how = (a, do); h = h * (1 - on(t, a + .05, .55, lambda v: clamp(v) ** 2)) if do == "go" else 0; bare = foot = 0
         elif do == "pop": left, how = a, do; h = h * (1 - on(t, a + .45, .75, lambda v: clamp(v) ** 2)); foot *= 1 - on(t, a, .3)
-        elif do == "fill": came, left, n, how = a, 1e9, m, None; h = mix(h, 2.6 if m < 200 else 0, io((t - a - .55) / 1.1))
+        elif do == "fill": came, left, n, how = (came if how is None else []) + [(a, m)], 1e9, m, None; h = mix(h, 2.6 if 20 < m < 200 else 0, io((t - a - .55) / 1.1))       # a few are not enough
         elif do == "rise": h = mix(h, 118, clamp((t - a) / 3.4) ** 2 * (3 - 2 * clamp((t - a) / 3.4)))
         elif do == "away": h = mix(h, 15, io((t - a) / 1.9)); foot = on(t, a + .5, .5)
         elif do == "bare": foot *= 1 - on(t, a + .2, .5); bare = on(t, a, .9)
@@ -245,8 +245,9 @@ def update_balloons(t, home, win, reset, tr):
     lift = top[2] + 5.0 + S["low"][n] + BALL * 1.3; pick = 3       # the red one nearest the middle comes down to be measured
     for i, (b, rp) in enumerate(zip(S["balls"], S["ropes"])):
         x, y, z = S["at"][i]; P = [x + .25 * math.sin(t * 1.1 + i), y, lift + z + .2 * math.sin(t * 1.4 + i * 2)]; g = 0.0; q = 1
-        if i < n and t >= came:
-            late = came + .75 * i / n * (1.6 if n > 100 else 1); q = on(t, late, .55); g = clamp((t - late) / .12)
+        a = next((a for a, m in came if i < m), None)
+        if a is not None:
+            late = a + .75 * i / n * (1.6 if n > 100 else 1); q = on(t, late, .55); g = clamp((t - late) / .12)
             if t < late: g = 0
             P = [P[0] * mix(.55, 1, q), P[1] * mix(.55, 1, q), P[2] - (1 - q) * 13]
         cord = g * q
