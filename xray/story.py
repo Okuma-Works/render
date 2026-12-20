@@ -4,6 +4,8 @@ film.json: {end, pct, cases, lands, shots: [{set, from, to, case, acts: [{do, at
 Sets  row      the same house in 2 to 4 places, each on its price (25 to 100 blocks) with an empty tower beside it. Opens and closes.
       bill     one of those houses close up.   acts: add {blocks}, take {blocks} (they come out of the price), bar {old}, price
       pair     two houses, one above the other. acts: same (both pulse), deed (the top one has the title), none (the other has not). Opens and closes.
+      balloons a small gabled house on a bunch of balloons. Opens and closes, and may have one shot in between.
+                                       acts: fill {n} (balloons come), one (one of them beside a person), rise, away, bare (the land as it was), pop (they all burst, it falls)
       house    one house close up.             acts: red, gap, deed, rooms, key, rent, shield, lift, tear, lose
       vault    the bank.                       acts: in, close, years {n}, open, again
       term     a title inside a ring of years. acts: years {n}, cut {n} (only n are left), out (they run out), again {n} (a second ring, n years long)
@@ -171,11 +173,118 @@ def update_pair(t, home, win, reset, tr):
     q = 1 + .04 * sum(math.exp(-((t - a["at"]) / .16) ** 2) for a in SHOTS[0]["acts"] if a["do"] == "same"); S["A"].put((0, 0, UP), q); S["B"].put(size=q)      # "the same house", "the same street"
     tr.update(upper=(-9, -10, UP - 3.2), lower=(-9, -10, -3.2))
 
+# ---------- the house on balloons ----------
+BALL, MANY = 2.6, 300                                       # a 4.8 m house and 2.5 m balloons, all drawn 2.08 times their size
+ONE = (6.2, -8.6)                                           # where one of them comes down beside a person
+def build_balloons():
+    rnd = __import__("random").Random(4); p = []
+    for i in range(MANY):                                   # the first n always make a round bunch of their own
+        z = 1 - 2 * ((i * .7548776662 + .5) % 1); q = math.sqrt(1 - z * z); a = 2 * math.pi * ((i * .5698402910) % 1) + rnd.uniform(-.2, .2); m = 2.95 * (i + .6) ** (1 / 3); p.append([m * q * math.cos(a), m * q * math.sin(a), 1.12 * m * z])
+    for _ in range(70):                                     # pushed apart until they only just touch
+        for i in range(MANY):
+            for j in range(i):
+                d = [p[i][c] - p[j][c] for c in range(3)]; l = math.sqrt(sum(x * x for x in d)) + 1e-6
+                if l < 2 * BALL * .93: w = (2 * BALL * .93 - l) / l * .25; p[i] = [p[i][c] + d[c] * w for c in range(3)]; p[j] = [p[j][c] - d[c] * w for c in range(3)]
+    S["at"], S["low"] = p, [0]
+    for i in range(MANY): S["low"].append(max(S["low"][-1], -p[i][2]))
+    R = S["bh"] = Group("bh"); S["cot"] = cottage("cot", R)
+    def balloon(mat, red=False):
+        def draw(d):
+            k = 18; prof = [(max(.001, BALL * math.sin(math.pi * i / k) * (1 - .10 * max(0, math.cos(math.pi * i / k)) ** 2)), -BALL * 1.08 * math.cos(math.pi * i / k) if i > k / 2 else -BALL * 1.16 * math.cos(math.pi * i / k)) for i in range(k + 1)]
+            d.lathe(prof, (0, 0, 0), "z", mat, 36); d.lathe([(.02, -BALL * 1.14), (.26, -BALL * 1.26), (.02, -BALL * 1.27)], (0, 0, 0), "z", mat, 14)
+            d.path([(-.95, -2.05, 1.15), (-1.25, -2.08, .55), (-1.32, -2.05, -.1)], .045, line(LAND, .9, .4))
+        return draw
+    kinds = [make("ball.%d" % i, None, balloon(m)) for i, m in enumerate((xray(STEEL, .20, .62, 1.7, .5), xray(DEEP, .20, .62, 1.7, .5), xray(SHOAL, .42, .55, 1.7, .5), xray(INK, .13, .60, 1.7, .5), xray(RED, .24, .62, 1.7, .3)))]
+    S["balls"] = [kinds[4 if i % 11 == 3 else i % 4].clone(f"b{i}") for i in range(MANY)]
+    rope = make("rope", None, lambda d: d.path([(0, 0, 0), (0, 0, 1)], .026, line(INK, .62, .6))); S["ropes"] = [rope.clone(f"rp{i}") for i in range(MANY)]
+    S["red"], S["own"] = plot("bred", None, False), plot("bown", None, True).put(size=1.003)
+    S["foot"] = make("foot", None, lambda d: [d.dash(a, b, 9, .07, line(RED, 1, .2)) for a, b in (((-5, -3.4, .02), (5, -3.4, .02)), ((5, -3.4, .02), (5, 3.4, .02)), ((5, 3.4, .02), (-5, 3.4, .02)), ((-5, 3.4, .02), (-5, -3.4, .02)))])
+    def grass(d):
+        g = __import__("random").Random(9)
+        for _ in range(230):
+            x, y, h, w = clamp(g.gauss(0, 4.2), -8.4, 8.4), clamp(g.gauss(-1, 3.4), -9, 5.4), g.uniform(.35, .95), g.uniform(-.3, .3); d.path([(x, y, 0), (x + w * .4, y, h * .6), (x + w, y, h)], .035, line(DEEP, .95, .3))
+    S["grass"] = make("grass", None, grass)
+    def scale(d):
+        d.path([(0, 0, 0), (0, 0, 180)], .10, line(INK, .9, .3))
+        for i in range(61): d.path([(0, 0, i * 3), (-3.4 if i % 10 == 0 else -2.3 if i % 5 == 0 else -1.4, 0, i * 3)], .12 if i % 10 == 0 else .07, line(INK, .9, .3))
+    S["scale"] = make("scale", None, scale).put((13.5, 0, 0)); S["clouds"] = []
+    def cloud(d):
+        for x, z, q in ((-4.6, 0, 2.3), (-1.6, 1.5, 3.2), (2.2, .9, 2.8), (5.0, -.1, 2.0)): d.ball((x, 0, z), q, xray(SHOAL, .10, .75, 1.6, .4))
+    c0 = make("cloud", None, cloud)
+    for i, q in enumerate(((-19, 9, 62, 1.2), (17, 12, 84, 1.0), (-15, -6, 108, .9), (20, 7, 132, 1.3), (-20, 8, 152, 1.1))): S["clouds"].append(c0.clone(f"cl{i}").put(q[:3], q[3]))
+    d = Pen(Group("pers")); person(d, 0, 0, 0, .2, 1.75 * 2.08); d.done(); S["pers"] = Group.all["pers"].put((ONE[0] - 4.4, ONE[1] + .4, 0))
+    S["tall"] = make("tall", None, lambda d: [d.path([(0, 0, 0), (0, 0, 5.2)], .05, line(INK, .95, .2))] + [d.path([(-.5, 0, z), (.5, 0, z)], .05, line(INK, .95, .2)) for z in (0, 5.2)]).put((ONE[0] + 3.5, ONE[1], .12))
+    S["burst"] = make("burst", None, lambda d: [d.path([(a * math.cos(q), 0, a * math.sin(q)) for a in (2.2, 3.6)], .10, line(RED, 1, .2)) for q in [2 * math.pi * i / 12 for i in range(12)]]); S["burst"] = [S["burst"].clone(f"bu{i}") for i in range(6)]
+    # everything that happens, in order: (time, what, number)
+    ev = []
+    for k, s in enumerate(SHOTS):
+        if s["set"] != "balloons": continue
+        if k: ev.append((s["from"], "go" if SHOTS[k - 1]["set"] == "balloons" else "none", 0))
+        ev += [(a["at"], a["do"], a.get("n", 0)) for a in s["acts"]]
+    if SHOTS[0]["to"] > 2: ev.append((.35, "fill", 54))      # more of them tie on while the question is asked
+    S["ev"] = sorted(ev)
+
+def balloon_state(t):
+    """When each balloon came and went, and how high the house hangs."""
+    came, left, n, h = [(-9.0, 30)], 1e9, 30, 2.6; bare = foot = 0.0; how = None; low = S["low"][30]
+    for a, do, m in S["ev"]:
+        if a > t: break
+        if do in ("go", "none"): left, how = (a, do); h = h * (1 - on(t, a + .05, .55, lambda v: clamp(v) ** 2)) if do == "go" else 0; bare = foot = 0
+        elif do == "pop": left, how = a, do; h = h * (1 - on(t, a + .45, .75, lambda v: clamp(v) ** 2)); foot *= 1 - on(t, a, .3)
+        elif do == "fill": came, left, n, how = (came if how is None else []) + [(a, m)], 1e9, m, None; low = mix(low if len(came) > 1 else S["low"][m], S["low"][m], io((t - a) / .9)); h = mix(h, 2.6 if 20 < m < 200 else 0, io((t - a - .55) / 1.1))       # a few are not enough
+        elif do == "rise": h = mix(h, 118, clamp((t - a) / 3.4) ** 2 * (3 - 2 * clamp((t - a) / 3.4)))
+        elif do == "away": h = mix(h, 12, io((t - a) / 1.9)); foot = on(t, a + .5, .5)
+        elif do == "bare": foot *= 1 - on(t, a + .2, .5); bare = on(t, a, .9)
+    return came, left, n, h, foot, bare, how, low
+def update_balloons(t, home, win, reset, tr):
+    came, left, n, h, foot, bare, how, low = balloon_state(t); first = t < SHOTS[0]["to"]; red = home if first or t > SHOTS[-1]["from"] else 0
+    turned = on(t, SHOTS[1]["from"], .5) if SHOTS[1]["set"] == "balloons" and t < SHOTS[-1]["from"] - .1 else 0
+    S["red"].gain, S["own"].gain = home * (1 - turned if turned else 1 if red else 0), home * turned
+    hang = clamp(h / 2.2); wob = hang * (.55 * math.sin(2 * math.pi * round(END / 3.2) * t / END)); tilt = hang * .06 * math.sin(2 * math.pi * round(END / 5) * t / END + 1)
+    S["bh"].put((0, 0, h + wob), None, 0); S["bh"].pivot.rotation_euler = (0, tilt, 0); S["cot"].gain = home
+    top = (0.0, 0.0, h + wob + 6.0); ones = [a for a, do, _ in S["ev"] if do == "one"]; o = ones[0] if ones else 1e9; back = next((a for a, do, _ in S["ev"] if do == "rise"), 1e9)
+    lift = top[2] + 3.2 + low + BALL * 1.3; pick = 3       # the red one nearest the middle comes down to be measured
+    for i, (b, rp) in enumerate(zip(S["balls"], S["ropes"])):
+        x, y, z = S["at"][i]; P = [x + .25 * math.sin(t * 1.1 + i), y, lift + z + .2 * math.sin(t * 1.4 + i * 2)]; g = 0.0; q = 1
+        a = next((a for a, m in came if i < m), None)
+        if a is not None:
+            late = a + (1.5 * (i - 30) / 24 if a == .35 else .75 * i / n * (1.6 if n > 100 else 1)); q = on(t, late, .55); g = clamp((t - late) / .12)
+            if t < late: g = 0
+            P = [P[0] * mix(.55, 1, q), P[1] * mix(.55, 1, q), P[2] - (1 - q) * 13]
+        cord = g * q
+        if how and t >= left and g:
+            if how == "pop": w = left + .5 * ((i * 7) % n) / n; g *= 0 if t > w else 1; cord = g
+            else: w = clamp((t - left) / 1.3); P[2] += 70 * w * w; P[0] += 14 * w * math.sin(i); g *= 1 - clamp((t - left - .55) / .5); cord = 0
+        if how == "none": g = cord = 0
+        if i == pick and o < t:
+            m = io((t - o + .1) / .8) * (1 - io((t - back) / .9)); P = [mix(P[0], ONE[0], m), mix(P[1], ONE[1], m), mix(P[2], BALL * 1.2 + .1, m)]; cord *= 1 - clamp(m * 4)
+        b.gain = home * g; b.put(P, max(.02, mix(.25, 1, q)))
+        d = [P[0] - top[0], P[1] - top[1], P[2] - BALL * 1.2 - top[2]]; l = math.sqrt(sum(v * v for v in d)); rp.gain = home * cord * clamp(30 / n, .16, 1) ** .6
+        if rp.gain: rp.put(top, (1, 1, l)); rp.pivot.rotation_euler = (math.acos(clamp(d[2] / l, -1, 1)), 0, math.atan2(d[0], -d[1]))
+        if i == pick: tr["one"] = (P[0], P[1] - .4, P[2] - BALL * 1.3)
+    for j, u in enumerate(S["burst"]):
+        w = left + .085 * j; u.gain = home * span(t, w, w + .32, .04, .2) if how == "pop" else 0; i = (j * 7 + 2) % max(1, n); x, y, z = S["at"][i]; u.put((x, y - 3, lift + z), .8 + 1.2 * clamp((t - w) / .3))
+    S["pers"].gain = home * span(t, o - .1, back + .8, .5, .5); S["tall"].gain = home * span(t, o + .7, back + .1, .3, .3)
+    S["scale"].gain = home * span(t, back, SHOTS[1]["to"] + 1, .6, .5) if ones or back < 1e8 else 0
+    for c in S["clouds"]: c.gain = home * clamp((t - back) / .4) if t < SHOTS[1]["to"] + 1 else 0
+    S["foot"].gain = home * foot; S["grass"].gain = home * bare * (1 if how != "pop" else 1 - on(t, left + .95, .25)); S["grass"].put(size=(1, 1, max(.02, bare)))
+    for k, s in enumerate(SHOTS):
+        if s["set"] == "balloons": tr[f"{k}.balloon"] = tr["one"]; tr[f"{k}.roof"] = (-1.5, 0, h + 6.4); tr[f"{k}.land"] = (-9, -10, -3.2)
+NEAR = ((0, 0, 12.5), 144, 27, 9)
+def balloon_keys(k):
+    s, at = SHOTS[k], {a["do"]: a["at"] for a in reversed(SHOTS[k]["acts"])}; a, b = s["from"], s["to"]
+    if k == 0: return [(-.5, *NEAR), (0, *NEAR), (b - .1, (0, 0, 12.8), 140, 37, 10)]
+    if k < len(SHOTS) - 1:
+        o, r = at.get("one", b - 3), at.get("rise", b - 2); c = (ONE[0] - .9, ONE[1], 3.0)
+        return [(at.get("fill", a + 1) + .1, (0, 0, 12), 138, 30, 9), (o - .4, (0, 0, 21), 226, 26, 8), (o + .65, c, 37, 18, 5), (r - .1, c, 34, 12, 5), (r + 1.2, (0, 0, 46), 226, 22, 6), (r + 3.4, (0, 0, 139), 228, 14, 4), (b + .6, (0, 0, 140), 222, 12, 4)]
+    w, p, q = at.get("away", a + 2), at.get("pop", b - 5), s["acts"][-1]["at"]
+    return [(a + 1.0, (0, 0, 13), 148, 18, 11), (w + .2, (0, 0, 13.5), 150, 20, 11), (w + 2.0, (0, 0, 17), 186, 24, 14), (p - .1, (0, 0, 17), 176, 33, 20), (p + 1.3, (0, 0, 8.6), 114, 35, 13), (max(q - .1, p + 1.9), (0, 0, 9.4), 120, 30, 11), (END - .1, *NEAR), (END + .1, *NEAR)]
+
 # ---------- close-ups ----------
 class House:
     POSE = ((-1.4, -3.4, 2.8), 70, 30, 17), ((-.4, -3.2, 2.8), 65, 39, 18)
     def __init__(s, k, o):
-        s.k = k; R = s.root = Group(f"h{k}").put(o); s.h = a_house(f"h{k}h", R); has = lambda *q: any(act(k, a) for a in q); n = f"h{k}."
+        s.k = k; R = s.root = Group(f"h{k}").put(o); s.h = {"shell": cottage(f"h{k}h", R)} if HOME == "balloons" else a_house(f"h{k}h", R); has = lambda *q: any(act(k, a) for a in q); n = f"h{k}."
         s.red0 = SHOTS[k].get("ground") == "red"; s.mine, s.red = plot(n + "mine", R, True), plot(n + "red", R, False).put(size=1.003) if s.red0 or has("red", "lose") else None
         s.gap = make(n + "gap", R, lambda d: gap(d, (0, 0, 0), 4.0)).put(GAPP, 1, TURN) if has("gap") else None
         s.halves, s.crack = [], None
@@ -183,6 +292,13 @@ class House:
             for i in (0, 1): s.halves.append(make(f"{n}half{i}", R, lambda d: half_deed(d, 5.0, i)))
             if has("tear"): s.crack = make(n + "crack", R, lambda d: d.path([(5.0 * (u - .5), -.25, (v - .5) * 5.0 * 1.35) for u, v in TEAR], .07, line(RED, 1, .1)))
         s.rooms = [make(f"{n}room{i}", R, lambda d: d.box(a, b, xray(DEEP, .26, .1, 2), line(DEEP, .95), .035)) for i, (a, b) in enumerate((((-1.7, -3.8, .05), (5.7, 3.7, 2.95)), ((-5.7, -3.8, .05), (-2.0, 3.7, 2.95)), ((-5.7, -3.8, 3.35), (-2.3, 3.7, 6.15)), ((-2.0, -3.8, 3.35), (2.4, 3.7, 6.15))))] if has("rooms") else []
+        if s.rooms and HOME == "balloons":                  # the small house is one piece: it is yours from floor to roof
+            def whole(d):
+                v = [(-4.9, -3.3, .05), (4.9, -3.3, .05), (4.9, 3.3, .05), (-4.9, 3.3, .05), (-5.4, -3.8, 3.05), (5.4, -3.8, 3.05), (5.4, 3.8, 3.05), (-5.4, 3.8, 3.05), (-5.4, 0, 5.95), (5.4, 0, 5.95)]
+                d.mesh(v, [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 9, 8), (7, 6, 9, 8), (4, 7, 8), (5, 6, 9)], xray(DEEP, .42, .15, 2))
+                for q in ((0, 1, 2, 3), (4, 5, 6, 7)): d.path([v[i] for i in q], .07, line(DEEP, 1), True)
+                d.path([v[8], v[9]], .07, line(DEEP, 1)); [d.path([v[i], v[j]], .07, line(DEEP, 1)) for i, j in ((4, 8), (7, 8), (5, 9), (6, 9), (0, 4), (1, 5), (2, 6), (3, 7))]
+            s.rooms = [make(n + "whole", R, whole)]
         s.key = key(n + "key", R) if has("key") else None
         def coin(d):
             d.lathe([(.01, -.09), (.52, -.09), (.52, .09), (.01, .09)], (0, 0, 0), "z", xray(LAND, .96, 0, 1, .1), 40)
@@ -198,7 +314,8 @@ class House:
         if s.dome or s.halves or s.gap: s.POSE = ((-1.6, -3.6, 4.2), 84, 28, 17), ((-1.2, -3.4, 4.0), 79, 36, 16)
     def update(s, t, f, tr):
         k = s.k; end = SHOTS[k]["to"] + .9; lose = on(t, when(k, "lose"), .6); look = on(t, min(when(k, "rooms"), when(k, "rent")) - .4, .6)
-        layers(s.h, f * (1 - .72 * lose)); s.h["shell"].gain *= 1 - .35 * look; s.h["garden"].gain *= 1 - .45 * look
+        layers(s.h, f * (1 - .72 * lose)); s.h["shell"].gain *= 1 - .35 * look
+        if "garden" in s.h: s.h["garden"].gain *= 1 - .45 * look
         bad = 1 if s.red0 else max(on(t, when(k, "red"), .35), lose); s.mine.gain = f * (1 - bad)
         if s.red: s.red.gain = f * bad * (1 - .65 * look)
         if s.gap: a, b = when(k, "gap"), when(k, "deed"); s.gap.gain = span(t, a, min(end, b + .75 if b > a else end), .3, .5) * f; s.gap.put(size=1 + .05 * math.sin((t - a) * 5))
@@ -288,11 +405,13 @@ KINDS = {"house": House, "vault": Vault, "term": Term, "country": Country}
 def build():
     if HOME == "row": build_row()
     elif HOME == "pair": build_pair()
+    elif HOME == "balloons": build_balloons()
     j = 0
     for k, s in enumerate(SHOTS):
         if s["set"] in KINDS: S["shot"][k] = KINDS[s["set"]](k, PLACES[j % 2]); j += 1
 
 def home_poses():
+    if HOME == "balloons": return NEAR, NEAR, NEAR
     if HOME == "pair": c = (-1.6, -3, 10.2); return [(c, 126, 31, 20), ((-1.7, -3, 9.6), 117, 36.5, 20), ((-1.6, -3, 9.6), 143, 31, 20)]
     c = (.6 if N < 4 else .8, 0, -3.4); d = 147 if N > 2 else 138; return [(c, d, 15, 13), (c, d - 4, 21, 13), (c, d, 22, 13)]
 def poses(k):
@@ -306,6 +425,7 @@ def poses(k):
 def cams():
     keys = []
     for k, s in enumerate(SHOTS):
+        if s["set"] == "balloons": keys += balloon_keys(k); continue
         a, b = poses(k); last = k == len(SHOTS) - 1; t0 = s["from"] + (1.0 if k else -.5); t1 = END + .1 if last else s["to"] - .05
         if k == 0: keys += [(-.5, *a), (0, *a)]; t0 = 0
         else: keys.append((t0, *a))
@@ -316,7 +436,8 @@ def update(t):
     S["cam"] = S.get("cam") or cams(); last = len(SHOTS) - 1
     def win(k): return span(t, -5 if k == 0 else SHOTS[k]["from"], 1e9 if k == last else SHOTS[k]["to"] + .8, .7, .7)
     home = max(win(0), win(last)); tr = {}
-    {"row": update_row, "pair": update_pair}[HOME](t, home, win, io((t - (END - .75)) / .6), tr)
+    if HOME == "balloons" and SHOTS[1]["set"] == HOME: home = max(home, 1 if t < SHOTS[1]["from"] + 1 else win(1))       # the first two shots are one take
+    {"row": update_row, "pair": update_pair, "balloons": update_balloons}[HOME](t, home, win, io((t - (END - .75)) / .6), tr)
     for k, s in S["shot"].items(): s.update(t, win(k), tr)
     tgt, dist, az, el = S["cam"].at(t); sway = .4 * math.sin(2 * math.pi * round(END / 7.8) * t / END)     # whole turns, so the last frame meets the first
     return (tgt, dist, az + sway, el), tr
