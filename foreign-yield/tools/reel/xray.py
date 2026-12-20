@@ -8,12 +8,16 @@ phrase of voice.txt, every place on screen is worked out here. The film is drawn
 import json, math, os, re, sys
 
 ACTS = {"row": {"names", "ask"}, "pair": {"same", "deed", "none", "both"}, "bill": {"add", "take", "bar", "price"}, "house": {"red", "gap", "deed", "rooms", "key", "rent", "shield", "lift", "tear", "lose"},
-        "vault": {"in", "close", "years", "open", "again"}, "term": {"years", "cut", "out", "again"}, "country": {"zone", "all", "pin"}}
+        "vault": {"in", "close", "years", "open", "again"}, "term": {"years", "cut", "out", "again"}, "country": {"zone", "all", "pin"},
+        "balloons": {"fill", "one", "rise", "away", "bare", "pop"}}
 SOUND = {"add": "land", "take": "lift", "bar": "slice", "price": "line-draw", "red": "zone", "gap": "line-draw", "deed": "land", "none": "land", "same": "lock", "rooms": "verdict-row", "key": "lock", "rent": "tick", "shield": "lift", "lift": "lift",
-         "cut": "slice", "out": "tick", "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock"}
+         "cut": "slice", "out": "tick", "tear": "slice", "lose": "zone", "in": "land", "close": "lock", "open": "lock", "again": "tick", "zone": "zone", "all": "zone", "pin": "lock",
+         "fill": "lift", "one": "lock", "rise": "lift", "away": "lift", "bare": "line-draw", "pop": "stamp"}
 # where a name sits beside the part it belongs to: dx, dy, side
-SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid")}
+SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid"), "balloon": (64, -30, "left")}
 LEAVES = {"dome": "lift", "deed": "tear", "gap": "deed"}                   # a name goes with the part it belongs to
+LIMIT = 59.5                                                # seconds a reel may last
+PACE = 1.19                                                 # the voice (Michael, eleven_v4) against the times guessed from the words; measured on nine reels
 CALM = 3.2                                                  # longest stretch, in seconds, with nothing new on screen
 ms = lambda s: round(s * 1000)
 plain = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("’", "'")).split()
@@ -25,8 +29,8 @@ def words(folder, guess):
     if guess:
         out, t = [], 0.0
         for w in text.split():
-            d = .05 + .042 * len(w)
-            out += [(p, t, t + d) for p in plain(w)]; t += d + (.42 if w[-1] in ".?!" else .16 if w[-1] in ",:;" else .02)
+            d = PACE * (.05 + .042 * len(w))
+            out += [(p, t, t + d) for p in plain(w)]; t += d + PACE * (.42 if w[-1] in ".?!" else .16 if w[-1] in ",:;" else .02)
         return out
     a = json.load(open(os.path.join(folder, "alignment.json"), encoding="utf-8")); c, s, e = a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]
     out, i = [], 0
@@ -68,7 +72,7 @@ class Story:
 
     def build(s, guess):
         d, sh = s.d, s.d["shots"]; home, cases = sh[0].get("set"), d.get("cases") or []
-        if home not in ("row", "pair") or sh[-1].get("set") != home: return s.bad.append("the first and the last shot are the same set, \"row\" or \"pair\": that is how the reel loops")
+        if home not in ("row", "pair", "balloons") or sh[-1].get("set") != home: return s.bad.append("the first and the last shot are the same set, \"row\", \"pair\" or \"balloons\": that is how the reel loops")
         if any(x.get("set") in ("row", "pair") for x in sh[1:-1]): s.bad.append("\"row\" and \"pair\" only open and close the reel")
         if home == "row" and not 2 <= len(cases) <= 4: return s.bad.append("\"row\" needs 2 to 4 cases")
         if home == "pair" and len(d.get("buyers") or []) != 2: return s.bad.append("\"pair\" needs two buyers")
@@ -83,7 +87,7 @@ class Story:
         said = s.W[-1][2]; ask = d.get("ask") or {}
         q = s.time({"say": ask.get("question", "")}, len(sh) - 1, False) if s.find(ask.get("question", ""), *s.span[-1]) else said - 1.6
         s.ask = q; s.end = round(math.ceil((max(said + 2.1, q + 3.9)) * 10) / 10, 2); s.stop = s.start[1:] + [s.end]
-        if s.end > 59.5: s.bad.append(f"the reel would last {s.end:.0f} seconds; 59 is the limit, so cut words")
+        if s.end > LIMIT: s.bad.append(f"the reel would last {s.end:.0f} seconds; 59 is the limit, so cut words")
         price, cur = 0, ""
         if home == "row":
             m = re.fullmatch(r"(\D*)([\d,]+)(\D*)", str(d.get("price", "")).strip())
@@ -110,7 +114,7 @@ class Story:
             for a in x.get("acts", []):
                 do = a.get("do")
                 if do not in ACTS[kind]: s.bad.append(f"shot {k + 1}: \"{kind}\" can't do \"{do}\" (it can {', '.join(sorted(ACTS[kind]))})"); continue
-                t = s.start[k] if do == "both" else s.time(a, k); b = {"do": do, "at": round(t, 3)}
+                t = s.start[k] if do == "both" else s.time(a, k); b = {"do": do, "at": round(t, 3), **({"paper": True} if do == "both" and a.get("paper") else {})}
                 if do in ("add", "take"):
                     if not a.get("percent"): s.bad.append(f"shot {k + 1}: \"{do}\" needs its percent of the price"); continue
                     b["blocks"] = round(a["percent"] / s.pct, 4); lo, sums = sums, sums + a["percent"]; seg = f"seg{f['case']}.{len(adds)}"
@@ -118,6 +122,7 @@ class Story:
                     else: adds.append(None)
                     for j in range(min(4, math.ceil(b["blocks"]))): s.cue(t + .05 + j * .3, "land" if do == "add" else "land")
                 if do in ("years", "cut") or do == "again" and a.get("n"): b["n"] = int(a.get("n", 0)); s.bad += [] if 1 <= b["n"] <= 100 else [f"shot {k + 1}: \"{do}\" needs n, from 1 to 100"]
+                if do == "fill": b["n"] = int(a.get("n", 60)); s.bad += [] if 1 <= b["n"] <= 300 else [f"shot {k + 1}: \"fill\" draws 1 to 300 balloons"]
                 if do == "bar": b["old"] = bool(a.get("old"))
                 if do == "pin":
                     b["place"], b["lonlat"] = a.get("place", "?"), a.get("lonlat"); s.bad += [] if b["lonlat"] else [f"shot {k + 1}: a pin needs lonlat"]
@@ -133,7 +138,7 @@ class Story:
             if kind == "house": s.lively(k, f, film)
             if kind == "pair" and k == 0: s.buyers(f, out)
             s.show(x, k, kind, a0, out, f, adds, sums, price)
-            if x.get("source") or kind not in ("row", "pair"):
+            if x.get("source") or kind not in ("row", "pair") and not (kind == home and k == 0):
                 src = x.get("source") or []
                 if not src: s.bad.append(f"shot {k + 1} shows no source; give the law or the office in capitals")
                 rows = []
@@ -180,6 +185,7 @@ class Story:
                 g = dict(text=i["figure"], at=ms(t), out=ms(end), top=top, size=160)
                 if i.get("unit"): g["unit"] = " " + i["unit"].strip()
                 if i.get("lead"): g.update(lead=re.sub(r"\*([^*\n]+)\*([.,:;?!]+)", r"*\1\2*", i["lead"]), leadAt=ms(s.time({"say": i["leadSay"]}, k) if i.get("leadSay") else max(a0 + .5, t - 1.2)))
+                if kind == "term" and i.get("lead") and len(i.get("small", "")) > 16: s.bad.append(f"shot {k + 1}: \"{i['small']}\" runs into the ring; under a figure with a \"lead\" the small line has at most 16 characters here")
                 if i.get("small"): g["small"] = [dict(text=i["small"], at=ms(t + .6))]
                 s.F.append(g); n_ = re.sub(r"[^\d.]", "", i["figure"])
                 if kind == "bill" and sums and n_:
@@ -210,11 +216,11 @@ class Story:
             figs = {f["case"]: f["figure"] for f in s.shots_with_figures(sh)}; num = {c: float(re.sub(r"[^\d.]", "", v)) for c, v in figs.items()}
             for n, (c, v) in enumerate(sorted(figs.items())): big = num[c] == max(num.values()); s.label(s.start[-1] + .9 + .1 * n, e - .6, v, f"top{c}", dx=0, dy=-30, side="mid", leader=False, plate="soft", red=big, size=52 if big else 44, figure=True, quiet=n > 0)
             for j, c in enumerate(cases): s.label(s.start[-1] + .9, e - .5, f"{j + 1} {c['name']}", f"pod{j}", side="mid", leader=False, size=23, maxY=1288, quiet=True)
-        else:
+        elif home == "pair":
             named = plain(" ".join(b.get(q, "") for b in d["buyers"] for q in ("endName", "endIs")))
             if not all(b.get("endName") for b in d["buyers"]): s.bad.append("both buyers need \"endName\" (and \"endIs\" if it helps): in the last shot the two houses are the two answers to the question")
             else: s.bad += [f"the viewer is asked to comment \"{w}\", but neither house is called that at the end (endName, endIs)" for w in re.findall(r"\*([^*]+)\*", ask["comment"]) if not all(any(n.startswith(q) for n in named) for q in plain(w))]
-            for b, track, red in ((d["buyers"][0], "upper", any(a["do"] == "both" for a in s.film_last["acts"])), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
+            for b, track, red in ((d["buyers"][0], "upper", any(a["do"] == "both" and not a.get("paper") for a in s.film_last["acts"])), (d["buyers"][1], "lower", True)): s.label(s.start[-1] + .9, e - .6, b.get("endName", b["name"]), track, sub=b.get("endIs", b["is"]), dx=26, dy=76, leader=False, red=red, maxY=1288)
         H = [h for h in s.H if h["text"]]; hook = d.get("hook", ""); lines = hook.split("\n")
         if len(lines) > 2 or any(len(l.replace("*", "")) > 23 for l in lines) or not hook: s.bad.append("\"hook\" is two lines of at most 23 characters, the words that matter in *stars*")
         s.H.insert(0, dict(text=hook, at=0, out=ms(s.stop[0] - .12), present=True, ulAt=ms(min(s.stop[0] - 1.2, 4.6)))); s.head(e - .55, None, hook, ulAt=99000)

@@ -1,0 +1,408 @@
+{
+ "title": "Two leases, one villa in Thailand",
+ "station": "X-RAY 03 · THAILAND",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+ "bedVolume": 0.16,
+ "tail": 2140,
+ "coverAt": 6110,
+ "display": [
+  [
+   "fifty years",
+   "50 years"
+  ],
+  [
+   "thirty years",
+   "30 years"
+  ],
+  [
+   "three years",
+   "3 years"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Same 50-year lease.\n*30 years. Or 3.*",
+      "at": 0,
+      "out": 6740,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": "First, *the law*",
+      "at": 7280,
+      "out": 9570
+     },
+     {
+      "text": "Lease of immovable\nproperty: *30 years max*",
+      "at": [
+       9720,
+       10680
+      ],
+      "out": 12580
+     },
+     {
+      "text": "A longer term is\n*reduced to 30*",
+      "at": [
+       14920,
+       15240
+      ],
+      "out": 16410
+     },
+     {
+      "text": "Renewed? At most\n*30 years from then*",
+      "at": [
+       16560,
+       18840
+      ],
+      "out": 20980
+     },
+     {
+      "text": "Registered:\n*can run 30 years*",
+      "at": [
+       21520,
+       22800
+      ],
+      "out": 24730
+     },
+     {
+      "text": "The other one:\n*never registered*",
+      "at": [
+       24880,
+       28240
+      ],
+      "out": 29060
+     },
+     {
+      "text": "More than 3 years?\n*Enforceable for 3*",
+      "at": [
+       31920,
+       33920
+      ],
+      "out": 38250
+     },
+     {
+      "text": "Same contract,\n*two outcomes*",
+      "at": [
+       42000,
+       42640
+      ],
+      "out": 44170
+     },
+     {
+      "text": "Thirty years, or three?",
+      "at": 44320,
+      "out": 47700
+     },
+     {
+      "text": "Comment *30* or *3*",
+      "at": 45320,
+      "out": 47700,
+      "top": 412
+     },
+     {
+      "text": "Same 50-year lease.\n*30 years. Or 3.*",
+      "at": 47750,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "50",
+      "at": 13800,
+      "out": 14770,
+      "top": 372,
+      "size": 160,
+      "unit": " years",
+      "small": [
+       {
+        "text": "the contract, an example",
+        "at": 14400
+       }
+      ]
+     },
+     {
+      "text": "3",
+      "at": 39120,
+      "out": 41460,
+      "top": 446,
+      "size": 160,
+      "unit": " years",
+      "lead": "*50* on paper:",
+      "leadAt": 38400,
+      "small": [
+       {
+        "text": "enforceable",
+        "at": 39720
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "LEASE ONE",
+      "track": "upper",
+      "at": 200,
+      "out": 5080,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "LEASE ONE",
+      "track": "upper",
+      "at": 5080,
+      "out": 6740,
+      "sub": "REGISTERED",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "LEASE TWO",
+      "track": "lower",
+      "at": 200,
+      "out": 5840,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "LEASE TWO",
+      "track": "lower",
+      "at": 5840,
+      "out": 6740,
+      "sub": "NOT REGISTERED",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "IF RENEWED",
+      "track": "2.ring",
+      "at": 17880,
+      "out": 20980,
+      "dx": 0,
+      "dy": -50,
+      "side": "mid",
+      "maxY": 1270
+     },
+     {
+      "text": "REGISTERED",
+      "track": "3.dome",
+      "at": 21760,
+      "out": 25080,
+      "dx": 0,
+      "dy": -46,
+      "side": "mid",
+      "maxY": 1225
+     },
+     {
+      "text": "NOT REGISTERED",
+      "track": "3.gap",
+      "at": 28240,
+      "out": 29060,
+      "dx": 0,
+      "dy": -44,
+      "side": "mid",
+      "maxY": 1225,
+      "red": true
+     },
+     {
+      "text": "30 YEARS",
+      "track": "upper",
+      "at": 42480,
+      "out": 47700,
+      "sub": "REGISTERED",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false,
+      "maxY": 1288
+     },
+     {
+      "text": "3 YEARS",
+      "track": "lower",
+      "at": 42480,
+      "out": 47700,
+      "sub": "NOT REGISTERED",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "UNLESS\nREGISTERED",
+      "at": 35760,
+      "out": 38160,
+      "left": 196,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "CIVIL AND COMMERCIAL CODE S.540"
+       },
+       {
+        "n": null,
+        "text": "ENGLISH TEXTS ARE UNOFFICIAL TRANSLATIONS"
+       }
+      ],
+      "at": 8160,
+      "out": 12580,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "CIVIL AND COMMERCIAL CODE S.540"
+       }
+      ],
+      "at": 14000,
+      "out": 20980
+     },
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "CIVIL AND COMMERCIAL CODE S.540"
+       },
+       {
+        "n": 2,
+        "text": "CIVIL AND COMMERCIAL CODE S.538"
+       }
+      ],
+      "at": 22400,
+      "out": 29060,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "CIVIL AND COMMERCIAL CODE S.538"
+       },
+       {
+        "n": null,
+        "text": "THE 50-YEAR CONTRACT IS AN EXAMPLE"
+       }
+      ],
+      "at": 30480,
+      "out": 41460,
+      "y": 1278
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 44420,
+     "out": 47700
+    },
+    "cues": [
+     {
+      "t": 960,
+      "event": "lock"
+     },
+     {
+      "t": 2880,
+      "event": "lock"
+     },
+     {
+      "t": 5080,
+      "event": "land"
+     },
+     {
+      "t": 5840,
+      "event": "land"
+     },
+     {
+      "t": 6960,
+      "event": "camera-move"
+     },
+     {
+      "t": 8880,
+      "event": "zone"
+     },
+     {
+      "t": 12800,
+      "event": "camera-move"
+     },
+     {
+      "t": 13800,
+      "event": "lock"
+     },
+     {
+      "t": 15240,
+      "event": "slice"
+     },
+     {
+      "t": 17880,
+      "event": "tick"
+     },
+     {
+      "t": 21200,
+      "event": "camera-move"
+     },
+     {
+      "t": 21760,
+      "event": "lift"
+     },
+     {
+      "t": 24880,
+      "event": "lift"
+     },
+     {
+      "t": 26080,
+      "event": "verdict-row"
+     },
+     {
+      "t": 28240,
+      "event": "line-draw"
+     },
+     {
+      "t": 29280,
+      "event": "camera-move"
+     },
+     {
+      "t": 30320,
+      "event": "lock"
+     },
+     {
+      "t": 34320,
+      "event": "slice"
+     },
+     {
+      "t": 41580,
+      "event": "lock"
+     },
+     {
+      "t": 41680,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}

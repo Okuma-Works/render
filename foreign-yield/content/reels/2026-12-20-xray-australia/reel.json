@@ -1,0 +1,405 @@
+{
+ "title": "Two homes in Sydney, one off limits",
+ "station": "X-RAY 04 · SYDNEY, FOREIGN BUYER",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+ "bedVolume": 0.16,
+ "tail": 2218,
+ "coverAt": 8174,
+ "display": [
+  [
+   "twenty twenty-five",
+   "2025"
+  ],
+  [
+   "twenty twenty-nine",
+   "2029"
+  ],
+  [
+   "a hundred and eighty-three days",
+   "183 days"
+  ],
+  [
+   "thirty days",
+   "30 days"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Two homes in Sydney.\nOne is *generally banned*",
+      "at": 0,
+      "out": 8804,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": "From 1 April 2025\nto *30 June 2029*",
+      "at": [
+       10770,
+       12650
+      ],
+      "out": 15140
+     },
+     {
+      "text": "Generally banned:\n*existing homes*",
+      "at": [
+       15290,
+       17450
+      ],
+      "out": 20048
+     },
+     {
+      "text": "Temporary residents and\n*foreign-owned companies*",
+      "at": 20198,
+      "out": 22733
+     },
+     {
+      "text": "But *not everyone*",
+      "at": 23273,
+      "out": 24524
+     },
+     {
+      "text": "Permanent visa holders:\n*no approval needed*",
+      "at": 24674,
+      "out": 26164
+     },
+     {
+      "text": "Eligible NZ citizens:\n*no approval needed*",
+      "at": 26314,
+      "out": 30319
+     },
+     {
+      "text": "The new home:\n*yours, with approval*",
+      "at": [
+       30859,
+       32692
+      ],
+      "out": 33663
+     },
+     {
+      "text": "Now leave it\n*empty*",
+      "at": 33813,
+      "out": 35383
+     },
+     {
+      "text": "*Double* the original\napplication fee",
+      "at": 42093,
+      "out": 43753
+     },
+     {
+      "text": "Lived in: you\nor *a relative*",
+      "at": [
+       44293,
+       45773
+      ],
+      "out": 46783
+     },
+     {
+      "text": "Let: a lease of\n*30 days or more*",
+      "at": [
+       46933,
+       47813
+      ],
+      "out": 50968
+     },
+     {
+      "text": "The new home\nhas *its own rule*",
+      "at": 51508,
+      "out": 55272
+     },
+     {
+      "text": "The ban, or the fee?",
+      "at": 55422,
+      "out": 58800
+     },
+     {
+      "text": "Comment *ban* or *fee*",
+      "at": 56422,
+      "out": 58800,
+      "top": 412
+     },
+     {
+      "text": "Two homes in Sydney.\nOne is *generally banned*",
+      "at": 58850,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "12",
+      "at": 35533,
+      "out": 36743,
+      "top": 372,
+      "size": 160,
+      "unit": " months",
+      "small": [
+       {
+        "text": "one vacancy year",
+        "at": 36133
+       }
+      ]
+     },
+     {
+      "text": "183",
+      "at": 38293,
+      "out": 41943,
+      "top": 446,
+      "size": 160,
+      "unit": " days",
+      "lead": "Lived in or let *under*",
+      "leadAt": 36893
+     }
+    ],
+    "labels": [
+     {
+      "text": "NEW HOME",
+      "track": "upper",
+      "at": 200,
+      "out": 5411,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "NEW HOME",
+      "track": "upper",
+      "at": 5411,
+      "out": 8804,
+      "sub": "OPEN, WITH APPROVAL",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "EXISTING HOME",
+      "track": "lower",
+      "at": 200,
+      "out": 7706,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "EXISTING HOME",
+      "track": "lower",
+      "at": 7706,
+      "out": 8804,
+      "sub": "GENERALLY BANNED",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "SYDNEY",
+      "track": "1.pin0",
+      "at": 9934,
+      "out": 22733,
+      "dx": 34,
+      "dy": -30
+     },
+     {
+      "text": "EXISTING HOME TOO",
+      "track": "2.roof",
+      "at": 29234,
+      "out": 30319,
+      "dx": 0,
+      "dy": -70,
+      "side": "mid",
+      "maxY": 1270
+     },
+     {
+      "text": "UNDER 30 DAYS: NOT COUNTED",
+      "track": "4.coins",
+      "at": 49320,
+      "out": 50968,
+      "dx": 30,
+      "dy": -60,
+      "side": "left",
+      "maxY": 1270,
+      "red": true
+     },
+     {
+      "text": "THE FEE",
+      "track": "upper",
+      "at": 51988,
+      "out": 58800,
+      "sub": "NEW HOME, LEFT EMPTY",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false,
+      "maxY": 1288
+     },
+     {
+      "text": "THE BAN",
+      "track": "lower",
+      "at": 51988,
+      "out": 58800,
+      "sub": "EXISTING HOME",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "VACANCY\nFEE",
+      "at": 40813,
+      "out": 43213,
+      "left": 263,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "FOREIGN INVESTMENT GUIDANCE NOTE 6, SEC. E"
+       },
+       {
+        "n": null,
+        "text": "GOVERNMENT POLICY, APPLIED THROUGH APPROVAL"
+       }
+      ],
+      "at": 10224,
+      "out": 22733,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "FOREIGN INVESTMENT GUIDANCE NOTE 6"
+       }
+      ],
+      "at": 24153,
+      "out": 30319
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "FOREIGN ACQ. AND TAKEOVERS ACT, S 115C"
+       },
+       {
+        "n": 4,
+        "text": "GUIDANCE NOTE 10, SEC. G"
+       }
+      ],
+      "at": 31739,
+      "out": 43753,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 5,
+        "text": "FOREIGN INVESTMENT GUIDANCE NOTE 6, SEC. J"
+       }
+      ],
+      "at": 45173,
+      "out": 50968
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 55522,
+     "out": 58800
+    },
+    "cues": [
+     {
+      "t": 0,
+      "event": "lock"
+     },
+     {
+      "t": 2691,
+      "event": "lock"
+     },
+     {
+      "t": 5411,
+      "event": "land"
+     },
+     {
+      "t": 7706,
+      "event": "land"
+     },
+     {
+      "t": 9024,
+      "event": "camera-move"
+     },
+     {
+      "t": 9584,
+      "event": "lock"
+     },
+     {
+      "t": 18570,
+      "event": "zone"
+     },
+     {
+      "t": 22953,
+      "event": "camera-move"
+     },
+     {
+      "t": 27794,
+      "event": "land"
+     },
+     {
+      "t": 29234,
+      "event": "lock"
+     },
+     {
+      "t": 30539,
+      "event": "camera-move"
+     },
+     {
+      "t": 35533,
+      "event": "lock"
+     },
+     {
+      "t": 37933,
+      "event": "tick"
+     },
+     {
+      "t": 43973,
+      "event": "camera-move"
+     },
+     {
+      "t": 45253,
+      "event": "verdict-row"
+     },
+     {
+      "t": 47813,
+      "event": "tick"
+     },
+     {
+      "t": 51188,
+      "event": "camera-move"
+     },
+     {
+      "t": 53662,
+      "event": "lock"
+     }
+    ]
+   }
+  }
+ ]
+}

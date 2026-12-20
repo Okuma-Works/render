@@ -1,0 +1,109 @@
+{
+ "end": 59.4,
+ "pct": 1,
+ "cases": 0,
+ "shots": [
+  {
+   "set": "pair",
+   "from": 0.0,
+   "to": 8.924,
+   "acts": [
+    {
+     "do": "same",
+     "at": 0
+    },
+    {
+     "do": "same",
+     "at": 2.691
+    },
+    {
+     "do": "deed",
+     "at": 5.411
+    },
+    {
+     "do": "none",
+     "at": 7.706
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 8.924,
+   "to": 22.853,
+   "acts": [
+    {
+     "do": "pin",
+     "at": 9.584,
+     "place": "Sydney",
+     "lonlat": [
+      151.21,
+      -33.87
+     ]
+    },
+    {
+     "do": "all",
+     "at": 18.57
+    }
+   ],
+   "country": "AUS",
+   "zone": null
+  },
+  {
+   "set": "house",
+   "from": 22.853,
+   "to": 30.439,
+   "acts": [
+    {
+     "do": "deed",
+     "at": 27.794
+    },
+    {
+     "do": "key",
+     "at": 29.234
+    }
+   ]
+  },
+  {
+   "set": "term",
+   "from": 30.439,
+   "to": 43.873,
+   "acts": [
+    {
+     "do": "years",
+     "at": 35.533,
+     "n": 12
+    },
+    {
+     "do": "out",
+     "at": 37.933
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 43.873,
+   "to": 51.088,
+   "acts": [
+    {
+     "do": "rooms",
+     "at": 45.253
+    },
+    {
+     "do": "rent",
+     "at": 47.813
+    }
+   ]
+  },
+  {
+   "set": "pair",
+   "from": 51.088,
+   "to": 59.4,
+   "acts": [
+    {
+     "do": "same",
+     "at": 53.662
+    }
+   ]
+  }
+ ]
+}

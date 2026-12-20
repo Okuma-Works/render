@@ -1,0 +1,135 @@
+{
+ "end": 55.6,
+ "pct": 1,
+ "cases": 0,
+ "shots": [
+  {
+   "set": "pair",
+   "from": 0.0,
+   "to": 5.02,
+   "acts": [
+    {
+     "do": "same",
+     "at": 1.08
+    },
+    {
+     "do": "deed",
+     "at": 2.96
+    },
+    {
+     "do": "none",
+     "at": 4.16
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 5.02,
+   "to": 9.34,
+   "acts": [
+    {
+     "do": "pin",
+     "at": 5.44,
+     "place": "Bali",
+     "lonlat": [
+      115.19,
+      -8.41
+     ]
+    },
+    {
+     "do": "all",
+     "at": 8.24
+    }
+   ],
+   "country": "IDN",
+   "zone": null
+  },
+  {
+   "set": "house",
+   "from": 9.34,
+   "to": 16.7,
+   "acts": [
+    {
+     "do": "red",
+     "at": 9.76
+    },
+    {
+     "do": "gap",
+     "at": 10.64
+    },
+    {
+     "do": "deed",
+     "at": 11.56
+    },
+    {
+     "do": "tear",
+     "at": 15.28
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 16.7,
+   "to": 28.62,
+   "acts": [
+    {
+     "do": "rooms",
+     "at": 19.36
+    },
+    {
+     "do": "key",
+     "at": 26.24
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "term",
+   "from": 28.62,
+   "to": 36.98,
+   "acts": [
+    {
+     "do": "years",
+     "at": 29.04,
+     "n": 30
+    },
+    {
+     "do": "out",
+     "at": 30.48
+    },
+    {
+     "do": "again",
+     "at": 34.72,
+     "n": 20
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 36.98,
+   "to": 44.54,
+   "acts": [
+    {
+     "do": "gap",
+     "at": 39.44
+    },
+    {
+     "do": "deed",
+     "at": 42.0
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "pair",
+   "from": 44.54,
+   "to": 55.6,
+   "acts": [
+    {
+     "do": "both",
+     "at": 44.54
+    }
+   ]
+  }
+ ]
+}
