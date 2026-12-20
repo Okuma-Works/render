@@ -14,6 +14,8 @@ SOUND = {"add": "land", "take": "lift", "bar": "slice", "price": "line-draw", "r
 # where a name sits beside the part it belongs to: dx, dy, side
 SPOT = {"gap": (0, -44, "mid"), "deed": (0, -40, "mid"), "dome": (0, -46, "mid"), "coins": (30, -60, "left"), "key": (0, -70, "mid"), "land": (26, 62, "right"), "roof": (0, -70, "mid"), "door": (0, -60, "mid"), "country": (0, 0, "mid"), "price": (-40, -40, "mid"), "top": (-40, -60, "left"), "ring": (0, -50, "mid")}
 LEAVES = {"dome": "lift", "deed": "tear", "gap": "deed"}                   # a name goes with the part it belongs to
+LIMIT = 59.5                                                # seconds a reel may last
+PACE = 1.19                                                 # the voice (Michael, eleven_v4) against the times guessed from the words; measured on nine reels
 CALM = 3.2                                                  # longest stretch, in seconds, with nothing new on screen
 ms = lambda s: round(s * 1000)
 plain = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("’", "'")).split()
@@ -25,8 +27,8 @@ def words(folder, guess):
     if guess:
         out, t = [], 0.0
         for w in text.split():
-            d = .05 + .042 * len(w)
-            out += [(p, t, t + d) for p in plain(w)]; t += d + (.42 if w[-1] in ".?!" else .16 if w[-1] in ",:;" else .02)
+            d = PACE * (.05 + .042 * len(w))
+            out += [(p, t, t + d) for p in plain(w)]; t += d + PACE * (.42 if w[-1] in ".?!" else .16 if w[-1] in ",:;" else .02)
         return out
     a = json.load(open(os.path.join(folder, "alignment.json"), encoding="utf-8")); c, s, e = a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]
     out, i = [], 0
@@ -83,7 +85,7 @@ class Story:
         said = s.W[-1][2]; ask = d.get("ask") or {}
         q = s.time({"say": ask.get("question", "")}, len(sh) - 1, False) if s.find(ask.get("question", ""), *s.span[-1]) else said - 1.6
         s.ask = q; s.end = round(math.ceil((max(said + 2.1, q + 3.9)) * 10) / 10, 2); s.stop = s.start[1:] + [s.end]
-        if s.end > 59.5: s.bad.append(f"the reel would last {s.end:.0f} seconds; 59 is the limit, so cut words")
+        if s.end > LIMIT: s.bad.append(f"the reel would last {s.end:.0f} seconds; 59 is the limit, so cut words")
         price, cur = 0, ""
         if home == "row":
             m = re.fullmatch(r"(\D*)([\d,]+)(\D*)", str(d.get("price", "")).strip())
