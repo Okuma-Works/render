@@ -230,7 +230,7 @@ def balloon_state(t):
     for a, do, m in S["ev"]:
         if a > t: break
         if do in ("go", "none"): left, how = (a, do); h = h * (1 - on(t, a + .05, .55, lambda v: clamp(v) ** 2)) if do == "go" else 0; bare = foot = 0
-        elif do == "pop": left, how = a, do; h = h * (1 - on(t, a + .45, .75, lambda v: clamp(v) ** 2)); foot *= 1 - on(t, a, .3)
+        elif do == "pop": left, how = a, do; h = h * (1 - on(t, a + .45, .75, lambda v: clamp(v) ** 2)); foot *= 1 - on(t, a, .3); bare *= 1 - on(t, a + .95, .25)      # the house lands on the grass: the end is the beginning again
         elif do == "fill": came, left, n, how = (came if how is None else []) + [(a, m)], 1e9, m, None; low = mix(low if len(came) > 1 else S["low"][m], S["low"][m], io((t - a) / .9)); h = mix(h, 2.6 if 20 < m < 200 else 0, io((t - a - .55) / 1.1))       # a few are not enough
         elif do == "rise": h = mix(h, 118, clamp((t - a) / 3.4) ** 2 * (3 - 2 * clamp((t - a) / 3.4)))
         elif do == "away": h = mix(h, 12, io((t - a) / 1.9)); foot = on(t, a + .5, .5)
@@ -267,7 +267,7 @@ def update_balloons(t, home, win, reset, tr):
     S["pers"].gain = home * span(t, o - .1, back + .8, .5, .5); S["tall"].gain = home * span(t, o + .7, back + .1, .3, .3)
     S["scale"].gain = home * span(t, back, SHOTS[1]["to"] + 1, .6, .5) if ones or back < 1e8 else 0
     for c in S["clouds"]: c.gain = home * clamp((t - back) / .4) if t < SHOTS[1]["to"] + 1 else 0
-    S["foot"].gain = home * foot; S["grass"].gain = home * bare * (1 if how != "pop" else 1 - on(t, left + .95, .25)); S["grass"].put(size=(1, 1, max(.02, bare)))
+    S["foot"].gain = home * foot; S["grass"].gain = home * bare; S["grass"].put(size=(1, 1, max(.02, bare)))
     for k, s in enumerate(SHOTS):
         if s["set"] == "balloons": tr[f"{k}.balloon"] = tr["one"]; tr[f"{k}.roof"] = (-1.5, 0, h + 6.4); tr[f"{k}.land"] = (-9, -10, -3.2)
 NEAR = ((0, 0, 12.5), 144, 27, 9)
