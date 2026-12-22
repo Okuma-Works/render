@@ -1,0 +1,90 @@
+{
+ "end": 52.3,
+ "pct": 1,
+ "cases": 2,
+ "shots": [
+  {
+   "set": "row",
+   "from": 0.0,
+   "to": 9.34,
+   "acts": [
+    {
+     "do": "name",
+     "at": 3.12
+    },
+    {
+     "do": "name",
+     "at": 3.54
+    },
+    {
+     "do": "ask",
+     "at": 7.36
+    }
+   ]
+  },
+  {
+   "set": "bill",
+   "from": 9.34,
+   "to": 17.98,
+   "acts": [
+    {
+     "do": "price",
+     "at": 12.8
+    }
+   ],
+   "case": 0
+  },
+  {
+   "set": "bill",
+   "from": 17.98,
+   "to": 27.26,
+   "acts": [
+    {
+     "do": "take",
+     "at": 22.12,
+     "blocks": 15.0
+    },
+    {
+     "do": "price",
+     "at": 26.32
+    }
+   ],
+   "case": 1,
+   "figure": "$45,000"
+  },
+  {
+   "set": "country",
+   "from": 27.26,
+   "to": 33.34,
+   "acts": [
+    {
+     "do": "all",
+     "at": 28.2
+    }
+   ],
+   "country": "USA",
+   "zone": null
+  },
+  {
+   "set": "house",
+   "from": 33.34,
+   "to": 47.5,
+   "acts": [
+    {
+     "do": "key",
+     "at": 42.32
+    },
+    {
+     "do": "rooms",
+     "at": 46.0
+    }
+   ]
+  },
+  {
+   "set": "row",
+   "from": 47.5,
+   "to": 52.3,
+   "acts": []
+  }
+ ]
+}

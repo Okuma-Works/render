@@ -1,0 +1,451 @@
+{
+ "title": "X-ray: the same US$300,000 house, sold twice",
+ "station": "WHAT IF? 02 · UNITED STATES",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+ "bedVolume": 0.16,
+ "tail": 2140,
+ "coverAt": 8590,
+ "display": [
+  [
+   "three hundred thousand dollars",
+   "$300,000"
+  ],
+  [
+   "three hundred thousand",
+   "$300,000"
+  ],
+  [
+   "zero",
+   "$0"
+  ],
+  [
+   "fifteen percent",
+   "15%"
+  ],
+  [
+   "Forty-five thousand dollars",
+   "$45,000"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Same $300,000 house.\n*$0 or $45,000 held back*",
+      "at": 0,
+      "out": 9220,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": null,
+      "at": 9590,
+      "out": 17860,
+      "kicker": "1 · BUYER WILL LIVE IN IT"
+     },
+     {
+      "text": "Buyer 1 plans\n*to live in it*",
+      "at": [
+       9760,
+       11120
+      ],
+      "out": 11850,
+      "top": 366
+     },
+     {
+      "text": "Price: *$300,000\nor less*",
+      "at": 12000,
+      "out": 14730,
+      "top": 366
+     },
+     {
+      "text": null,
+      "at": 18230,
+      "out": 27140,
+      "kicker": "2 · BUYER WON'T LIVE IN IT"
+     },
+     {
+      "text": "Buyer 2 won't\n*live in it*",
+      "at": [
+       18400,
+       19600
+      ],
+      "out": 20410,
+      "top": 366
+     },
+     {
+      "text": "The buyer generally\nholds back *15%*",
+      "at": [
+       20560,
+       22120
+      ],
+      "out": 24010,
+      "top": 366
+     },
+     {
+      "text": "Sent to *the IRS*",
+      "at": 27680,
+      "out": 29930
+     },
+     {
+      "text": "You can ask for\n*less, or none*",
+      "at": [
+       30080,
+       32187
+      ],
+      "out": 33220
+     },
+     {
+      "text": "So what made\n*the difference?*",
+      "at": 33760,
+      "out": 35610
+     },
+     {
+      "text": "Not of your profit.\n*Of the price.*",
+      "at": [
+       35760,
+       38240
+      ],
+      "out": 41130
+     },
+     {
+      "text": "Same seller, house\nand *price*",
+      "at": 41280,
+      "out": 44330
+     },
+     {
+      "text": "What the buyer\n*plans to do*",
+      "at": [
+       44480,
+       46000
+      ],
+      "out": 47380
+     },
+     {
+      "text": "Which buyer would you rather sell to?",
+      "at": 47920,
+      "out": 51700
+     },
+     {
+      "text": "Comment *1* or *2*",
+      "at": 48920,
+      "out": 51700,
+      "top": 412
+     },
+     {
+      "text": "Same $300,000 house.\n*$0 or $45,000 held back*",
+      "at": 51750,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "$300,000",
+      "at": 5120,
+      "out": 9220,
+      "top": 446,
+      "size": 160,
+      "lead": "Both pay:",
+      "leadAt": 4320
+     },
+     {
+      "text": "$0",
+      "at": 15440,
+      "out": 17860,
+      "top": 446,
+      "size": 160,
+      "lead": "Held back:",
+      "leadAt": 14880
+     },
+     {
+      "text": "$45,000",
+      "at": 24160,
+      "out": 27140,
+      "top": 446,
+      "size": 160,
+      "lead": "*15%* of the price:",
+      "leadAt": 24160
+     }
+    ],
+    "labels": [
+     {
+      "text": "1 WILL LIVE IN IT",
+      "track": "pod0",
+      "at": 3120,
+      "out": 9220,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1388
+     },
+     {
+      "text": "2 WON'T LIVE IN IT",
+      "track": "pod1",
+      "at": 3540,
+      "out": 9220,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1388
+     },
+     {
+      "text": "ONE BLOCK = $3,000",
+      "track": "base0",
+      "at": 700,
+      "out": 3020,
+      "dx": -40,
+      "dy": 70,
+      "side": "right"
+     },
+     {
+      "text": "?",
+      "track": "cap0",
+      "at": 7360,
+      "out": 9220,
+      "dx": 0,
+      "dy": 72,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "?",
+      "track": "cap1",
+      "at": 7520,
+      "out": 9220,
+      "dx": 0,
+      "dy": 72,
+      "side": "mid",
+      "leader": false,
+      "plate": false,
+      "red": true,
+      "size": 72,
+      "figure": true
+     },
+     {
+      "text": "15%",
+      "track": "seg1.0",
+      "at": 23520,
+      "out": 27140,
+      "dx": -52,
+      "side": "left",
+      "red": true,
+      "sub": "HELD BACK"
+     },
+     {
+      "text": "FORMS 8288",
+      "track": "3.country",
+      "at": 28600,
+      "out": 33220,
+      "dx": 0,
+      "dy": 0,
+      "side": "mid",
+      "maxY": 1225
+     },
+     {
+      "text": "THE BUYER'S PLAN",
+      "track": "4.roof",
+      "at": 46400,
+      "out": 47380,
+      "dx": 0,
+      "dy": -70,
+      "side": "mid",
+      "maxY": 1270
+     },
+     {
+      "text": "$0",
+      "track": "top0",
+      "at": 48400,
+      "out": 51700,
+      "dx": 0,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": "soft",
+      "red": false,
+      "size": 44,
+      "figure": true,
+      "quiet": false
+     },
+     {
+      "text": "$45,000",
+      "track": "top1",
+      "at": 48500,
+      "out": 51700,
+      "dx": 0,
+      "dy": -30,
+      "side": "mid",
+      "leader": false,
+      "plate": "soft",
+      "red": true,
+      "size": 52,
+      "figure": true,
+      "quiet": true
+     },
+     {
+      "text": "1 WILL LIVE IN IT",
+      "track": "pod0",
+      "at": 48400,
+      "out": 51800,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1288,
+      "quiet": true
+     },
+     {
+      "text": "2 WON'T LIVE IN IT",
+      "track": "pod1",
+      "at": 48400,
+      "out": 51800,
+      "side": "mid",
+      "leader": false,
+      "size": 23,
+      "maxY": 1288,
+      "quiet": true
+     }
+    ],
+    "chips": [],
+    "stamps": [],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "26 U.S.C. 1445(b)(5) · IRS, FIRPTA"
+       }
+      ],
+      "at": 10640,
+      "out": 17860
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "26 U.S.C. 1445(a) · IRS, FIRPTA WITHHOLDING"
+       }
+      ],
+      "at": 19280,
+      "out": 27140
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "IRS, FIRPTA WITHHOLDING · FORMS 8288, 8288-B"
+       },
+       {
+        "n": null,
+        "text": "HELD BACK AT THE SALE"
+       }
+      ],
+      "at": 28560,
+      "out": 33220,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 4,
+        "text": "26 U.S.C. 1445(a), (b)(5)"
+       }
+      ],
+      "at": 34640,
+      "out": 47380
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 48020,
+     "out": 51700
+    },
+    "cues": [
+     {
+      "t": 3120,
+      "event": "tick"
+     },
+     {
+      "t": 3540,
+      "event": "tick"
+     },
+     {
+      "t": 7360,
+      "event": "lock"
+     },
+     {
+      "t": 9440,
+      "event": "camera-move"
+     },
+     {
+      "t": 12800,
+      "event": "line-draw"
+     },
+     {
+      "t": 18080,
+      "event": "camera-move"
+     },
+     {
+      "t": 22120,
+      "event": "lift"
+     },
+     {
+      "t": 22170,
+      "event": "land"
+     },
+     {
+      "t": 22470,
+      "event": "land"
+     },
+     {
+      "t": 22770,
+      "event": "land"
+     },
+     {
+      "t": 23070,
+      "event": "land"
+     },
+     {
+      "t": 26320,
+      "event": "line-draw"
+     },
+     {
+      "t": 27360,
+      "event": "camera-move"
+     },
+     {
+      "t": 28200,
+      "event": "zone"
+     },
+     {
+      "t": 33440,
+      "event": "camera-move"
+     },
+     {
+      "t": 42320,
+      "event": "lock"
+     },
+     {
+      "t": 46000,
+      "event": "verdict-row"
+     },
+     {
+      "t": 47600,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}
