@@ -149,15 +149,6 @@
     ],
     "figures": [
      {
-      "text": "$300,000",
-      "at": 5120,
-      "out": 9220,
-      "top": 446,
-      "size": 160,
-      "lead": "Both pay:",
-      "leadAt": 4320
-     },
-     {
       "text": "$0",
       "at": 15440,
       "out": 17860,
@@ -209,7 +200,7 @@
      {
       "text": "?",
       "track": "cap0",
-      "at": 7360,
+      "at": 6320,
       "out": 9220,
       "dx": 0,
       "dy": 72,
@@ -223,7 +214,7 @@
      {
       "text": "?",
       "track": "cap1",
-      "at": 7520,
+      "at": 6480,
       "out": 9220,
       "dx": 0,
       "dy": 72,
@@ -334,7 +325,7 @@
       "sources": [
        {
         "n": 2,
-        "text": "26 U.S.C. 1445(a) · IRS, FIRPTA WITHHOLDING"
+        "text": "26 U.S.C. 1445(a) · IRS, FIRPTA"
        }
       ],
       "at": 19280,
@@ -344,7 +335,7 @@
       "sources": [
        {
         "n": 3,
-        "text": "IRS, FIRPTA WITHHOLDING · FORMS 8288, 8288-B"
+        "text": "IRS · FORMS 8288, 8288-B"
        },
        {
         "n": null,
@@ -381,7 +372,7 @@
       "event": "tick"
      },
      {
-      "t": 7360,
+      "t": 6320,
       "event": "lock"
      },
      {
