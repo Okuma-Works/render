@@ -1,0 +1,404 @@
+{
+ "title": "X-ray: two cheap homes in Japan",
+ "station": "X-RAY 06 · JAPAN",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+ "bedVolume": 0.16,
+ "tail": 2760,
+ "coverAt": 6225,
+ "display": [
+  [
+   "twenty twenty-three",
+   "2023"
+  ],
+  [
+   "nine million",
+   "9 million"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Two old homes in Japan.\n*One has a catch.*",
+      "at": 0,
+      "out": 6855,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": "Empty homes\n*aren't rare*",
+      "at": 7395,
+      "out": 9565
+     },
+     {
+      "text": "*13.8%* of all\nhomes in Japan",
+      "at": 13635,
+      "out": 15495
+     },
+     {
+      "text": "Can a foreigner\nbuy *the first one?*",
+      "at": 16035,
+      "out": 18605
+     },
+     {
+      "text": "Foreigners enjoy\n*private rights*",
+      "at": 18755,
+      "out": 21885
+     },
+     {
+      "text": "Unless a law or\n*treaty prohibits it*",
+      "at": 22035,
+      "out": 24525
+     },
+     {
+      "text": "Owners can\n*live abroad*",
+      "at": [
+       24675,
+       28115
+      ],
+      "out": 29204
+     },
+     {
+      "text": "Now the\n*second home*",
+      "at": 29744,
+      "out": 35034
+     },
+     {
+      "text": "Agricultural Committee:\n*permission needed*",
+      "at": 35184,
+      "out": 37114
+     },
+     {
+      "text": "And *without it?*",
+      "at": 37264,
+      "out": 39524
+     },
+     {
+      "text": "Is that rule about\n*being foreign?*",
+      "at": 40064,
+      "out": 46195
+     },
+     {
+      "text": "If your household won't\n*regularly farm it*",
+      "at": 46345,
+      "out": 52180
+     },
+     {
+      "text": "The house plot,\nor *the field?*",
+      "at": [
+       52720,
+       54400
+      ],
+      "out": 55290
+     },
+     {
+      "text": "Which would you pick?",
+      "at": 55440,
+      "out": 58800
+     },
+     {
+      "text": "Comment *plot* or *field*",
+      "at": 56440,
+      "out": 58800,
+      "top": 412
+     },
+     {
+      "text": "Two old homes in Japan.\n*One has a catch.*",
+      "at": 58850,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "9 million",
+      "at": 12035,
+      "out": 13485,
+      "top": 446,
+      "size": 160,
+      "lead": "Vacant homes, *2023:*",
+      "leadAt": 9715,
+      "small": [
+       {
+        "text": "9,002,000 counted",
+        "at": 12635
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "HOUSE PLOT",
+      "track": "upper",
+      "at": 200,
+      "out": 2927,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "HOUSE PLOT",
+      "track": "upper",
+      "at": 2927,
+      "out": 6855,
+      "sub": "YOU CAN OWN IT",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "WITH A FIELD",
+      "track": "lower",
+      "at": 200,
+      "out": 4447,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "WITH A FIELD",
+      "track": "lower",
+      "at": 4447,
+      "out": 6855,
+      "sub": "FIELD NEEDS PERMISSION",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "FARMLAND",
+      "track": "3.land",
+      "at": 31824,
+      "out": 39524,
+      "dx": 26,
+      "dy": 62,
+      "side": "right",
+      "maxY": 1225,
+      "red": true
+     },
+     {
+      "text": "TRANSFER",
+      "track": "3.deed",
+      "at": 33264,
+      "out": 39224,
+      "dx": 0,
+      "dy": -40,
+      "side": "mid",
+      "maxY": 1225
+     },
+     {
+      "text": "NO NATIONALITY CONDITION",
+      "track": "4.land",
+      "at": 44984,
+      "out": 52180,
+      "dx": 26,
+      "dy": 62,
+      "side": "right",
+      "maxY": 1270
+     },
+     {
+      "text": "NO PERMISSION",
+      "track": "4.gap",
+      "at": 51625,
+      "out": 52180,
+      "dx": 0,
+      "dy": -44,
+      "side": "mid",
+      "maxY": 1270,
+      "red": true
+     },
+     {
+      "text": "THE HOUSE PLOT",
+      "track": "upper",
+      "at": 53200,
+      "out": 58800,
+      "sub": "HOUSE AND ITS LAND",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false,
+      "maxY": 1288
+     },
+     {
+      "text": "THE FIELD",
+      "track": "lower",
+      "at": 53200,
+      "out": 58800,
+      "sub": "NEEDS THE COMMITTEE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "NO EFFECT",
+      "at": 39024,
+      "out": 39524,
+      "left": 233,
+      "top": 860,
+      "size": 52
+     },
+     {
+      "text": "ART. 3: NO CONDITION\nON NATIONALITY",
+      "at": 42944,
+      "out": 45344,
+      "left": 80,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "STATISTICS BUREAU OF JAPAN, 2023 SURVEY"
+       }
+      ],
+      "at": 8275,
+      "out": 15495
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "CIVIL CODE ART. 3(2)"
+       },
+       {
+        "n": 3,
+        "text": "FUKUOKA CITY, ENGLISH FAQ"
+       }
+      ],
+      "at": 16915,
+      "out": 29204,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 4,
+        "text": "AGRICULTURAL LAND ACT ART. 3(1), (6)"
+       },
+       {
+        "n": null,
+        "text": "LISTED EXCEPTIONS IN ART. 3(1)"
+       }
+      ],
+      "at": 30624,
+      "out": 39524,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 5,
+        "text": "AGRICULTURAL LAND ACT ART. 3(2)"
+       }
+      ],
+      "at": 40944,
+      "out": 52180
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 55540,
+     "out": 58800
+    },
+    "cues": [
+     {
+      "t": 0,
+      "event": "lock"
+     },
+     {
+      "t": 2927,
+      "event": "land"
+     },
+     {
+      "t": 4447,
+      "event": "land"
+     },
+     {
+      "t": 5644,
+      "event": "lock"
+     },
+     {
+      "t": 7075,
+      "event": "camera-move"
+     },
+     {
+      "t": 15715,
+      "event": "camera-move"
+     },
+     {
+      "t": 20675,
+      "event": "land"
+     },
+     {
+      "t": 26035,
+      "event": "lock"
+     },
+     {
+      "t": 29424,
+      "event": "camera-move"
+     },
+     {
+      "t": 31824,
+      "event": "zone"
+     },
+     {
+      "t": 33104,
+      "event": "land"
+     },
+     {
+      "t": 39024,
+      "event": "slice"
+     },
+     {
+      "t": 39744,
+      "event": "camera-move"
+     },
+     {
+      "t": 49305,
+      "event": "verdict-row"
+     },
+     {
+      "t": 51625,
+      "event": "line-draw"
+     },
+     {
+      "t": 52400,
+      "event": "camera-move"
+     },
+     {
+      "t": 52720,
+      "event": "lock"
+     },
+     {
+      "t": 53120,
+      "event": "land"
+     },
+     {
+      "t": 54400,
+      "event": "land"
+     }
+    ]
+   }
+  }
+ ]
+}

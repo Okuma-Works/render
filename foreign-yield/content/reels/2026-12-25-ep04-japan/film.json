@@ -1,0 +1,108 @@
+{
+ "end": 59.4,
+ "pct": 1,
+ "cases": 0,
+ "shots": [
+  {
+   "set": "pair",
+   "from": 0.0,
+   "to": 6.975,
+   "acts": [
+    {
+     "do": "same",
+     "at": 0
+    },
+    {
+     "do": "deed",
+     "at": 2.927
+    },
+    {
+     "do": "none",
+     "at": 4.447
+    },
+    {
+     "do": "same",
+     "at": 5.644
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 6.975,
+   "to": 15.615,
+   "acts": [],
+   "country": "JPN",
+   "zone": null
+  },
+  {
+   "set": "house",
+   "from": 15.615,
+   "to": 29.324,
+   "acts": [
+    {
+     "do": "deed",
+     "at": 20.675
+    },
+    {
+     "do": "key",
+     "at": 26.035
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 29.324,
+   "to": 39.644,
+   "acts": [
+    {
+     "do": "red",
+     "at": 31.824
+    },
+    {
+     "do": "deed",
+     "at": 33.104
+    },
+    {
+     "do": "tear",
+     "at": 39.024
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "house",
+   "from": 39.644,
+   "to": 52.3,
+   "acts": [
+    {
+     "do": "rooms",
+     "at": 49.305
+    },
+    {
+     "do": "gap",
+     "at": 51.625
+    }
+   ],
+   "ground": "red"
+  },
+  {
+   "set": "pair",
+   "from": 52.3,
+   "to": 59.4,
+   "acts": [
+    {
+     "do": "same",
+     "at": 52.72
+    },
+    {
+     "do": "deed",
+     "at": 53.12
+    },
+    {
+     "do": "none",
+     "at": 54.4
+    }
+   ]
+  }
+ ]
+}
