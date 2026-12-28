@@ -126,23 +126,26 @@ def arrival(g, j):
 
 def update_row(t, home, win, reset, tr):
     asks = min([a["at"] for a in SHOTS[0]["acts"] if a["do"] == "ask"], default=1e9); names = [a["at"] for a in SHOTS[0]["acts"] if a["do"] == "name"]
+    pre = 1 - on(t, SHOTS[0]["to"] - .1, .6, io); reset = 0      # every bill stands from the first frame, as in the last one, and lifts away when the first is counted: towers of different heights are the reason to stay (2026-12-28)
     for i in range(N):
         k = S["kind"].get(i); f = max(home, win(k)) if k is not None else home; g = growth(i); x, y, z = AT[i]
         S["floor"][i].gain = S["pal"][i].gain = S["base"][i].gain = f
         S["base"][i].put(size=1 + .05 * sum(math.exp(-((t - a) / .16) ** 2) for a in names[i:i + 1])); layers(S["house"][i], f)
         S["slots"][i].gain = f * (mix(.6, .95, home) + .3 * math.exp(-((t - asks - .12 * i) / .3) ** 2))
+        hop = .55 * math.exp(-((t - .3 - .14 * i) / .13) ** 2)      # in the first second each bill hops once, one after the other
         for j, b in enumerate(S["tower"][i]):
             a = arrival(g, j)
             if a is None: b.gain = 0; continue
             q = on(t, a - .22, .30, lambda v: clamp(v) ** 2); b.gain = f * (1 if t > a - .22 else 0) * clamp((t - a + .22) / .1) * (1 - reset)
             b.put((TW[0], TW[1], j * BZ + (1 - q) * 5 + reset * 2), (1, 1, max(.02, clamp(height(g, t) - j) if t > a else min(1, g[-1][2] - j))))
+            if pre > 0 and t < a - .22: b.gain = f * pre; b.put((TW[0], TW[1], j * BZ + (1 - pre) * 2 + hop), (1, 1, max(.02, min(1, g[-1][2] - j))))
         top = height(g, t); m = S["held"][i]
         if m:                                               # out of the price itself, one by one
             at, n = when(k, "take"), act(k, "take")["blocks"]; step = min(.085, 1.3 / len(m)); top = n * io((t - at - .35) / (.2 + step * len(m)))
             for j, (b, (px, py, pz)) in enumerate(m):
-                a = at + j * step; q = io((t - a) / .75) * (1 - reset); b.gain = f; b.red = on(t, a - .15, .3) * (1 - reset)
-                b.put((mix(px, TW[0], q), mix(py, TW[1], q) - 3.0 * math.sin(math.pi * q), mix(pz, j * BZ, q) + 2.0 * math.sin(math.pi * q)))
-            S["holes"][i].gain = span(t, at + 1.05, END - .7, .8, .4) * f
+                a = at + j * step; q = max(pre, io((t - a) / .75)); b.gain = f; b.red = max(pre, on(t, a - .15, .3))
+                b.put((mix(px, TW[0], q), mix(py, TW[1], q) - 3.0 * math.sin(math.pi * q), mix(pz, j * BZ, q) + 2.0 * math.sin(math.pi * q) + hop * pre))
+            S["holes"][i].gain = max(pre, on(t, at + 1.05, .8)) * f
         if S["bar"][i]:
             a = when(k, "bar"); e = SHOTS[k]["to"]; o = span(t, a - 1.4, e + .1, .5, .5) if S["old"][i] else 0
             if S["old"][i]:
@@ -163,10 +166,13 @@ def build_pair():
     if act(len(SHOTS) - 1, "both"): S["plotAr"], S["gapA"] = plot("plotAr", A, False).put(size=1.003), make("gapA", A, lambda d: gap(d, (0, 0, 0), 4.0)).put(GAPP, 1, TURN)
 def update_pair(t, home, win, reset, tr):
     for h in (S["hA"], S["hB"]): layers(h, home)
-    S["plotA"].gain = home; d, n = when(0, "deed"), when(0, "none"); late = t > SHOTS[0]["to"]      # it opens on the answer, asks, then answers
-    first = 1 - on(t, .25, .5, io); have, lost = (1 if late else max(first, on(t, d, .3))), (1 if late else max(first, on(t, n, .35)))
-    S["deedA"].gain = home * have; S["deedA"].put((GAPP[0], GAPP[1], GAPP[2] + (0 if late or t < d - 1 else (1 - on(t, d, .7)) * 5)), 1, TURN)
-    S["plotB"].gain, S["plotBm"].gain, S["gapB"].gain = home * lost, home * (1 - lost), home * (1 if late else max(first, on(t, n + .15, .3)))
+    S["plotA"].gain = home; d, n = when(0, "deed"), when(0, "none"); late = t > SHOTS[0]["to"]
+    # The answer is on screen from the first frame and stays there. Until 2026-12-28 it faded after a quarter of a second and came back on the
+    # voice, so for the first three to five seconds the two houses looked the same: nothing to stay for. Now each part beats once in the first
+    # second (the title, then the empty place) and again on its word.
+    beat = lambda *at: sum(math.exp(-((t - a) / .13) ** 2) for a in at)
+    S["deedA"].gain = home; S["deedA"].put(GAPP, 1 + .30 * beat(.32, *([] if late else [d])), TURN)
+    S["plotB"].gain, S["plotBm"].gain, S["gapB"].gain = home, 0, home; S["gapB"].put(GAPP, 1 + .30 * beat(.62, *([] if late else [n])), TURN)
     if "plotAr" in S:                                        # the last question is between two things the second buyer can have: neither house is owned
         m = (1 - reset) if late else 0; paper = act(len(SHOTS) - 1, "both").get("paper"); S["plotA"].gain *= 1 - m; S["plotAr"].gain = home * m      # paper: nobody owns the land, but the upper one's paper counts (a registered lease)
         S["deedA"].gain *= 1 if paper else 1 - m; S["gapA"].gain = 0 if paper else home * m
@@ -422,6 +428,10 @@ def poses(k):
         x, y, z = AT[s["case"]]; lift = 1.2 if act(k, "take") else .6; zz = z + 7.1 - (4 - L) * .55; return ((x + .6, -1, zz + lift * .3), 82, 21, 13), ((x + .6, -1, zz), 75, 30, 12)
     o, (a, b) = PLACES[[q for q in S["shot"]].index(k) % 2], S["shot"][k].POSE; m = lambda p: (tuple(u + v for u, v in zip(p[0], o)), *p[1:]); return m(a), m(b)
 
+def push(a, b, k=.62):
+    """A pose most of the way from a to b: where the camera is after the first second."""
+    return tuple(mix(u, v, k) for u, v in zip(a[0], b[0])), math.exp(mix(math.log(a[1]), math.log(b[1]), k)), mix(a[2], b[2], k), mix(a[3], b[3], k)
+
 def cams():
     keys = []
     for k, s in enumerate(SHOTS):
@@ -429,6 +439,7 @@ def cams():
         a, b = poses(k); last = k == len(SHOTS) - 1; t0 = s["from"] + (1.0 if k else -.5); t1 = END + .1 if last else s["to"] - .05
         if k == 0: keys += [(-.5, *a), (0, *a)]; t0 = 0
         else: keys.append((t0, *a))
+        if k == 0 and t1 > 2.4: keys.append((.85, *push(a, b)))       # the first second moves: most of the way in at once, then the slow drift
         if t1 - t0 > .4: keys.append((t1, *b))
     return Path(keys)
 
