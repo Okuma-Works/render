@@ -1,0 +1,447 @@
+{
+ "title": "X-ray: two houses on one Costa Rican beach",
+ "station": "X-RAY 07 · COSTA RICA",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-b-measured-marimba.mp3",
+ "bedVolume": 0.16,
+ "tail": 2316,
+ "coverAt": 9874,
+ "display": [
+  [
+   "two hundred metres",
+   "200 metres"
+  ],
+  [
+   "fifty metres",
+   "50 metres"
+  ],
+  [
+   "hundred and fifty",
+   "150"
+  ],
+  [
+   "Twenty years",
+   "20 years"
+  ],
+  [
+   "forty-seven",
+   "47"
+  ],
+  [
+   "sixty forty-three",
+   "6043"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Same Costa Rican beach.\n*One gets no concession.*",
+      "at": 0,
+      "out": 10504,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": "Start with\n*the beach*",
+      "at": 11044,
+      "out": 16174
+     },
+     {
+      "text": "First 50 metres:\n*the public zone*",
+      "at": [
+       18084,
+       19564
+      ],
+      "out": 20654
+     },
+     {
+      "text": "The other 150:\n*the restricted zone*",
+      "at": [
+       20804,
+       22164
+      ],
+      "out": 23064
+     },
+     {
+      "text": "A concession\n*under that law?*",
+      "at": [
+       23604,
+       24444
+      ],
+      "out": 25374
+     },
+     {
+      "text": "So why not\n*our foreigner?*",
+      "at": 29115,
+      "out": 30935
+     },
+     {
+      "text": "*Article 47*\n(today: not confirmed)",
+      "at": [
+       31085,
+       32833
+      ],
+      "out": 38933
+     },
+     {
+      "text": "So you set up a\n*Costa Rican company*",
+      "at": [
+       40193,
+       41113
+      ],
+      "out": 43003
+     },
+     {
+      "text": "Formed by foreigners?\n*No concession*",
+      "at": [
+       43153,
+       46033
+      ],
+      "out": 47403
+     },
+     {
+      "text": "Over 50% foreign?\n*Based abroad? No.*",
+      "at": [
+       47553,
+       50113
+      ],
+      "out": 51653
+     },
+     {
+      "text": "Your name at 3 years,\nor *a company?*",
+      "at": [
+       52193,
+       54233
+      ],
+      "out": 55354
+     },
+     {
+      "text": "Which did you think would work?",
+      "at": 55504,
+      "out": 58900
+     },
+     {
+      "text": "Comment *name* or *company*",
+      "at": 56504,
+      "out": 58900,
+      "top": 412
+     },
+     {
+      "text": "Same Costa Rican beach.\n*One gets no concession.*",
+      "at": 58950,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "200",
+      "at": 16324,
+      "out": 17934,
+      "top": 372,
+      "size": 160,
+      "unit": " metres",
+      "small": [
+       {
+        "text": "along both coasts",
+        "at": 16924
+       }
+      ]
+     },
+     {
+      "text": "20",
+      "at": 25524,
+      "out": 28575,
+      "top": 446,
+      "size": 160,
+      "unit": " years",
+      "lead": "At most:",
+      "leadAt": 24324,
+      "small": [
+       {
+        "text": "at least 5",
+        "at": 26124
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "CONCESSION HOLDER",
+      "track": "upper",
+      "at": 200,
+      "out": 3680,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "CONCESSION HOLDER",
+      "track": "upper",
+      "at": 3680,
+      "out": 10504,
+      "sub": "HOLDS A CONCESSION",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "FOREIGNER, 3 YEARS",
+      "track": "lower",
+      "at": 200,
+      "out": 8800,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "FOREIGNER, 3 YEARS",
+      "track": "lower",
+      "at": 8800,
+      "out": 10504,
+      "sub": "NO CONCESSION",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "PACIFIC COAST",
+      "track": "1.pin0",
+      "at": 12834,
+      "out": 23064,
+      "dx": 34,
+      "dy": -30
+     },
+     {
+      "text": "ATLANTIC COAST",
+      "track": "1.pin1",
+      "at": 14194,
+      "out": 23064,
+      "dx": 34,
+      "dy": -30
+     },
+     {
+      "text": "NO CONCESSION",
+      "track": "3.gap",
+      "at": 35713,
+      "out": 38933,
+      "dx": 0,
+      "dy": -44,
+      "side": "mid",
+      "maxY": 1225,
+      "red": true
+     },
+     {
+      "text": "YOUR COMPANY",
+      "track": "4.dome",
+      "at": 41113,
+      "out": 43353,
+      "dx": 0,
+      "dy": -46,
+      "side": "mid",
+      "maxY": 1225
+     },
+     {
+      "text": "NO CONCESSION",
+      "track": "4.gap",
+      "at": 47433,
+      "out": 51653,
+      "dx": 0,
+      "dy": -44,
+      "side": "mid",
+      "maxY": 1225,
+      "red": true
+     },
+     {
+      "text": "YOUR OWN NAME",
+      "track": "upper",
+      "at": 52673,
+      "out": 58900,
+      "sub": "UNDER 5 YEARS: NO",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     },
+     {
+      "text": "A COMPANY",
+      "track": "lower",
+      "at": 52673,
+      "out": 58900,
+      "sub": "FORMED BY FOREIGNERS: NO",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "UNDER 5 YEARS'\nRESIDENCE",
+      "at": 37473,
+      "out": 38933,
+      "left": 106,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "LEY 6043 ARTS. 9 AND 10 · PGR C-166-2017"
+       },
+       {
+        "n": null,
+        "text": "WIDTH NOT DRAWN TO SCALE"
+       }
+      ],
+      "at": 11924,
+      "out": 23064,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "LEY 6043 ART. 48 · PGR OJ-051-2007"
+       },
+       {
+        "n": null,
+        "text": "TODAY'S TEXT NOT CONFIRMED"
+       }
+      ],
+      "at": 24484,
+      "out": 28575,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "LEY 6043 ART. 47 · PGR OJ-051-2007"
+       },
+       {
+        "n": null,
+        "text": "TODAY'S TEXT NOT CONFIRMED"
+       }
+      ],
+      "at": 29995,
+      "out": 38933,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "LEY 6043 ART. 47 · PGR OJ-051-2007"
+       },
+       {
+        "n": null,
+        "text": "TODAY'S TEXT NOT CONFIRMED"
+       }
+      ],
+      "at": 40353,
+      "out": 51653,
+      "y": 1278
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 55604,
+     "out": 58900
+    },
+    "cues": [
+     {
+      "t": 1120,
+      "event": "lock"
+     },
+     {
+      "t": 3680,
+      "event": "land"
+     },
+     {
+      "t": 5680,
+      "event": "lock"
+     },
+     {
+      "t": 8800,
+      "event": "land"
+     },
+     {
+      "t": 10724,
+      "event": "camera-move"
+     },
+     {
+      "t": 12484,
+      "event": "lock"
+     },
+     {
+      "t": 13844,
+      "event": "lock"
+     },
+     {
+      "t": 23284,
+      "event": "camera-move"
+     },
+     {
+      "t": 25524,
+      "event": "lock"
+     },
+     {
+      "t": 27364,
+      "event": "slice"
+     },
+     {
+      "t": 28795,
+      "event": "camera-move"
+     },
+     {
+      "t": 35713,
+      "event": "line-draw"
+     },
+     {
+      "t": 39153,
+      "event": "camera-move"
+     },
+     {
+      "t": 41113,
+      "event": "lift"
+     },
+     {
+      "t": 43153,
+      "event": "lift"
+     },
+     {
+      "t": 46033,
+      "event": "line-draw"
+     },
+     {
+      "t": 51773,
+      "event": "lock"
+     },
+     {
+      "t": 51873,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}
