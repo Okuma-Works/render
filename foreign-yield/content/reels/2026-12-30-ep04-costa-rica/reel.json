@@ -89,6 +89,14 @@
        31085,
        32833
       ],
+      "out": 37323
+     },
+     {
+      "text": "Under 5 years'\n*residence: no*",
+      "at": [
+       37473,
+       38513
+      ],
       "out": 38933
      },
      {
@@ -164,7 +172,7 @@
       "size": 160,
       "unit": " years",
       "lead": "At most:",
-      "leadAt": 24324,
+      "leadAt": 25524,
       "small": [
        {
         "text": "at least 5",
@@ -290,16 +298,7 @@
      }
     ],
     "chips": [],
-    "stamps": [
-     {
-      "text": "UNDER 5 YEARS'\nRESIDENCE",
-      "at": 37473,
-      "out": 38933,
-      "left": 106,
-      "top": 860,
-      "size": 56
-     }
-    ],
+    "stamps": [],
     "rails": [
      {
       "sources": [
