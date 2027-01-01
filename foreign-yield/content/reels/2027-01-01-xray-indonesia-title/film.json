@@ -117,9 +117,8 @@
    "to": 54.5,
    "acts": [
     {
-     "do": "both",
-     "at": 44.86,
-     "paper": true
+     "do": "deed",
+     "at": 45.28
     }
    ]
   }

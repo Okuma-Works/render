@@ -420,12 +420,12 @@
       "event": "land"
      },
      {
-      "t": 44860,
-      "event": "lock"
-     },
-     {
       "t": 44960,
       "event": "camera-move"
+     },
+     {
+      "t": 45280,
+      "event": "land"
      }
     ]
    }
