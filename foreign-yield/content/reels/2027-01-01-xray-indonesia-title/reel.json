@@ -1,0 +1,434 @@
+{
+ "title": "X-ray: the same villa in Bali, two kinds of right",
+ "station": "X-RAY · BALI",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+ "bedVolume": 0.16,
+ "tail": 2180,
+ "coverAt": 4190,
+ "display": [
+  [
+   "thirty years",
+   "30 years"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Can't own the land.\n*So what do you hold?*",
+      "at": 0,
+      "out": 4820,
+      "present": true,
+      "ulAt": 3740
+     },
+     {
+      "text": "*Hak Milik:*\nthe freehold",
+      "at": [
+       6560,
+       7080
+      ],
+      "out": 8090
+     },
+     {
+      "text": "Only *citizens*",
+      "at": 8240,
+      "out": 9380
+     },
+     {
+      "text": "Any sale or gift\nto *a foreigner*",
+      "at": [
+       12000,
+       14600
+      ],
+      "out": 15450
+     },
+     {
+      "text": "Directly or\n*indirectly*",
+      "at": [
+       15600,
+       16480
+      ],
+      "out": 19140
+     },
+     {
+      "text": "So what can the\n*foreigner hold?*",
+      "at": [
+       19680,
+       21040
+      ],
+      "out": 23690
+     },
+     {
+      "text": "With immigration\ndocuments: *a house*",
+      "at": [
+       23840,
+       26280
+      ],
+      "out": 27490
+     },
+     {
+      "text": "Within limits, like\na *minimum price*",
+      "at": [
+       27640,
+       28640
+      ],
+      "out": 32420
+     },
+     {
+      "text": "On a private\n*owner's land*",
+      "at": [
+       32960,
+       33720
+      ],
+      "out": 34410
+     },
+     {
+      "text": "Renewed, if you\n*still qualify*",
+      "at": [
+       37200,
+       39520
+      ],
+      "out": 40180
+     },
+     {
+      "text": "A new deed,\n*agreed with the owner*",
+      "at": [
+       40720,
+       41840
+      ],
+      "out": 44740
+     },
+     {
+      "text": "Freehold, *no.*\nHouse, *within limits.*",
+      "at": [
+       45280,
+       47520
+      ],
+      "out": 50330
+     },
+     {
+      "text": "Would you buy it on those terms?",
+      "at": 50480,
+      "out": 53900
+     },
+     {
+      "text": "Comment *yes* or *no*",
+      "at": 51480,
+      "out": 53900,
+      "top": 412
+     },
+     {
+      "text": "Can't own the land.\n*So what do you hold?*",
+      "at": 53950,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "30",
+      "at": 35520,
+      "out": 37050,
+      "top": 446,
+      "size": 160,
+      "unit": " years",
+      "lead": "At most:",
+      "leadAt": 34560,
+      "small": [
+       {
+        "text": "on owner's land",
+        "at": 36120
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "INDONESIAN BUYER",
+      "track": "upper",
+      "at": 200,
+      "out": 2880,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "INDONESIAN BUYER",
+      "track": "upper",
+      "at": 2880,
+      "out": 4820,
+      "sub": "HOLDS HAK MILIK",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "FOREIGN BUYER",
+      "track": "lower",
+      "at": 200,
+      "out": 4080,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "FOREIGN BUYER",
+      "track": "lower",
+      "at": 4080,
+      "out": 4820,
+      "sub": "NO HAK MILIK",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "BALI",
+      "track": "1.pin0",
+      "at": 5710,
+      "out": 9380,
+      "dx": 34,
+      "dy": -30
+     },
+     {
+      "text": "NO HAK MILIK",
+      "track": "2.land",
+      "at": 10400,
+      "out": 19140,
+      "dx": 26,
+      "dy": 62,
+      "side": "right",
+      "maxY": 1270,
+      "red": true
+     },
+     {
+      "text": "HAK PAKAI",
+      "track": "3.deed",
+      "at": 30840,
+      "out": 32420,
+      "dx": 0,
+      "dy": -40,
+      "side": "mid",
+      "maxY": 1225,
+      "sub": "RIGHT TO USE"
+     },
+     {
+      "text": "LAND OFFICE",
+      "track": "5.deed",
+      "at": 43200,
+      "out": 44740,
+      "dx": 0,
+      "dy": -40,
+      "side": "mid",
+      "maxY": 1225,
+      "sub": "REGISTERED"
+     },
+     {
+      "text": "FREEHOLD: YES",
+      "track": "upper",
+      "at": 45760,
+      "out": 53900,
+      "sub": "CITIZENS ONLY",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false,
+      "maxY": 1288
+     },
+     {
+      "text": "FREEHOLD: NO",
+      "track": "lower",
+      "at": 45760,
+      "out": 53900,
+      "sub": "HOUSE: WITHIN LIMITS, ON A RIGHT TO USE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "NOT VALID\nBY LAW",
+      "at": 17680,
+      "out": 19140,
+      "left": 218,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "BASIC AGRARIAN LAW 5/1960, ART. 21(1)"
+       },
+       {
+        "n": null,
+        "text": "ENGLISH TEXTS ARE UNOFFICIAL TRANSLATIONS"
+       }
+      ],
+      "at": 6240,
+      "out": 9380,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "BASIC AGRARIAN LAW 5/1960, ART. 26(2)"
+       }
+      ],
+      "at": 10800,
+      "out": 19140
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "GOV. REG. 18/2021, ARTS. 69(1), 71(1)"
+       },
+       {
+        "n": null,
+        "text": "ENGLISH TEXTS ARE UNOFFICIAL TRANSLATIONS"
+       }
+      ],
+      "at": 20560,
+      "out": 32420,
+      "y": 1278
+     },
+     {
+      "sources": [
+       {
+        "n": 4,
+        "text": "GOV. REG. 18/2021, ART. 52(3)"
+       }
+      ],
+      "at": 33840,
+      "out": 40180
+     },
+     {
+      "sources": [
+       {
+        "n": 5,
+        "text": "GOV. REG. 18/2021, ARTS. 52(3), 55(3)"
+       },
+       {
+        "n": null,
+        "text": "ENGLISH TEXTS ARE UNOFFICIAL TRANSLATIONS"
+       }
+      ],
+      "at": 41600,
+      "out": 44740,
+      "y": 1278
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 50580,
+     "out": 53900
+    },
+    "cues": [
+     {
+      "t": 840,
+      "event": "lock"
+     },
+     {
+      "t": 2880,
+      "event": "land"
+     },
+     {
+      "t": 4080,
+      "event": "land"
+     },
+     {
+      "t": 5040,
+      "event": "camera-move"
+     },
+     {
+      "t": 5360,
+      "event": "lock"
+     },
+     {
+      "t": 8240,
+      "event": "zone"
+     },
+     {
+      "t": 9600,
+      "event": "camera-move"
+     },
+     {
+      "t": 10400,
+      "event": "zone"
+     },
+     {
+      "t": 13520,
+      "event": "land"
+     },
+     {
+      "t": 17680,
+      "event": "slice"
+     },
+     {
+      "t": 19360,
+      "event": "camera-move"
+     },
+     {
+      "t": 26280,
+      "event": "lock"
+     },
+     {
+      "t": 30840,
+      "event": "land"
+     },
+     {
+      "t": 32640,
+      "event": "camera-move"
+     },
+     {
+      "t": 35520,
+      "event": "lock"
+     },
+     {
+      "t": 37200,
+      "event": "tick"
+     },
+     {
+      "t": 40400,
+      "event": "camera-move"
+     },
+     {
+      "t": 40720,
+      "event": "line-draw"
+     },
+     {
+      "t": 41840,
+      "event": "land"
+     },
+     {
+      "t": 44860,
+      "event": "lock"
+     },
+     {
+      "t": 44960,
+      "event": "camera-move"
+     }
+    ]
+   }
+  }
+ ]
+}
