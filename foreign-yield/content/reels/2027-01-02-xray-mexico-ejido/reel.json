@@ -5,7 +5,7 @@
  "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
  "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
  "bedVolume": 0.16,
- "tail": 2300,
+ "tail": 2100,
  "coverAt": 9470,
  "display": [
   [
@@ -119,19 +119,19 @@
       "out": 48970
      },
      {
-      "text": "Which would you look at:\nthe title, or the assembly?",
-      "at": 54800,
-      "out": 58100
+      "text": "The title, or the assembly?",
+      "at": 54400,
+      "out": 57900
      },
      {
       "text": "Comment *title* or *assembly*",
-      "at": 55800,
-      "out": 58100,
+      "at": 55400,
+      "out": 57900,
       "top": 412
      },
      {
       "text": "Two plots in Mexico.\n*One is ejido land.*",
-      "at": 58150,
+      "at": 57950,
       "out": null,
       "ulAt": 99000
      }
@@ -234,7 +234,7 @@
       "text": "THE TITLE",
       "track": "upper",
       "at": 53520,
-      "out": 58100,
+      "out": 57900,
       "sub": "ORDINARY LAW",
       "dx": 26,
       "dy": 76,
@@ -246,7 +246,7 @@
       "text": "THE ASSEMBLY",
       "track": "lower",
       "at": 53520,
-      "out": 58100,
+      "out": 57900,
       "sub": "BEFORE ANY TITLE",
       "dx": 26,
       "dy": 76,
@@ -323,8 +323,8 @@
     ],
     "end": {
      "follow": "Follow @foreignyield before you buy",
-     "at": 54900,
-     "out": 58100
+     "at": 54500,
+     "out": 57900
     },
     "cues": [
      {
