@@ -1,0 +1,111 @@
+{
+ "end": 58.5,
+ "pct": 1,
+ "cases": 0,
+ "shots": [
+  {
+   "set": "pair",
+   "from": 0.0,
+   "to": 10.22,
+   "acts": [
+    {
+     "do": "same",
+     "at": 1.6
+    },
+    {
+     "do": "same",
+     "at": 3.6
+    },
+    {
+     "do": "deed",
+     "at": 6.72
+    },
+    {
+     "do": "none",
+     "at": 9.04
+    }
+   ]
+  },
+  {
+   "set": "house",
+   "from": 10.22,
+   "to": 26.46,
+   "acts": [
+    {
+     "do": "rooms",
+     "at": 13.12
+    },
+    {
+     "do": "red",
+     "at": 14.32
+    },
+    {
+     "do": "key",
+     "at": 17.44
+    },
+    {
+     "do": "gap",
+     "at": 23.88
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 26.46,
+   "to": 29.42,
+   "acts": [],
+   "country": "MEX",
+   "zone": null
+  },
+  {
+   "set": "house",
+   "from": 29.42,
+   "to": 43.5,
+   "acts": [
+    {
+     "do": "shield",
+     "at": 29.84
+    },
+    {
+     "do": "deed",
+     "at": 36.56
+    },
+    {
+     "do": "lift",
+     "at": 38.8
+    }
+   ]
+  },
+  {
+   "set": "country",
+   "from": 43.5,
+   "to": 52.62,
+   "acts": [
+    {
+     "do": "zone",
+     "at": 45.88
+    }
+   ],
+   "country": "MEX",
+   "zone": {
+    "coast_km": 50,
+    "border_km": 100
+   }
+  },
+  {
+   "set": "pair",
+   "from": 52.62,
+   "to": 58.5,
+   "acts": [
+    {
+     "do": "deed",
+     "at": 54.4
+    },
+    {
+     "do": "none",
+     "at": 55.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "title": "X-ray: two plots in Mexico, one is ejido",
+ "station": "X-RAY · MEXICO",
+ "sheet": false,
+ "status": "made from story.json by tools/reel/xray.py; change that file, not this one",
+ "bed": "../_soundtrack-candidates/bed-a-felt-piano.mp3",
+ "bedVolume": 0.16,
+ "tail": 2100,
+ "coverAt": 9470,
+ "display": [
+  [
+   "fifty kilometres",
+   "50 km"
+  ],
+  [
+   "a hundred",
+   "100 km"
+  ]
+ ],
+ "loop": true,
+ "scenes": [
+  {
+   "type": "xray",
+   "data": {
+    "film": {
+     "dir": "film"
+    },
+    "heads": [
+     {
+      "text": "Two plots in Mexico.\n*One is ejido land.*",
+      "at": 0,
+      "out": 10100,
+      "present": true,
+      "ulAt": 4600
+     },
+     {
+      "text": "Shared land, and\n*where people live*",
+      "at": [
+       10640,
+       13120
+      ],
+      "out": 15490
+     },
+     {
+      "text": "*Limited* exceptions",
+      "at": 15640,
+      "out": 17290
+     },
+     {
+      "text": "A member can\nsell *a parcel*",
+      "at": [
+       17440,
+       18560
+      ],
+      "out": 19450
+     },
+     {
+      "text": "Only to members\nor *residents*",
+      "at": [
+       19600,
+       21600
+      ],
+      "out": 23730
+     },
+     {
+      "text": "An outsider can't\n*simply buy one*",
+      "at": [
+       23880,
+       25520
+      ],
+      "out": 26340
+     },
+     {
+      "text": "The constitution\n*protects ejido land*",
+      "at": [
+       26880,
+       27840
+      ],
+      "out": 29300
+     },
+     {
+      "text": "A parcel can\n*leave the ejido*",
+      "at": [
+       29840,
+       31120
+      ],
+      "out": 32330
+     },
+     {
+      "text": "The assembly\n*has to agree*",
+      "at": [
+       32480,
+       33120
+      ],
+      "out": 40410
+     },
+     {
+      "text": "Then *ordinary law,*\nlike plot one",
+      "at": [
+       40560,
+       42400
+      ],
+      "out": 43380
+     },
+     {
+      "text": "Foreign? *The strip*\nstill applies",
+      "at": [
+       43920,
+       46240
+      ],
+      "out": 48970
+     },
+     {
+      "text": "Which would you look at: the title, or the assembly?",
+      "at": 53040,
+      "out": 57900
+     },
+     {
+      "text": "Comment *title* or *assembly*",
+      "at": 54040,
+      "out": 57900,
+      "top": 412
+     },
+     {
+      "text": "Two plots in Mexico.\n*One is ejido land.*",
+      "at": 57950,
+      "out": null,
+      "ulAt": 99000
+     }
+    ],
+    "figures": [
+     {
+      "text": "50",
+      "at": 49120,
+      "out": 50970,
+      "top": 372,
+      "size": 160,
+      "unit": " km",
+      "small": [
+       {
+        "text": "from the beaches",
+        "at": 49720
+       }
+      ]
+     },
+     {
+      "text": "100",
+      "at": 51120,
+      "out": 52500,
+      "top": 372,
+      "size": 160,
+      "unit": " km",
+      "small": [
+       {
+        "text": "from the borders",
+        "at": 51720
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "PLOT ONE",
+      "track": "upper",
+      "at": 200,
+      "out": 6720,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "PLOT ONE",
+      "track": "upper",
+      "at": 6720,
+      "out": 10100,
+      "sub": "ORDINARY TITLE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false
+     },
+     {
+      "text": "PLOT TWO",
+      "track": "lower",
+      "at": 200,
+      "out": 9040,
+      "dx": 26,
+      "dy": 62,
+      "leader": false,
+      "quiet": true
+     },
+     {
+      "text": "PLOT TWO",
+      "track": "lower",
+      "at": 9040,
+      "out": 10100,
+      "sub": "EJIDO LAND",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true
+     },
+     {
+      "text": "EJIDO REGIME",
+      "track": "3.dome",
+      "at": 29840,
+      "out": 39000,
+      "dx": 0,
+      "dy": -46,
+      "side": "mid",
+      "maxY": 1270
+     },
+     {
+      "text": "TITLE",
+      "track": "3.deed",
+      "at": 34640,
+      "out": 43380,
+      "dx": 0,
+      "dy": -40,
+      "side": "mid",
+      "maxY": 1270,
+      "sub": "NATIONAL AGRARIAN REGISTRY"
+     },
+     {
+      "text": "THE TITLE",
+      "track": "upper",
+      "at": 53520,
+      "out": 57900,
+      "sub": "ORDINARY LAW",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": false,
+      "maxY": 1288
+     },
+     {
+      "text": "THE ASSEMBLY",
+      "track": "lower",
+      "at": 53520,
+      "out": 57900,
+      "sub": "BEFORE ANY TITLE",
+      "dx": 26,
+      "dy": 76,
+      "leader": false,
+      "red": true,
+      "maxY": 1288
+     }
+    ],
+    "chips": [],
+    "stamps": [
+     {
+      "text": "INALIENABLE",
+      "at": 14320,
+      "out": 16720,
+      "left": 191,
+      "top": 860,
+      "size": 52
+     },
+     {
+      "text": "NO DIRECT\nOWNERSHIP",
+      "at": 47520,
+      "out": 49920,
+      "left": 218,
+      "top": 860,
+      "size": 56
+     }
+    ],
+    "rails": [
+     {
+      "sources": [
+       {
+        "n": 1,
+        "text": "LEY AGRARIA ARTS. 64, 74 AND 80"
+       }
+      ],
+      "at": 11520,
+      "out": 26340
+     },
+     {
+      "sources": [
+       {
+        "n": 2,
+        "text": "CONSTITUTION ART. 27, SECTION VII"
+       }
+      ],
+      "at": 27760,
+      "out": 29300
+     },
+     {
+      "sources": [
+       {
+        "n": 3,
+        "text": "LEY AGRARIA ARTS. 81 AND 82"
+       }
+      ],
+      "at": 30720,
+      "out": 43380
+     },
+     {
+      "sources": [
+       {
+        "n": 4,
+        "text": "CONSTITUTION ART. 27, SECTION I"
+       },
+       {
+        "n": null,
+        "text": "STRIP DRAWN FROM THE COASTLINE, INDICATIVE"
+       }
+      ],
+      "at": 44800,
+      "out": 52500,
+      "y": 1278
+     }
+    ],
+    "end": {
+     "follow": "Follow @foreignyield before you buy",
+     "at": 53140,
+     "out": 57900
+    },
+    "cues": [
+     {
+      "t": 1600,
+      "event": "lock"
+     },
+     {
+      "t": 3600,
+      "event": "lock"
+     },
+     {
+      "t": 6720,
+      "event": "land"
+     },
+     {
+      "t": 9040,
+      "event": "land"
+     },
+     {
+      "t": 10320,
+      "event": "camera-move"
+     },
+     {
+      "t": 13120,
+      "event": "verdict-row"
+     },
+     {
+      "t": 14320,
+      "event": "zone"
+     },
+     {
+      "t": 17440,
+      "event": "lock"
+     },
+     {
+      "t": 23880,
+      "event": "line-draw"
+     },
+     {
+      "t": 26560,
+      "event": "camera-move"
+     },
+     {
+      "t": 29520,
+      "event": "camera-move"
+     },
+     {
+      "t": 29840,
+      "event": "lift"
+     },
+     {
+      "t": 36560,
+      "event": "land"
+     },
+     {
+      "t": 38800,
+      "event": "lift"
+     },
+     {
+      "t": 43600,
+      "event": "camera-move"
+     },
+     {
+      "t": 45880,
+      "event": "zone"
+     },
+     {
+      "t": 52720,
+      "event": "camera-move"
+     },
+     {
+      "t": 54400,
+      "event": "land"
+     },
+     {
+      "t": 55400,
+      "event": "land"
+     }
+    ]
+   }
+  }
+ ]
+}
